@@ -637,15 +637,28 @@ mark.search-hl {
     flex-direction: column;
 }
 
+.content-area > article {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
 /* Cards: Edge-to-Edge Full Bleed App Sections on Mobile */
 .card {
     width: 100%;
     max-width: 100%;
+    min-width: 0;
     background: var(--card-bg);
-    padding: 18px var(--pad-x);
+    padding: 18px max(var(--pad-x), env(safe-area-inset-right)) 18px max(var(--pad-x), env(safe-area-inset-left));
     border-bottom: 6px solid #f1f5f9;
     scroll-margin-top: 106px;
     overflow-x: clip;
+}
+
+.card figure {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .card.search-dimmed {
@@ -798,6 +811,9 @@ p {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .ov-label {
@@ -886,6 +902,18 @@ p {
     border-radius: var(--radius-sm);
     font-size: 14px;
     color: var(--text);
+    max-width: 100%;
+    min-width: 0;
+}
+
+.icon-list li > span:last-child,
+.step-flow-list li > span:last-child,
+.callout-box > div,
+.req-item > span:last-child,
+.rev-item > span:last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .list-ico {
@@ -946,6 +974,8 @@ p {
     border-radius: 10px;
     font-size: 14px;
     color: var(--text);
+    max-width: 100%;
+    min-width: 0;
 }
 
 .step-num-dot {
@@ -973,6 +1003,8 @@ p {
     margin: 12px 0;
     font-size: 13.8px;
     line-height: 1.5;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .callout-box.callout-amber {
@@ -1055,7 +1087,8 @@ p {
 
 /* Responsive Data Tables */
 .table-responsive {
-    width: calc(100% + var(--pad-x) * 2);
+    width: auto;
+    max-width: none;
     margin-inline: calc(var(--pad-x) * -1);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1127,7 +1160,8 @@ p {
 }
 
 .code-window {
-    width: calc(100% + var(--pad-x) * 2);
+    width: auto;
+    max-width: none;
     margin: 10px calc(var(--pad-x) * -1);
     background: var(--code-bg);
     color: var(--code-text);
@@ -1219,16 +1253,37 @@ p {
 /* Tab Switcher (Code vs Live Android UI Preview) */
 .demo-tabs {
     margin-top: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .tab-bar {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     background: #f1f5f9;
     padding: 4px;
     border-radius: 10px;
     border: 1px solid var(--border);
     gap: 4px;
     margin-bottom: 6px;
+}
+
+.demo-tabs .code-window {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid #1e293b;
+}
+
+.demo-tabs .sim-box {
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 14px;
+    border-radius: var(--radius-md);
+    border: 2px solid #bfdbfe;
 }
 
 .tab-btn {
@@ -1268,12 +1323,14 @@ p {
 
 /* Android Phone Preview Mockup & Interactive WebView Simulator */
 .sim-box {
-    width: calc(100% + var(--pad-x) * 2);
+    width: auto;
+    max-width: none;
     margin: 10px calc(var(--pad-x) * -1) 14px;
     background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
     border-top: 2px solid #bfdbfe;
     border-bottom: 2px solid #bfdbfe;
     padding: 14px var(--pad-x);
+    overflow-x: clip;
 }
 
 .sim-header {
@@ -1331,14 +1388,18 @@ p {
 
 .sim-stage {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .phone-frame {
     width: 100%;
-    max-width: 310px;
+    max-width: 300px;
+    min-width: 0;
     margin: 0 auto;
     border-radius: 24px;
     border: 5px solid #0f172a;
@@ -1367,7 +1428,20 @@ p {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     border-bottom: 1px solid #334155;
+    min-width: 0;
+}
+
+.phone-appbar > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.phone-appbar > span:last-child {
+    flex-shrink: 0;
 }
 
 .phone-screen {
@@ -1476,6 +1550,11 @@ p {
     font-family: ui-monospace, monospace;
     font-size: 12px;
     line-height: 1.55;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .sim-log-title {
@@ -1493,6 +1572,9 @@ p {
     flex-direction: column;
     gap: 12px;
     margin-top: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .element-block {
@@ -1500,10 +1582,14 @@ p {
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .element-block .code-window {
     width: 100%;
+    max-width: 100%;
     margin: 8px 0;
     border-radius: var(--radius-sm);
     border: 1px solid #1e293b;
@@ -1536,7 +1622,8 @@ p {
 
 /* Image Placeholders */
 .image-placeholder {
-    width: calc(100% + var(--pad-x) * 2);
+    width: auto;
+    max-width: none;
     margin: 12px calc(var(--pad-x) * -1) 6px;
     border-top: 2px dashed #94a3b8;
     border-bottom: 2px dashed #94a3b8;
@@ -1609,8 +1696,11 @@ p {
 /* Troubleshooting Cards */
 .trouble-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .trouble-card {
@@ -1619,10 +1709,15 @@ p {
     border-top: 4px solid var(--red);
     border-radius: 12px;
     padding: 13px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .trouble-card .code-window {
     width: 100%;
+    max-width: 100%;
     margin: 8px 0 0;
     border-radius: 8px;
     border: 1px solid #1e293b;
@@ -1651,6 +1746,9 @@ p {
     padding: 9px 11px;
     border-radius: 8px;
     font-size: 13.5px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 /* Best Practices & Tips */
@@ -1709,6 +1807,9 @@ p {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .qa-item {
@@ -1716,6 +1817,9 @@ p {
     border-radius: var(--radius-md);
     background: #ffffff;
     overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1776,8 +1880,11 @@ p {
 
 .qa-panel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 0fr;
     transition: grid-template-rows 0.28s var(--ease);
+    min-width: 0;
+    max-width: 100%;
 }
 
 .qa-item.open .qa-panel {
@@ -1789,6 +1896,9 @@ p {
     padding: 0 12px;
     font-size: 13.8px;
     color: var(--text-body);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
     transition: padding 0.25s ease;
 }
 
@@ -1827,12 +1937,17 @@ p {
 
 .revision-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .rev-item {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     text-align: left;
     background: #1e293b;
     border: 1px solid #334155;
@@ -1904,6 +2019,14 @@ p {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.yt-box p {
+    overflow-wrap: anywhere;
 }
 
 .yt-video-label {
@@ -1973,13 +2096,15 @@ p {
     color: #94a3b8;
     font-size: 12.5px;
     font-weight: 600;
-    padding: 16px var(--pad-x);
+    padding: 16px max(var(--pad-x), env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(var(--pad-x), env(safe-area-inset-left));
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
     border-top: 1px solid #1e293b;
+    width: 100%;
+    max-width: 100%;
 }
 
 .doc-footer a {
