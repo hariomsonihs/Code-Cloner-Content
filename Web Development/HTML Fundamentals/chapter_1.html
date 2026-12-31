@@ -395,12 +395,87 @@
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
                             TABLE HIERARCHY TREE
                         </h3>
-                        <div class="tree-visual">
-                            <span class="tree-node node-dark">&lt;table&gt;</span>
-                            <span class="tree-arrow">&rarr;</span>
-                            <span class="tree-node node-blue">&lt;tr&gt;</span>
-                            <span class="tree-arrow">&rarr;</span>
-                            <span class="tree-node node-orange">&lt;th&gt; / &lt;td&gt;</span>
+                        <div class="dom-tree" role="tree" aria-label="HTML Table Hierarchy Tree">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">&lt;table&gt;</span>
+                                    <span class="tree-role">Root Table Container</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-teal">&lt;caption&gt;</span>
+                                            <span class="tree-role">Table Title (Optional)</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;thead&gt;</span>
+                                            <span class="tree-role">Header Section</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-blue">&lt;tr&gt;</span>
+                                                    <span class="tree-role">Header Row</span>
+                                                </div>
+                                                <ul class="tree-branch">
+                                                    <li>
+                                                        <div class="tree-row">
+                                                            <span class="tree-node node-orange">&lt;th&gt;</span>
+                                                            <span class="tree-role">Heading Cell</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;tbody&gt;</span>
+                                            <span class="tree-role">Body Data Section</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-blue">&lt;tr&gt;</span>
+                                                    <span class="tree-role">Data Row</span>
+                                                </div>
+                                                <ul class="tree-branch">
+                                                    <li>
+                                                        <div class="tree-row">
+                                                            <span class="tree-node node-purple">&lt;td&gt;</span>
+                                                            <span class="tree-role">Data Cell</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;tfoot&gt;</span>
+                                            <span class="tree-role">Footer / Summary Section</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-blue">&lt;tr&gt;</span>
+                                                    <span class="tree-role">Footer Row</span>
+                                                </div>
+                                                <ul class="tree-branch">
+                                                    <li>
+                                                        <div class="tree-row">
+                                                            <span class="tree-node node-purple">&lt;td&gt;</span>
+                                                            <span class="tree-role">Summary Cell</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -430,7 +505,10 @@
                                         <span>Copy</span>
                                     </button>
                                 </div>
-                                <pre><code>&lt;tr&gt; &lt;td&gt;Hariom&lt;/td&gt; &lt;td&gt;21&lt;/td&gt; &lt;/tr&gt;</code></pre>
+                                <pre><code>&lt;tr&gt;
+  &lt;td&gt;Hariom&lt;/td&gt;
+  &lt;td&gt;21&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
                             </div>
                         </div>
 
@@ -448,7 +526,8 @@
                                         <span>Copy</span>
                                     </button>
                                 </div>
-                                <pre><code>&lt;td&gt;Hariom&lt;/td&gt; &lt;td&gt;21&lt;/td&gt;</code></pre>
+                                <pre><code>&lt;td&gt;Hariom&lt;/td&gt;
+&lt;td&gt;21&lt;/td&gt;</code></pre>
                             </div>
                         </div>
 
@@ -466,7 +545,10 @@
                                         <span>Copy</span>
                                     </button>
                                 </div>
-                                <pre><code>&lt;tr&gt; &lt;th&gt;Name&lt;/th&gt; &lt;th&gt;Age&lt;/th&gt; &lt;/tr&gt;</code></pre>
+                                <pre><code>&lt;tr&gt;
+  &lt;th&gt;Name&lt;/th&gt;
+  &lt;th&gt;Age&lt;/th&gt;
+&lt;/tr&gt;</code></pre>
                             </div>
                         </div>
                     </div>
@@ -568,8 +650,14 @@
 &lt;/head&gt;
 &lt;body&gt;
   &lt;table&gt;
-    &lt;tr&gt; &lt;th&gt;Name&lt;/th&gt; &lt;th&gt;Age&lt;/th&gt; &lt;/tr&gt;
-    &lt;tr&gt; &lt;td&gt;Hariom&lt;/td&gt; &lt;td&gt;21&lt;/td&gt; &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Hariom&lt;/td&gt;
+      &lt;td&gt;21&lt;/td&gt;
+    &lt;/tr&gt;
   &lt;/table&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -646,7 +734,10 @@
                         </div>
                         <pre><code>&lt;table&gt;
   &lt;caption&gt;Student Details&lt;/caption&gt;
-  &lt;tr&gt; &lt;th&gt;Name&lt;/th&gt; &lt;th&gt;Age&lt;/th&gt; &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+  &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                     </div>
                 </section>
@@ -783,25 +874,53 @@
 &lt;html&gt;
 &lt;head&gt;
   &lt;style&gt;
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-    th { background: #007bff; color: white; }
-    tr:nth-child(even) { background: #f5f5f5; }
-    tr:hover { background: #ddd; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f5f5f5;
+    }
+    tr:hover {
+      background: #ddd;
+    }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;table&gt;
     &lt;caption&gt;Student Information&lt;/caption&gt;
     &lt;thead&gt;
-      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+        &lt;th&gt;Course&lt;/th&gt;
+      &lt;/tr&gt;
     &lt;/thead&gt;
     &lt;tbody&gt;
-      &lt;tr&gt;&lt;td&gt;Hariom&lt;/td&gt;&lt;td&gt;21&lt;/td&gt;&lt;td&gt;B.Tech&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;Rahul&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;BCA&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Hariom&lt;/td&gt;
+        &lt;td&gt;21&lt;/td&gt;
+        &lt;td&gt;B.Tech&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+        &lt;td&gt;22&lt;/td&gt;
+        &lt;td&gt;BCA&lt;/td&gt;
+      &lt;/tr&gt;
     &lt;/tbody&gt;
     &lt;tfoot&gt;
-      &lt;tr&gt;&lt;td colspan="3"&gt;Total Students: 2&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td colspan="3"&gt;Total Students: 2&lt;/td&gt;
+      &lt;/tr&gt;
     &lt;/tfoot&gt;
   &lt;/table&gt;
 &lt;/body&gt;
