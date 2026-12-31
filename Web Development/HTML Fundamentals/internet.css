@@ -942,6 +942,17 @@ p {
     text-align: center;
 }
 
+.image-placeholder.has-figure {
+    padding: 0;
+    border-style: solid;
+    border-color: var(--border);
+    background: #ffffff;
+}
+
+.image-placeholder.has-figure .placeholder-fallback {
+    padding: 22px var(--pad-x);
+}
+
 .image-placeholder img {
     width: 100%;
     max-width: 100%;
@@ -1720,6 +1731,11 @@ p {
 
     .image-placeholder {
         border: 2px dashed #94a3b8;
+    }
+
+    .image-placeholder.has-figure {
+        border: 1px solid var(--border);
+        overflow: hidden;
     }
 
     .playground-box {
