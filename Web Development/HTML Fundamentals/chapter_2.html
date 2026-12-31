@@ -2,140 +2,390 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
     <title>CodeCloner - Chapter 02: HTML Editors</title>
     <link rel="stylesheet" href="chapter_2.css">
 </head>
 <body>
 
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 02 &bull; HTML Editors</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 02</span>
+                <h3>HTML Editors &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What is an HTML Editor?</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Types of HTML Editors</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Best HTML Editor for Beginners</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Create Your First HTML File</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Output Example</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Important Features</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Recommended Extensions</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Common Mistakes to Avoid</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Pro Tips for Students</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Best Practices</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Common Interview Questions</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Practice Exercises</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Quick Revision</a>
+        </div>
+    </nav>
+
     <div class="app-container">
-        <!-- Header Banner -->
+
+        <!-- Hero Header Banner -->
         <header class="doc-header">
-            <div class="brand-badge">CODECLONER</div>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">13 Interactive Sections</span>
+            </div>
             <div class="chapter-meta">CHAPTER 02 &bull; WEB DEVELOPMENT FUNDAMENTALS</div>
             <h1>HTML Editors</h1>
-            <p class="subtitle">Complete Tutorial - Tools, Setup, Step-by-Step Guide &amp; Practice Exercises</p>
+            <p class="subtitle">Complete Tutorial &mdash; Tools, Setup, Step-by-Step Guide, Live Preview, Best Practices, Interview Q&amp;A &amp; Exercises</p>
+
+            <!-- Quick Stats Strip -->
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                    <span>2 Editor Types</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>5-Step Setup</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>3 Exercises</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>6 Interview Q&amp;As</span>
+                </div>
+            </div>
         </header>
 
-        <main class="content-area">
+        <!-- Quick Scroll Chips (Mobile & Tablet App Navigation) -->
+        <nav class="quick-nav-strip" aria-label="Quick topic jump">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 Types</a>
+            <a href="#sec-03" class="q-chip">03 Best Editor</a>
+            <a href="#sec-04" class="q-chip">04 First File</a>
+            <a href="#sec-05" class="q-chip">05 Output</a>
+            <a href="#sec-06" class="q-chip">06 Features</a>
+            <a href="#sec-07" class="q-chip">07 Extensions</a>
+            <a href="#sec-08" class="q-chip">08 Mistakes</a>
+            <a href="#sec-09" class="q-chip">09 Pro Tips</a>
+            <a href="#sec-10" class="q-chip">10 Best Practices</a>
+            <a href="#sec-11" class="q-chip">11 Interview</a>
+            <a href="#sec-12" class="q-chip">12 Exercises</a>
+            <a href="#sec-13" class="q-chip">13 Revision</a>
+        </nav>
 
-            <!-- Section 01 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">01</span> What is an HTML Editor?</h2>
-                <p>An HTML editor is a software tool used to create and edit HTML code. It helps developers write, structure, and preview web pages efficiently.</p>
-                <div class="highlight-stack">
-                    <div class="hl-item hl-blue">
-                        <span class="hl-tag">TEXT-BASED</span>
-                        <span><strong>Text-based editors:</strong> Write and control HTML code manually.</span>
+        <!-- Responsive Workspace Grid -->
+        <div class="workspace-shell">
+
+            <!-- Desktop Sticky Sidebar TOC -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Roadmap</span>
                     </div>
-                    <div class="hl-item hl-orange">
-                        <span class="hl-tag">WYSIWYG</span>
-                        <span><strong>WYSIWYG editors:</strong> Design visually using drag-and-drop tools.</span>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 3</strong>
+                        </div>
+                        <div class="sp-bar">
+                            <div class="sp-fill" id="sidebarExFill"></div>
+                        </div>
                     </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What is an HTML Editor?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Types of HTML Editors</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Best Editor (VS Code)</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Create First HTML File</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Output Example</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Important Features</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Recommended Extensions</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Common Mistakes</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Pro Tips for Students</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Best Practices</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Interview Q&amp;A</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Practice Exercises</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Quick Revision</a></li>
+                    </ul>
                 </div>
-            </section>
+            </aside>
 
-            <!-- Section 02 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">02</span> Types of HTML Editors</h2>
-                <p>Choosing the right editor depends on whether you want full manual control over code or a visual design interface.</p>
+            <main class="content-area">
 
-                <!-- Image Placeholder: Figure 2.1 -->
-                <div class="image-placeholder">
-                    <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                    <p class="placeholder-title">Figure 2.1: TEXT-BASED CODE EDITORS vs. WYSIWYG VISUAL EDITORS</p>
-                    <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Text-based code editors vs WYSIWYG visual editors"&gt;</code></p>
-                </div>
-                <p class="figure-caption">Figure 2.1: Text-based code editors vs. WYSIWYG visual editors - workflow and key differences.</p>
-
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Editor Type</th>
-                                <th>Popular Examples</th>
-                                <th>Key Features</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="badge-blue">A. Text-Based Editors</span><br><small>(Code Editors) Write HTML code manually.</small></td>
-                                <td>Notepad (Windows)<br>VS Code (Most Popular)<br>Sublime Text<br>Atom</td>
-                                <td>Syntax highlighting, Auto-completion, Error detection, Extensions support</td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge-orange">B. WYSIWYG Editors</span><br><small>What You See Is What You Get. Generates HTML automatically.</small></td>
-                                <td>Adobe Dreamweaver<br>Wix Editor<br>Webflow</td>
-                                <td>Drag-and-drop interface, No coding required, Live preview</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Section 03 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">03</span> Best HTML Editor for Beginners</h2>
-                <p><strong class="hl-text-blue">VS Code (Visual Studio Code)</strong> is the most recommended choice for beginners and professional developers alike because it is:</p>
-                <ul class="clean-list feature-list">
-                    <li><span class="pill-blue">Free &amp; lightweight:</span> Fast to install and runs smoothly on most computers.</li>
-                    <li><span class="pill-orange">Powerful extensions:</span> Huge marketplace to add live previews, formatting, and snippets.</li>
-                    <li><span class="pill-slate">Easy to use:</span> Clean interface designed for productive coding.</li>
-                    <li><span class="pill-blue">Multi-language support:</span> Built-in support for HTML, CSS, and JavaScript.</li>
-                </ul>
-            </section>
-
-            <!-- Section 04 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">04</span> How to Create Your First HTML File</h2>
-                <p>Follow these step-by-step instructions to write and run your very first webpage:</p>
-
-                <!-- Image Placeholder: Figure 2.2 -->
-                <div class="image-placeholder">
-                    <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                    <p class="placeholder-title">Figure 2.2: 4-STEP WORKFLOW (Open VS Code &rarr; Save as index.html &rarr; Write HTML Code &rarr; Open in Browser)</p>
-                    <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Four-step workflow from opening VS Code to viewing your page in the browser"&gt;</code></p>
-                </div>
-                <p class="figure-caption">Figure 2.2: Four-step workflow from opening VS Code to viewing your page in the browser.</p>
-
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Step</th>
-                                <th>Action Required</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="step-pill">Step 1: Open Editor</span></td>
-                                <td>Launch your preferred editor such as VS Code or Notepad.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="step-pill">Step 2: Create New File</span></td>
-                                <td>Click File &rarr; New File and save it as <code class="inline-code">index.html</code>.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="step-pill">Step 3: Write HTML Code</span></td>
-                                <td>Enter the basic HTML document structure shown in the code block below.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="step-pill">Step 4: Save File</span></td>
-                                <td>Ensure the file name always ends with the <code class="inline-code">.html</code> extension.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="step-pill">Step 5: Run the File</span></td>
-                                <td>Double-click the file, or right-click &rarr; Open with Browser.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="code-window">
-                    <div class="code-header">
-                        <span class="file-label">INDEX.HTML &bull; BASIC HTML CODE</span>
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What is an HTML Editor?</span>
+                    </h2>
+                    <p>An HTML editor is a software tool used to create and edit HTML code. It helps developers write, structure, and preview web pages efficiently.</p>
+                    <div class="highlight-stack">
+                        <div class="hl-item hl-blue">
+                            <span class="hl-tag">TEXT-BASED</span>
+                            <span><strong>Text-based editors:</strong> Write and control HTML code manually with full precision.</span>
+                        </div>
+                        <div class="hl-item hl-orange">
+                            <span class="hl-tag">WYSIWYG</span>
+                            <span><strong>WYSIWYG editors:</strong> Design visually using drag-and-drop tools.</span>
+                        </div>
                     </div>
-                    <pre><code>&lt;!DOCTYPE html&gt;
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">Types of HTML Editors</span>
+                    </h2>
+                    <p>Choosing the right editor depends on whether you want full manual control over code or a visual design interface.</p>
+
+                    <!-- Image Placeholder: Figure 2.1 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 2.1: TEXT-BASED CODE EDITORS vs. WYSIWYG VISUAL EDITORS</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Text-based code editors vs WYSIWYG visual editors"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 2.1: Text-based code editors vs. WYSIWYG visual editors - workflow and key differences.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Editor Type</th>
+                                    <th>Popular Examples</th>
+                                    <th>Key Features</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="badge-blue">A. Text-Based Editors</span>
+                                        <div class="cell-sub">(Code Editors) Write HTML code manually.</div>
+                                    </td>
+                                    <td>
+                                        Notepad (Windows)<br>
+                                        <strong>VS Code (Most Popular)</strong><br>
+                                        Sublime Text<br>
+                                        Atom
+                                    </td>
+                                    <td>Syntax highlighting, Auto-completion, Error detection, Extensions support</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="badge-orange">B. WYSIWYG Editors</span>
+                                        <div class="cell-sub">What You See Is What You Get. Generates HTML automatically.</div>
+                                    </td>
+                                    <td>
+                                        Adobe Dreamweaver<br>
+                                        Wix Editor<br>
+                                        Webflow
+                                    </td>
+                                    <td>Drag-and-drop interface, No coding required, Live preview</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Best HTML Editor for Beginners</span>
+                    </h2>
+                    <p><strong class="hl-text-blue">VS Code (Visual Studio Code)</strong> is the most recommended choice for beginners and professional developers alike because it is:</p>
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </span>
+                            <span><span class="pill-blue">Free &amp; lightweight</span> Fast to install and runs smoothly on most computers.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </span>
+                            <span><span class="pill-orange">Powerful extensions</span> Huge marketplace to add live previews, formatting, and snippets.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-teal" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </span>
+                            <span><span class="pill-slate">Easy to use</span> Clean interface designed for productive coding.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-purple" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </span>
+                            <span><span class="pill-blue">Multi-language support</span> Built-in support for HTML, CSS, and JavaScript.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">How to Create Your First HTML File</span>
+                    </h2>
+                    <p>Follow these step-by-step instructions to write and run your very first webpage:</p>
+
+                    <!-- Visual Workflow Tree -->
+                    <div class="info-box">
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            4-STEP BEGINNER WORKFLOW
+                        </h3>
+                        <div class="workflow-chain">
+                            <span class="tree-node node-dark">1. Open VS Code</span>
+                            <span class="wf-arrow">&rarr;</span>
+                            <span class="tree-node node-blue">2. Save index.html</span>
+                            <span class="wf-arrow">&rarr;</span>
+                            <span class="tree-node node-indigo">3. Write HTML Code</span>
+                            <span class="wf-arrow">&rarr;</span>
+                            <span class="tree-node node-orange">4. Open in Browser</span>
+                        </div>
+                    </div>
+
+                    <!-- Image Placeholder: Figure 2.2 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 2.2: 4-STEP WORKFLOW (Open VS Code &rarr; Save as index.html &rarr; Write HTML Code &rarr; Open in Browser)</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Four-step workflow from opening VS Code to viewing your page in the browser"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 2.2: Four-step workflow from opening VS Code to viewing your page in the browser.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Action Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="step-pill">Step 1: Open Editor</span></td>
+                                    <td>Launch your preferred editor such as VS Code or Notepad.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="step-pill">Step 2: Create New File</span></td>
+                                    <td>Click File &rarr; New File and save it as <code class="inline-code">index.html</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="step-pill">Step 3: Write HTML Code</span></td>
+                                    <td>Enter the basic HTML document structure shown in the code block below.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="step-pill">Step 4: Save File</span></td>
+                                    <td>Ensure the file name always ends with the <code class="inline-code">.html</code> extension.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="step-pill">Step 5: Run the File</span></td>
+                                    <td>Double-click the file, or right-click &rarr; Open with Browser.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="demo-tabs" data-tab-group="first-file-demo">
+                        <div class="tab-bar" role="tablist">
+                            <button type="button" class="tab-btn active" data-tab="code" role="tab" aria-selected="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                HTML Code
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="preview" role="tab" aria-selected="false">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Quick Preview
+                            </button>
+                        </div>
+
+                        <div class="tab-panel active" data-panel="code">
+                            <div class="code-window">
+                                <div class="code-header">
+                                    <div class="code-dots"><i></i><i></i><i></i></div>
+                                    <span class="file-label">INDEX.HTML &bull; BASIC HTML CODE</span>
+                                    <button type="button" class="copy-btn" aria-label="Copy code">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
   &lt;title&gt;My First Page&lt;/title&gt;
@@ -145,168 +395,705 @@
   &lt;p&gt;Hey there!&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-                </div>
-            </section>
+                            </div>
+                        </div>
 
-            <!-- Section 05 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">05</span> Output Example</h2>
-                <p>When you open <code class="inline-code">index.html</code> in any web browser, the heading and paragraph render cleanly inside the browser window:</p>
-
-                <!-- Rendered Output Preview of index.html -->
-                <div class="browser-preview">
-                    <div class="browser-bar">
-                        <span class="dots"><i></i><i></i><i></i></span>
-                        <span class="url-box">localhost:3000</span>
+                        <div class="tab-panel" data-panel="preview">
+                            <div class="browser-preview">
+                                <div class="browser-bar">
+                                    <span class="dots"><i></i><i></i><i></i></span>
+                                    <span class="url-box">localhost:3000/index.html</span>
+                                </div>
+                                <div class="browser-body browser-center">
+                                    <h1 class="preview-h1">Hello World!</h1>
+                                    <p class="preview-p">Hey there!</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="browser-body">
-                        <h1 class="preview-h1">Hello World!</h1>
-                        <p class="preview-p">Hey there!</p>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Output Example</span>
+                    </h2>
+                    <p>When you open <code class="inline-code">index.html</code> in any web browser, the heading and paragraph render cleanly inside the browser window:</p>
+
+                    <!-- Rendered Output Preview of index.html -->
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">localhost:3000</span>
+                        </div>
+                        <div class="browser-body browser-center">
+                            <h1 class="preview-h1">Hello World!</h1>
+                            <p class="preview-p">Hey there!</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Image Placeholder: Figure 2.3 -->
-                <div class="image-placeholder">
-                    <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                    <p class="placeholder-title">Figure 2.3: Browser preview of index.html</p>
-                    <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Browser preview of index.html displaying Hello World and Hey there"&gt;</code></p>
-                </div>
-                <p class="figure-caption">Figure 2.3: Browser preview of index.html displaying the rendered heading and paragraph.</p>
-            </section>
+                    <!-- Image Placeholder: Figure 2.3 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 2.3: Browser preview of index.html</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Browser preview of index.html displaying Hello World and Hey there"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 2.3: Browser preview of index.html displaying the rendered heading and paragraph.</p>
+                </section>
 
-            <!-- Section 06 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">06</span> Important Features of HTML Editors</h2>
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Feature</th>
-                                <th>How It Helps Developers</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong class="hl-text-blue">i. Syntax Highlighting</strong></td>
-                                <td>Uses different colors for tags, attributes, and text to make code easy to read.</td>
-                            </tr>
-                            <tr>
-                                <td><strong class="hl-text-orange">ii. Auto Completion</strong></td>
-                                <td>Automatically suggests tags such as <code class="inline-code">&lt;html&gt;</code>, <code class="inline-code">&lt;body&gt;</code>, and <code class="inline-code">&lt;h1&gt;</code> as you type.</td>
-                            </tr>
-                            <tr>
-                                <td><strong class="hl-text-red">iii. Error Detection</strong></td>
-                                <td>Highlights typos and unclosed tags immediately so you can fix mistakes faster.</td>
-                            </tr>
-                            <tr>
-                                <td><strong class="hl-text-green">iv. Live Preview</strong></td>
-                                <td>Allows you to view your webpage output instantly as you save changes.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">Important Features of HTML Editors</span>
+                    </h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>How It Helps Developers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong class="hl-text-blue">i. Syntax Highlighting</strong></td>
+                                    <td>Uses different colors for tags, attributes, and text to make code easy to read.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="hl-text-orange">ii. Auto Completion</strong></td>
+                                    <td>Automatically suggests tags such as <code class="inline-code">&lt;html&gt;</code>, <code class="inline-code">&lt;body&gt;</code>, and <code class="inline-code">&lt;h1&gt;</code> as you type.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="hl-text-red">iii. Error Detection</strong></td>
+                                    <td>Highlights typos and unclosed tags immediately so you can fix mistakes faster.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="hl-text-green">iv. Live Preview</strong></td>
+                                    <td>Allows you to view your webpage output instantly as you save changes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
 
-            <!-- Section 07 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">07</span> Recommended Extensions (VS Code)</h2>
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Extension Name</th>
-                                <th>Purpose</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="ext-tag">Live Server</span></td>
-                                <td>Run code instantly in the browser with automatic reload on save.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="ext-tag">Prettier</span></td>
-                                <td>Automatically format code with clean indentation and spacing.</td>
-                            </tr>
-                            <tr>
-                                <td><span class="ext-tag">HTML Snippets</span></td>
-                                <td>Provides quick shortcuts for faster HTML coding.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">Recommended Extensions (VS Code)</span>
+                    </h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Extension Name</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ext-tag">Live Server</span></td>
+                                    <td>Run code instantly in the browser with automatic reload on save.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ext-tag">Prettier</span></td>
+                                    <td>Automatically format code with clean indentation and spacing.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ext-tag">HTML Snippets</span></td>
+                                    <td>Provides quick shortcuts for faster HTML coding.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
 
-            <!-- Section 08 -->
-            <section class="card">
-                <h2 class="section-title"><span class="sec-num">08</span> Practice Exercises</h2>
-                <p>Complete these hands-on tasks in your HTML editor to reinforce what you have learned:</p>
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Exercise</th>
-                                <th>Task Instructions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Exercise 1</strong></td>
-                                <td>Create a webpage containing:<br>&bull; Heading: "My Profile"<br>&bull; Paragraph: "I am learning HTML"</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Exercise 2</strong></td>
-                                <td>Create a new file named <code class="inline-code">about.html</code> and add:<br>&bull; One heading<br>&bull; Two paragraphs</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Exercise 3</strong></td>
-                                <td>Open both HTML files in your web browser and verify that every heading and paragraph displays properly.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                <!-- Section 08 -->
+                <section class="card reveal warning-card" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li>Forgetting to save files with the <code class="inline-code">.html</code> extension.</li>
+                        <li>Not closing paired HTML tags properly (e.g., forgetting <code class="inline-code">&lt;/html&gt;</code>).</li>
+                        <li>Saving files in the wrong or unorganized folder location.</li>
+                        <li>Making spelling or typing errors inside tag names.</li>
+                    </ul>
+                </section>
 
-            <!-- Section 09 -->
-            <section class="card warning-card">
-                <h2 class="section-title"><span class="sec-num warn-num">09</span> Common Mistakes to Avoid</h2>
-                <ul class="clean-list mistake-list">
-                    <li>Forgetting to save files with the <code class="inline-code">.html</code> extension.</li>
-                    <li>Not closing paired HTML tags properly (e.g., forgetting <code class="inline-code">&lt;/html&gt;</code>).</li>
-                    <li>Saving files in the wrong or unorganized folder location.</li>
-                    <li>Making spelling or typing errors inside tag names.</li>
-                </ul>
-            </section>
+                <!-- Section 09 -->
+                <section class="card reveal tips-card" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Pro Tips for Students</span>
+                    </h2>
+                    <ul class="clean-list tip-list">
+                        <li>Always use VS Code for a modern development workflow.</li>
+                        <li>Practice daily &mdash; even 10-15 minutes builds strong coding habits.</li>
+                        <li>Use Live Server to see instant output while writing code.</li>
+                        <li>Keep all your HTML files and assets neatly organized in folders.</li>
+                    </ul>
+                </section>
 
-            <!-- Section 10 -->
-            <section class="card tips-card">
-                <h2 class="section-title"><span class="sec-num tip-num">10</span> Pro Tips for Students</h2>
-                <ul class="clean-list tip-list">
-                    <li>Always use VS Code for a modern development workflow.</li>
-                    <li>Practice daily - even 10-15 minutes builds strong coding habits.</li>
-                    <li>Use Live Server to see instant output while writing code.</li>
-                    <li>Keep all your HTML files and assets neatly organized in folders.</li>
-                </ul>
-            </section>
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always name your main entry file <code class="inline-code">index.html</code> and save files with lowercase names without spaces.</li>
+                        <li>Enable <strong>Auto Save</strong> and use <strong>Prettier</strong> in VS Code to keep your HTML cleanly indented.</li>
+                        <li>Write code manually in a text-based editor while learning instead of relying on drag-and-drop WYSIWYG tools.</li>
+                        <li>Organize CSS, images, and HTML pages in dedicated folders and test changes immediately with <strong>Live Server</strong>.</li>
+                    </ul>
+                </section>
 
-            <!-- Section 11 -->
-            <section class="card summary-card">
-                <h2 class="section-title"><span class="sec-num">11</span> Chapter Summary</h2>
-                <div class="summary-stack">
-                    <div class="sum-item">HTML editors help developers create, structure, and preview web pages.</div>
-                    <div class="sum-item">The two main types are Text-based editors and WYSIWYG editors.</div>
-                    <div class="sum-item">VS Code is the best HTML editor for beginners.</div>
-                    <div class="sum-item">Consistent practice by building simple pages is the fastest way to learn.</div>
-                </div>
-            </section>
+                <!-- Section 11: Interactive Interview Q&A Accordion -->
+                <section class="card reveal" id="sec-11">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-orange">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>11</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+                    <p>Tap any question card below to reveal or hide the answer:</p>
 
-        </main>
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">What is an HTML editor?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">An HTML editor is a software application used to write, edit, format, and preview HTML documents cleanly and efficiently.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">Difference between Text-based and WYSIWYG editors?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>Text-based editors</strong> (like VS Code) let you write raw HTML code manually with full control, whereas <strong>WYSIWYG editors</strong> (like Wix or Webflow) provide visual drag-and-drop tools and generate HTML automatically.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">Why is VS Code preferred over Notepad for HTML?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">VS Code offers syntax highlighting, Emmet auto-completion, instant error detection, formatting extensions (Prettier), and Live Server previews, which Notepad lacks.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">Which file extension is required to run an HTML file in a browser?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">An HTML file must be saved with the <code class="inline-code">.html</code> (or <code class="inline-code">.htm</code>) extension so browsers parse and render it as a webpage instead of plain text.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">What does the Live Server extension do in VS Code?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Live Server launches a local development server (e.g., <code class="inline-code">localhost</code>) and automatically reloads the browser tab whenever you save changes to your HTML or CSS files.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q6</span>
+                                <span class="qa-question">Why is index.html commonly used as the first file name?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Web servers automatically look for <code class="inline-code">index.html</code> as the default homepage when a user visits a website folder or root URL.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Practice Exercises (Hands-On Tasks) -->
+                <section class="card reveal exercises-section" id="sec-12">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>12</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 3 Done</span>
+                    </div>
+                    <p>Complete these hands-on tasks in your HTML editor to reinforce what you have learned. Tap <strong>Mark Done</strong> after testing each exercise!</p>
+
+                    <div class="ex-progress-track">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">LEVEL 1 &bull; FIRST PAGE</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 1: My Profile Page</h3>
+                            <ul class="ex-tasks">
+                                <li>Create a webpage in your editor containing:</li>
+                                <li>Heading: <code class="inline-code">"My Profile"</code> using <code class="inline-code">&lt;h1&gt;</code></li>
+                                <li>Paragraph: <code class="inline-code">"I am learning HTML"</code> using <code class="inline-code">&lt;p&gt;</code></li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Save the file as <code class="inline-code">profile.html</code>, type <code class="inline-code">!</code> + Tab in VS Code for boilerplate, and add <code class="inline-code">&lt;h1&gt;My Profile&lt;/h1&gt;</code> and <code class="inline-code">&lt;p&gt;I am learning HTML&lt;/p&gt;</code> inside <code class="inline-code">&lt;body&gt;</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">LEVEL 2 &bull; NEW FILE</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 2: Create about.html</h3>
+                            <ul class="ex-tasks">
+                                <li>Create a new file named <code class="inline-code">about.html</code>.</li>
+                                <li>Add one heading (<code class="inline-code">&lt;h1&gt;</code>).</li>
+                                <li>Add two paragraphs (<code class="inline-code">&lt;p&gt;</code>) describing your goals.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Make sure the filename ends with <code class="inline-code">.html</code> and every <code class="inline-code">&lt;p&gt;</code> tag has a matching <code class="inline-code">&lt;/p&gt;</code> closing tag.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">LEVEL 3 &bull; BROWSER TEST</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 3: Verify in Browser</h3>
+                            <ul class="ex-tasks">
+                                <li>Open both HTML files in your web browser (or Live Server).</li>
+                                <li>Verify that every heading and paragraph displays properly without raw tags showing.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                In VS Code, right-click inside your HTML file and select <strong>"Open with Live Server"</strong> to preview changes automatically whenever you save!
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 13: Interactive Quick Revision -->
+                <section class="card reveal revision-card" id="sec-13">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-accent">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>13</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                    </div>
+                    <div class="revision-grid summary-rev-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="s1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>HTML Editors</strong> help create, edit, and preview web pages.</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="s2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Text-based vs WYSIWYG</strong> = manual coding vs drag-and-drop.</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="s3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>VS Code</strong> = best free editor with syntax &amp; Emmet support.</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="s4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>.html / index.html</strong> = required extension &amp; entry file.</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="s5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Live Server &amp; Prettier</strong> = instant reload &amp; clean formatting.</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="s6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Daily Practice</strong> = fastest way to master HTML tags.</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
 
         <!-- Footer -->
         <footer class="doc-footer">
-            <span>CodeCloner. Chapter 02: HTML Editors</span>
-            <span>Page 1 - 5 (Complete Guide)</span>
+            <span>CodeCloner &bull; Chapter 02: HTML Editors</span>
+            <span>Interactive Complete Guide &bull; 13 Sections</span>
         </footer>
     </div>
 
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Drawer Toggle
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Code / Live Output Tab Switcher
+            document.querySelectorAll('.demo-tabs').forEach((group) => {
+                const buttons = group.querySelectorAll('.tab-btn');
+                const panels = group.querySelectorAll('.tab-panel');
+                buttons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.dataset.tab;
+                        buttons.forEach((b) => {
+                            const active = b === btn;
+                            b.classList.toggle('active', active);
+                            b.setAttribute('aria-selected', String(active));
+                        });
+                        panels.forEach((p) => {
+                            p.classList.toggle('active', p.dataset.panel === target);
+                        });
+                    });
+                });
+            });
+
+            // 6. Interview Q&A Accordion (Section 11)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 7. Practice Exercises Tracking & Hints (Section 12)
+            const EX_STORAGE_KEY = 'codecloner_ch02_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 8. Interactive Quick Revision Checklist (Section 13)
+            const REV_STORAGE_KEY = 'codecloner_ch02_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
 </body>
 </html>
