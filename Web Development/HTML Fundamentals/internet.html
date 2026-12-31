@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Internet Fundamentals</title>
+    <link rel="stylesheet" href="internet.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Module 00 &bull; Internet Fundamentals</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">MODULE 00</span>
+                <h3>Internet Fundamentals &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What is the Internet?</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> History &amp; Internet vs WWW</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Types of Networks (PAN, LAN, MAN, WAN)</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Core Components of the Internet</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> How the Internet Works (Simulator)</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> IP Address, MAC Address &amp; DNS</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Protocols (TCP/IP, HTTP, HTTPS)</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Anatomy of a URL &amp; HTTP</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Web Pages, Websites &amp; Browsers</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Internet Architecture Tree</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Common Mistakes &amp; Myths</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Best Practices</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Common Interview Questions</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Practice Exercises</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">15 Interactive Sections</span>
+            </div>
+            <div class="chapter-meta">FOUNDATION MODULE &bull; WEB DEVELOPMENT FUNDAMENTALS</div>
+            <h1>Internet Fundamentals</h1>
+            <p class="subtitle">Complete Detailed Guide &mdash; History, Networks (LAN/WAN), Components, DNS, IP, Protocols (HTTP/HTTPS), Web Pages, Live Request Simulator &amp; Interview Q&amp;A</p>
+
+            <!-- Quick Stats Strip -->
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                    <span>4 Network Types</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>6-Step Live Simulator</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>4 Exercises</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>6 Interview Q&amp;As</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Scroll Chips (Mobile & Tablet App Navigation) -->
+        <nav class="quick-nav-strip" aria-label="Quick topic jump">
+            <a href="#sec-01" class="q-chip active">01 Internet</a>
+            <a href="#sec-02" class="q-chip">02 History</a>
+            <a href="#sec-03" class="q-chip">03 Networks</a>
+            <a href="#sec-04" class="q-chip">04 Components</a>
+            <a href="#sec-05" class="q-chip">05 Working Lab</a>
+            <a href="#sec-06" class="q-chip">06 IP &amp; DNS</a>
+            <a href="#sec-07" class="q-chip">07 Protocols</a>
+            <a href="#sec-08" class="q-chip">08 URL &amp; HTTP</a>
+            <a href="#sec-09" class="q-chip">09 Web Pages</a>
+            <a href="#sec-10" class="q-chip">10 Tree</a>
+            <a href="#sec-11" class="q-chip">11 Mistakes</a>
+            <a href="#sec-12" class="q-chip">12 Best Practices</a>
+            <a href="#sec-13" class="q-chip">13 Interview</a>
+            <a href="#sec-14" class="q-chip">14 Exercises</a>
+            <a href="#sec-15" class="q-chip">15 Revision</a>
+        </nav>
+
+        <!-- Responsive Workspace Grid -->
+        <div class="workspace-shell">
+
+            <!-- Desktop Sticky Sidebar TOC -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Module Roadmap</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar">
+                            <div class="sp-fill" id="sidebarExFill"></div>
+                        </div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What is the Internet?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> History &amp; Internet vs WWW</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Types of Networks</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Core Components</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> How Internet Works Lab</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> IP, MAC &amp; DNS</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Protocols (HTTP/HTTPS)</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Anatomy of a URL</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Web Pages &amp; Browsers</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Architecture Tree</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Common Mistakes</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Best Practices</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Interview Q&amp;A</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Practice Exercises</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What is the Internet?</span>
+                    </h2>
+                    <p>The <strong>Internet</strong> (short for <em>Interconnected Network</em>) is a global network of billions of computers, smartphones, servers, and smart devices connected together to share data and communicate instantly across the world.</p>
+
+                    <div class="highlight-stack">
+                        <div class="hl-item hl-blue">
+                            <span class="hl-tag">NETWORK OF NETWORKS</span>
+                            <span>It links millions of private, public, academic, business, and government networks using fiber-optic cables, satellites, and wireless signals.</span>
+                        </div>
+                        <div class="hl-item hl-orange">
+                            <span class="hl-tag">DECENTRALIZED</span>
+                            <span>No single person, company, or country owns the Internet &mdash; it runs smoothly through shared global standards called <strong>Protocols</strong> (TCP/IP).</span>
+                        </div>
+                    </div>
+
+                    <!-- Image Placeholder: Figure 0.1 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 0.1: WHAT IS THE INTERNET? GLOBAL NETWORK OF NETWORKS</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Global Internet Network Diagram"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 0.1: Devices, local networks, ISPs, and servers interconnected across the globe.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">History of the Internet &amp; Internet vs. WWW</span>
+                    </h2>
+                    <p>Before websites existed, the Internet started as a military and university research project in the late 1960s:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Milestone</th>
+                                    <th>Key Fact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">1969</span></td>
+                                    <td><strong>ARPANET</strong></td>
+                                    <td>First packet-switched network by US Dept. of Defense connecting 4 universities.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-indigo">1983</span></td>
+                                    <td><strong>TCP/IP Adopted</strong></td>
+                                    <td>Vint Cerf &amp; Bob Kahn's TCP/IP became the official standard &mdash; birth of the modern Internet.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">1989</span></td>
+                                    <td><strong>World Wide Web (WWW)</strong></td>
+                                    <td>Invented by <strong>Tim Berners-Lee</strong> at CERN along with HTML, URL, and HTTP.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">1993</span></td>
+                                    <td><strong>Mosaic Browser</strong></td>
+                                    <td>First popular graphical web browser that displayed images and text together.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">Today</span></td>
+                                    <td><strong>Cloud, 5G &amp; AI Web</strong></td>
+                                    <td>5+ billion users accessing streaming, web apps, cloud computing, and IoT globally.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            INTERNET vs. WORLD WIDE WEB (WWW)
+                        </h3>
+                        <p class="story-p"><strong>Internet</strong> is the physical infrastructure (cables, routers, servers &mdash; like roads and highways). <strong>World Wide Web</strong> is the system of interlinked web pages and websites that travel over the Internet (like cars driving on those roads).</p>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="6" rx="1"/><path d="M5 8v4h14V8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Types of Computer Networks</span>
+                    </h2>
+                    <p>Networks are classified based on the geographical area they cover:</p>
+
+                    <!-- Image Placeholder: Figure 0.2 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 0.2: TYPES OF NETWORKS &mdash; PAN, LAN, MAN &amp; WAN</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="PAN LAN MAN WAN Comparison"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 0.2: Visual comparison of network coverage from Personal Area Network (PAN) up to Wide Area Network (WAN).</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Full Form</th>
+                                    <th>Coverage Area</th>
+                                    <th>Real Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">PAN</span></td>
+                                    <td>Personal Area Network</td>
+                                    <td>1 &ndash; 10 meters (individual)</td>
+                                    <td>Bluetooth earphones, Smartwatch, Hotspot</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">LAN</span></td>
+                                    <td>Local Area Network</td>
+                                    <td>One room, home, school, or office</td>
+                                    <td>Home Wi-Fi router, Computer Lab Ethernet</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">MAN</span></td>
+                                    <td>Metropolitan Area Network</td>
+                                    <td>Across a city (5 &ndash; 50 km)</td>
+                                    <td>City-wide Cable TV or University Campus network</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">WAN</span></td>
+                                    <td>Wide Area Network</td>
+                                    <td>Countries &amp; Continents</td>
+                                    <td><strong>The Internet</strong>, Banking Networks</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">Core Components of the Internet</span>
+                    </h2>
+                    <p>To send or receive even a single webpage, these essential hardware and service components work together:</p>
+
+                    <div class="sections-grid">
+                        <div class="sec-pill pill-blue">
+                            <div class="pill-top"><code class="inline-code">1. Client</code><span class="pill-tag">Requester</span></div>
+                            <span>Your phone, laptop, or web browser that asks for a webpage.</span>
+                        </div>
+                        <div class="sec-pill pill-indigo">
+                            <div class="pill-top"><code class="inline-code">2. Server</code><span class="pill-tag">Responder</span></div>
+                            <span>Powerful computer running 24/7 storing websites, files, and databases.</span>
+                        </div>
+                        <div class="sec-pill pill-orange">
+                            <div class="pill-top"><code class="inline-code">3. ISP</code><span class="pill-tag">Gateway</span></div>
+                            <span>Internet Service Provider (Jio, Airtel, BSNL, AT&amp;T) that connects you to the Internet.</span>
+                        </div>
+                        <div class="sec-pill pill-blue">
+                            <div class="pill-top"><code class="inline-code">4. Router</code><span class="pill-tag">Traffic Guide</span></div>
+                            <span>Directs data packets along the fastest path between networks.</span>
+                        </div>
+                        <div class="sec-pill pill-indigo">
+                            <div class="pill-top"><code class="inline-code">5. Modem</code><span class="pill-tag">Translator</span></div>
+                            <span>Converts digital computer signals into ISP fiber/cable signals and back.</span>
+                        </div>
+                        <div class="sec-pill pill-orange">
+                            <div class="pill-top"><code class="inline-code">6. Cables &amp; Wireless</code><span class="pill-tag">Media</span></div>
+                            <span>Undersea fiber-optic cables (99% global traffic), Wi-Fi, and 4G/5G towers.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">How the Internet Works (Step-by-Step)</span>
+                    </h2>
+                    <p>When you type a website address like <code class="inline-code">https://codecloner.com</code> and press Enter, this 6-step process happens in milliseconds:</p>
+
+                    <!-- Image Placeholder: Figure 0.3 -->
+                    <div class="image-placeholder">
+                        <div class="placeholder-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
+                        <p class="placeholder-title">Figure 0.3: HOW THE INTERNET WORKS &mdash; REQUEST &amp; RESPONSE FLOW</p>
+                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Client DNS Server Browser Working Diagram"&gt;</code></p>
+                    </div>
+                    <p class="figure-caption">Figure 0.3: Step-by-step data flow from browser URL input through DNS and TCP/IP to final page rendering.</p>
+
+                    <!-- Interactive 6-Step Request Simulator -->
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">INTERACTIVE SIMULATOR</span>
+                                <strong>Trace a Website Request!</strong>
+                            </div>
+                            <button type="button" class="mini-action-btn" id="nextStepBtn">Next Step &rarr;</button>
+                        </div>
+
+                        <div class="pg-controls" id="simStepButtons">
+                            <button type="button" class="pg-toggle active" data-step="0">1. Type URL</button>
+                            <button type="button" class="pg-toggle" data-step="1">2. DNS Lookup</button>
+                            <button type="button" class="pg-toggle" data-step="2">3. TCP/TLS</button>
+                            <button type="button" class="pg-toggle" data-step="3">4. HTTP GET</button>
+                            <button type="button" class="pg-toggle" data-step="4">5. Data Packets</button>
+                            <button type="button" class="pg-toggle" data-step="5">6. Render Page</button>
+                        </div>
+
+                        <div class="pg-stage sim-stage">
+                            <div class="sim-step-badge" id="simStepBadge">STEP 1 OF 6</div>
+                            <h4 class="sim-step-title" id="simStepTitle">You Type a URL in the Browser</h4>
+                            <p class="sim-step-desc" id="simStepDesc">You enter https://codecloner.com in Chrome/Safari. The browser checks its cache to see if it already knows the website's IP address.</p>
+                        </div>
+                        <div class="pg-css-readout">
+                            <code id="simPacketLog">[Browser] Input URL: https://codecloner.com &rarr; Preparing lookup...</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">IP Address, MAC Address &amp; DNS</span>
+                    </h2>
+                    <p>Every device and website needs a unique address on the network so data reaches the exact right destination:</p>
+
+                    <div class="elements-stack">
+                        <div class="element-block">
+                            <div class="element-head">
+                                <span class="element-label">1. IP ADDRESS (INTERNET PROTOCOL)</span>
+                                <span class="element-chip">Logical Network Address</span>
+                            </div>
+                            <p>A unique numerical address assigned to each device connected to a network &mdash; just like your home postal address.</p>
+                            <div class="code-window compact">
+                                <div class="code-header">
+                                    <span class="file-label">IPv4 vs IPv6 FORMAT</span>
+                                    <button type="button" class="copy-btn" aria-label="Copy code">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre><code># IPv4 (32-bit, ~4.3 billion addresses)
+192.168.1.1
+
+# IPv6 (128-bit, virtually unlimited addresses)
+2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="element-block">
+                            <div class="element-head">
+                                <span class="element-label">2. MAC ADDRESS (MEDIA ACCESS CONTROL)</span>
+                                <span class="element-chip">Permanent Hardware ID</span>
+                            </div>
+                            <p>A permanent physical address burned into your device's network card (Wi-Fi/Ethernet chip) by the manufacturer (e.g., <code class="inline-code">00:1A:2B:3C:4D:5E</code>).</p>
+                        </div>
+
+                        <div class="element-block">
+                            <div class="element-head">
+                                <span class="element-label">3. DNS (DOMAIN NAME SYSTEM)</span>
+                                <span class="element-chip">Phonebook of the Internet</span>
+                            </div>
+                            <p>Humans remember names like <code class="inline-code">google.com</code>, while computers use IP addresses like <code class="inline-code">142.250.190.46</code>. <strong>DNS</strong> translates domain names into IP addresses automatically!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">Internet Protocols (TCP/IP, HTTP, HTTPS)</span>
+                    </h2>
+                    <p><strong>Protocols</strong> are agreed-upon rules that tell devices how to format, break into packets, encrypt, and deliver data reliably:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Protocol</th>
+                                    <th>Full Form</th>
+                                    <th>Port</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">TCP/IP</code></td>
+                                    <td>Transmission Control / Internet Protocol</td>
+                                    <td>Core</td>
+                                    <td>Breaks data into packets, routes them, and reassembles them accurately.</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">HTTP</code></td>
+                                    <td>HyperText Transfer Protocol</td>
+                                    <td>80</td>
+                                    <td>Transfers web pages between browser and server (plain/unencrypted).</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">HTTPS</code></td>
+                                    <td>HTTP Secure (with SSL/TLS)</td>
+                                    <td>443</td>
+                                    <td><strong>Encrypted</strong> version of HTTP; protects passwords &amp; payments.</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">FTP</code></td>
+                                    <td>File Transfer Protocol</td>
+                                    <td>21</td>
+                                    <td>Uploads and downloads files between a client and a server.</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">SMTP</code></td>
+                                    <td>Simple Mail Transfer Protocol</td>
+                                    <td>25 / 587</td>
+                                    <td>Sends emails across mail servers.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">Anatomy of a URL &amp; HTTP Messages</span>
+                    </h2>
+                    <p>A <strong>URL (Uniform Resource Locator)</strong> is the complete web address of any resource on the Internet:</p>
+
+                    <!-- Visual URL Breakdown Bar -->
+                    <div class="element-anatomy-visual" aria-label="URL Parts Breakdown">
+                        <div class="eav-part eav-open">
+                            <small>Protocol</small>
+                            <code>https://</code>
+                        </div>
+                        <div class="eav-part eav-total">
+                            <small>Domain Name</small>
+                            <code>codecloner.com</code>
+                        </div>
+                        <div class="eav-part eav-content">
+                            <small>Path</small>
+                            <code>/html/intro.html</code>
+                        </div>
+                        <div class="eav-part eav-close">
+                            <small>Query</small>
+                            <code>?ch=1</code>
+                        </div>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">HTTP REQUEST &amp; SERVER RESPONSE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code># 1. Browser Sends HTTP Request
+GET /html/intro.html HTTP/1.1
+Host: codecloner.com
+
+# 2. Server Sends HTTP Response
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;...&lt;/html&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Web Pages, Websites, Browsers &amp; Search Engines</span>
+                    </h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Term</th>
+                                    <th>Definition</th>
+                                    <th>Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">Web Page</span></td>
+                                    <td>A single document written in HTML, styled with CSS, viewed in a browser.</td>
+                                    <td><code class="inline-code">about.html</code>, Login page</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">Website</span></td>
+                                    <td>A collection of linked web pages hosted under one domain name.</td>
+                                    <td><code class="inline-code">wikipedia.org</code>, <code class="inline-code">github.com</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">Web Browser</span></td>
+                                    <td>Software installed on your device that fetches &amp; renders HTML/CSS/JS.</td>
+                                    <td>Google Chrome, Firefox, Edge, Safari</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">Search Engine</span></td>
+                                    <td>A web service that crawls, indexes, and helps find websites using keywords.</td>
+                                    <td>Google Search, Bing, DuckDuckGo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="sub-heading">Static vs. Dynamic Web Pages</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Static Web Page</th>
+                                    <th>Dynamic Web Page</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Fixed content &mdash; looks the same for every user.</td>
+                                    <td>Changes dynamically per user, login, or database data.</td>
+                                </tr>
+                                <tr>
+                                    <td>Built with HTML &amp; CSS only; super fast to load.</td>
+                                    <td>Uses JavaScript + Backend (Node, Python, PHP) + Database.</td>
+                                </tr>
+                                <tr>
+                                    <td>Example: Documentation notes, Portfolio page.</td>
+                                    <td>Example: Instagram feed, Amazon cart, YouTube.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Internet Architecture Hierarchy Tree</span>
+                    </h2>
+                    <p>See how the physical network, servers, protocols, and web pages stack from hardware up to your browser screen:</p>
+
+                    <div class="info-box">
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            INTERNET &amp; WEB HIERARCHY TREE
+                        </h3>
+                        <div class="dom-tree" role="tree" aria-label="Internet Architecture Tree">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">The Internet (WAN)</span>
+                                    <span class="tree-role">Global Physical Network</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-teal">Backbone &amp; ISPs</span>
+                                            <span class="tree-role">Fiber Cables, Satellites &amp; Routers</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-indigo">Local Network (LAN)</span>
+                                                    <span class="tree-role">Wi-Fi Router &amp; Modem</span>
+                                                </div>
+                                                <ul class="tree-branch">
+                                                    <li>
+                                                        <div class="tree-row">
+                                                            <span class="tree-node node-blue">Client Browser</span>
+                                                            <span class="tree-role">Sends HTTP Request via IP</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-indigo">DNS &amp; Web Servers</span>
+                                                    <span class="tree-role">Resolves Domain &amp; Hosts Files</span>
+                                                </div>
+                                                <ul class="tree-branch">
+                                                    <li>
+                                                        <div class="tree-row">
+                                                            <span class="tree-node node-orange">World Wide Web (WWW)</span>
+                                                            <span class="tree-role">Websites &amp; Web Pages (HTML/CSS/JS)</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="card reveal warning-card" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes &amp; Myths to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li>Thinking <strong>Internet</strong> and <strong>World Wide Web (WWW)</strong> are the same &mdash; WWW is only one service running on the Internet.</li>
+                        <li>Confusing a <strong>Web Browser</strong> (Chrome) with a <strong>Search Engine</strong> (Google).</li>
+                        <li>Assuming <strong>Wi-Fi</strong> is the Internet &mdash; Wi-Fi only connects your device locally to a router.</li>
+                        <li>Entering sensitive passwords or card details on plain <code class="inline-code">http://</code> sites without <code class="inline-code">https://</code> encryption.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 12 -->
+                <section class="card reveal" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always verify the <code class="inline-code">https://</code> padlock before submitting forms, logins, or payments.</li>
+                        <li>Use clear, lowercase, hyphenated URL paths (e.g., <code class="inline-code">/html-tables.html</code>) for better SEO and sharing.</li>
+                        <li>Keep webpage files (HTML, CSS, images) lightweight so they travel quickly over mobile networks.</li>
+                        <li>Use Browser Developer Tools (<code class="inline-code">F12 &rarr; Network</code>) to inspect HTTP status codes like <code class="inline-code">200 OK</code> and <code class="inline-code">404 Not Found</code>.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13: Interactive Interview Q&A Accordion -->
+                <section class="card reveal" id="sec-13">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-orange">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>13</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+                    <p>Tap any question card below to reveal or hide the answer:</p>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">Difference between the Internet and the World Wide Web?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The <strong>Internet</strong> is the global network of connected computers, cables, and routers. The <strong>World Wide Web (WWW)</strong> is the collection of websites and web pages accessed over the Internet using HTTP/HTTPS.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">What is DNS and why do we need it?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>DNS (Domain Name System)</strong> acts like the phonebook of the Internet. It translates human-readable domain names (like <code class="inline-code">google.com</code>) into numeric IP addresses (like <code class="inline-code">142.250.190.46</code>).</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">What is the difference between HTTP and HTTPS?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>HTTP</strong> (Port 80) sends web data in plain text, whereas <strong>HTTPS</strong> (Port 443) uses SSL/TLS encryption so data cannot be read or tampered with in transit.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">What happens when you type a URL in the browser and press Enter?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The browser performs a <strong>DNS lookup</strong> to get the server's IP, establishes a <strong>TCP/TLS connection</strong>, sends an <strong>HTTP GET request</strong>, receives HTML/CSS/JS packets (<code class="inline-code">200 OK</code>), and renders the webpage on screen.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">Difference between IPv4 and IPv6?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>IPv4</strong> uses 32-bit decimal addresses (e.g., <code class="inline-code">192.168.1.1</code>, ~4.3 billion total), while <strong>IPv6</strong> uses 128-bit hexadecimal addresses (e.g., <code class="inline-code">2001:0db8:...</code>) supporting trillions of devices.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q6</span>
+                                <span class="qa-question">Difference between a Web Browser and a Search Engine?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">A <strong>Web Browser</strong> (Chrome, Edge) is software on your device used to open and display websites, while a <strong>Search Engine</strong> (Google, Bing) is a website that searches and lists links across the web.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 14: Practice Exercises (Hands-On Lab) -->
+                <section class="card reveal exercises-section" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+                    <p>Try these practical networking and browser tasks to see Internet Fundamentals in action. Tap <strong>Mark Done</strong> after completing each one!</p>
+
+                    <div class="ex-progress-track">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">LEVEL 1 &bull; DEVTOOLS</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 1: Inspect HTTP Network Requests</h3>
+                            <ul class="ex-tasks">
+                                <li>Open any website in Chrome/Edge and press <code class="inline-code">F12</code> &rarr; <strong>Network</strong> tab.</li>
+                                <li>Reload the page (<code class="inline-code">Ctrl+R</code>) and inspect the first document row.</li>
+                                <li>Note down its <strong>Status Code</strong> (<code class="inline-code">200</code>), <strong>Method</strong> (<code class="inline-code">GET</code>), and <strong>Remote IP</strong>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Click the very top entry in the Network list (usually the domain name or <code class="inline-code">index.html</code>) and open the <strong>Headers</strong> tab to see Remote Address and Request Method.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">LEVEL 2 &bull; DNS TERMINAL</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 2: Test DNS Resolution Live</h3>
+                            <ul class="ex-tasks">
+                                <li>Open Command Prompt / PowerShell / Terminal.</li>
+                                <li>Run <code class="inline-code">nslookup google.com</code> or <code class="inline-code">ping github.com</code>.</li>
+                                <li>Observe the IP address returned by your DNS server and the response time in <code class="inline-code">ms</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Look for the line <code class="inline-code">Reply from ... time=...ms</code> &mdash; that proves packets traveled from your device to the server and back!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">LEVEL 3 &bull; URL ANATOMY</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 3: Break Down Real URLs</h3>
+                            <ul class="ex-tasks">
+                                <li>Pick any YouTube or Google Search URL from your browser bar.</li>
+                                <li>Identify its <strong>Protocol</strong>, <strong>Domain Name</strong>, <strong>Path</strong>, and <strong>Query Parameters</strong> (<code class="inline-code">?key=value</code>).</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Everything before <code class="inline-code">://</code> is the protocol, after <code class="inline-code">://</code> up to the first <code class="inline-code">/</code> is the domain, and everything after <code class="inline-code">?</code> is query data!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">LEVEL 4 &bull; STATIC vs DYNAMIC</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 4: Audit Static vs Dynamic Pages</h3>
+                            <ul class="ex-tasks">
+                                <li>Compare one local HTML file (<code class="inline-code">chapter_1.html</code>) with a live web app (e.g., <code class="inline-code">github.com</code>).</li>
+                                <li>Check which uses <code class="inline-code">file://</code> vs <code class="inline-code">https://</code>, and list 2 dynamic features on the web app.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Local files opened directly from your folder use the <code class="inline-code">file:///</code> scheme, while hosted sites use <code class="inline-code">https://</code> with user login, search, and live feeds.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 15: Interactive Quick Revision -->
+                <section class="card reveal revision-card" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-accent">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 9 Revised</span>
+                    </div>
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Internet</strong> = global network of networks (1969 ARPANET)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>WWW</strong> = web pages running over the Internet (1989)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>PAN, LAN, MAN, WAN</strong> = network scales</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Client &amp; Server</strong> = requester &amp; responder</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>ISP &amp; Router</strong> = gateway &amp; packet traffic guide</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>IP Address</strong> = unique device address (IPv4 / IPv6)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r7">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>DNS</strong> = translates domain names to IP addresses</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r8">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>HTTP vs HTTPS</strong> = plain vs SSL/TLS encrypted</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r9">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Browser vs Search Engine</strong> = viewer vs finder</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Module 00: Internet Fundamentals</span>
+            <span>Interactive Complete Guide &bull; 15 Sections</span>
+        </footer>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Drawer Toggle
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Interactive 6-Step Request Simulator (Section 05)
+            const simSteps = [
+                {
+                    badge: 'STEP 1 OF 6',
+                    title: 'You Type a URL in the Browser',
+                    desc: 'You enter https://codecloner.com in Chrome or Safari. The browser first checks its local cache to see if it already saved the site\'s IP address.',
+                    log: '[Browser] Input URL: https://codecloner.com -> Checking local DNS cache...'
+                },
+                {
+                    badge: 'STEP 2 OF 6',
+                    title: 'DNS Server Translates Domain to IP',
+                    desc: 'The browser asks a DNS server: "What is the IP address for codecloner.com?" DNS replies with a numerical IP like 104.21.45.12.',
+                    log: '[DNS Lookup] codecloner.com -> Resolved IP: 104.21.45.12 (14 ms)'
+                },
+                {
+                    badge: 'STEP 3 OF 6',
+                    title: 'TCP & TLS Secure Handshake',
+                    desc: 'Your browser and the server perform a quick handshake over Port 443 to open a reliable, encrypted HTTPS tunnel.',
+                    log: '[TCP/TLS] 3-way handshake complete -> Encrypted HTTPS channel active'
+                },
+                {
+                    badge: 'STEP 4 OF 6',
+                    title: 'Browser Sends HTTP GET Request',
+                    desc: 'The browser sends an HTTP request asking the server for the webpage file (e.g., GET /index.html HTTP/1.1).',
+                    log: '[HTTP Request] GET /index.html HTTP/1.1 (Host: codecloner.com)'
+                },
+                {
+                    badge: 'STEP 5 OF 6',
+                    title: 'Server Sends Back Data Packets',
+                    desc: 'The web server responds with 200 OK and breaks the HTML, CSS, and image files into tiny TCP/IP packets routed across fiber cables.',
+                    log: '[Server Response] HTTP/1.1 200 OK -> Streaming HTML/CSS/JS packets...'
+                },
+                {
+                    badge: 'STEP 6 OF 6',
+                    title: 'Browser Renders the Webpage',
+                    desc: 'Your browser reassembles the packets, builds the HTML DOM tree, applies CSS styling, runs JavaScript, and paints the page on your screen!',
+                    log: '[Browser] DOM built + CSS applied -> Webpage displayed in 120 ms!'
+                }
+            ];
+
+            let currentSimStep = 0;
+            const simStepButtons = Array.from(document.querySelectorAll('#simStepButtons .pg-toggle'));
+            const simStepBadge = document.getElementById('simStepBadge');
+            const simStepTitle = document.getElementById('simStepTitle');
+            const simStepDesc = document.getElementById('simStepDesc');
+            const simPacketLog = document.getElementById('simPacketLog');
+            const nextStepBtn = document.getElementById('nextStepBtn');
+
+            function setSimStep(index) {
+                currentSimStep = index % simSteps.length;
+                const data = simSteps[currentSimStep];
+                simStepButtons.forEach((b, idx) => b.classList.toggle('active', idx === currentSimStep));
+                if (simStepBadge) simStepBadge.textContent = data.badge;
+                if (simStepTitle) simStepTitle.textContent = data.title;
+                if (simStepDesc) simStepDesc.textContent = data.desc;
+                if (simPacketLog) simPacketLog.textContent = data.log;
+            }
+
+            simStepButtons.forEach((btn) => {
+                btn.addEventListener('click', () => setSimStep(Number(btn.dataset.step || 0)));
+            });
+            nextStepBtn?.addEventListener('click', () => setSimStep(currentSimStep + 1));
+
+            // 6. Interview Q&A Accordion (Section 13)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 7. Practice Exercises Tracking & Hints (Section 14)
+            const EX_STORAGE_KEY = 'codecloner_internet_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 8. Interactive Quick Revision Checklist (Section 15)
+            const REV_STORAGE_KEY = 'codecloner_internet_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>
