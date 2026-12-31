@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="author" content="CodeCloner">
+    <title>Convert Any Website into an Android App Using Java &amp; WebView | Complete Android Studio Tutorial - CodeCloner</title>
+    <meta name="description" content="Learn how to convert any website into an Android app using Java, XML, and Android WebView in Android Studio. Complete step-by-step beginner tutorial with ProgressBar, JavaScript, DOM Storage, INTERNET permission, and back button handling.">
+    <meta name="keywords" content="convert website into android app, android webview tutorial java, android studio webview example, webview progressbar android, android back button webview, OnBackPressedCallback webview, activity_main xml webview, android internet permission manifest, webview demo java, codecloner android tutorial">
+    <link rel="canonical" href="https://code-cloner.vercel.app/articles/android/convert-web-into-app">
+
+    <!-- Open Graph / Social Sharing SEO -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="CodeCloner">
+    <meta property="og:title" content="Convert Any Website into an Android App Using Java &amp; WebView | Complete Android Studio Tutorial">
+    <meta property="og:description" content="Step-by-step beginner Android Studio tutorial to convert any website into a functional Android app using Java, XML, WebView, ProgressBar, and back navigation.">
+    <meta property="og:url" content="https://code-cloner.vercel.app/articles/android/convert-web-into-app">
+    <meta property="og:image" content="https://code-cloner.vercel.app/og-webview-android-tutorial.png">
+
+    <!-- Twitter Card SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Convert Any Website into an Android App Using Java &amp; WebView | CodeCloner">
+    <meta name="twitter:description" content="Build a complete WebView Android app in Java &amp; XML with ProgressBar, JavaScript, DOM Storage, and Android back button navigation.">
+    <meta name="twitter:image" content="https://code-cloner.vercel.app/og-webview-android-tutorial.png">
+
+    <!-- Structured Data (TechArticle + FAQPage) for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "headline": "Convert Any Website into an Android App Using Java & WebView | Complete Android Studio Tutorial",
+          "description": "Beginner-friendly Android development tutorial to convert any website into an Android application using Java, XML, and Android WebView in Android Studio.",
+          "author": {
+            "@type": "Organization",
+            "name": "CodeCloner",
+            "url": "https://code-cloner.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "CodeCloner",
+            "url": "https://code-cloner.vercel.app/"
+          },
+          "proficiencyLevel": "Beginner",
+          "dependencies": "Android Studio, Java, XML, Android WebView",
+          "mainEntityOfPage": "https://code-cloner.vercel.app/articles/android/convert-web-into-app"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is WebView in Android?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Android WebView is a UI component that allows developers to display web content directly inside an Android application."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we convert any website into an Android app using WebView?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can display many websites using WebView, but some websites may block embedded browsers or depend on functionality that requires additional implementation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is JavaScript enabled by default in Android WebView?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. JavaScript is disabled by default. You can enable it using setJavaScriptEnabled(true)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do we need INTERNET permission?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The INTERNET permission allows the application to access network resources and load online website content."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we use our own website instead of CodeCloner?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Simply replace the URL inside webView.loadUrl() with your own website URL."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we create a WebView application using Java?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Android WebView can be implemented using Java with an XML-based user interface."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="convert-web-into-app.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Android &bull; WebView App Guide</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open article topics menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Article sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">ANDROID TUTORIAL</span>
+                <h3>Website to Android App &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> Overview &amp; Features</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Requirements</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Step 1: New Project</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Step 2: XML Layout</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Step 3: MainActivity.java</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Step 4: Internet Permission</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Step 5: Run &amp; Output</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> How It Works (Simulator)</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Common Problems &amp; Fixes</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Publishing Best Practices</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Conclusion &amp; Revision</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Frequently Asked Questions</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Video &amp; CodeCloner Links</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <a href="https://code-cloner.vercel.app/" target="_blank" rel="noopener noreferrer" class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </a>
+                <span class="chapter-pill">Beginner Android Project</span>
+            </div>
+            <div class="chapter-meta">ANDROID DEVELOPMENT &bull; JAVA, XML &amp; WEBVIEW</div>
+            <h1>Convert Any Website into an Android App Using Java &amp; WebView</h1>
+            <p class="subtitle">Complete Android Studio Tutorial &mdash; Build a working WebView app with ProgressBar loading indicator, JavaScript, DOM Storage, INTERNET permission, and Android back button navigation.</p>
+
+            <!-- Quick Stats Strip -->
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span>Java + XML</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>5 Easy Steps</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>Live Simulator</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>6 FAQs &amp; Fixes</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#sec-05" class="hero-cta-primary">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>Jump to Java Code</span>
+                </a>
+                <a href="#sec-13" class="hero-cta-secondary">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Watch Video Tutorial</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- In-Page Search Bar (Searchable Keywords, Steps & Errors) -->
+        <div class="search-strip" role="search" aria-label="Search within article">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="articleSearchInput" class="search-input" placeholder="Search steps, code, permissions, errors (e.g. ProgressBar, INTERNET, canGoBack)..." autocomplete="off">
+                <button type="button" id="searchClearBtn" class="search-clear-btn" hidden>Clear</button>
+            </div>
+            <div class="search-results-bar" id="searchResultsBar" hidden></div>
+        </div>
+
+        <!-- Quick Horizontal Nav Strip (Sticky right under Topbar on Mobile) -->
+        <nav class="quick-nav-strip" aria-label="Quick topic jump">
+            <a href="#sec-01" class="q-chip active">01 Overview</a>
+            <a href="#sec-02" class="q-chip">02 Requirements</a>
+            <a href="#sec-03" class="q-chip">03 Step 1: Project</a>
+            <a href="#sec-04" class="q-chip">04 Step 2: XML</a>
+            <a href="#sec-05" class="q-chip">05 Step 3: Java</a>
+            <a href="#sec-06" class="q-chip">06 Step 4: Manifest</a>
+            <a href="#sec-07" class="q-chip">07 Step 5: Run</a>
+            <a href="#sec-08" class="q-chip">08 Simulator</a>
+            <a href="#sec-09" class="q-chip">09 Fixes</a>
+            <a href="#sec-10" class="q-chip">10 Publishing</a>
+            <a href="#sec-11" class="q-chip">11 Revision</a>
+            <a href="#sec-12" class="q-chip">12 FAQs</a>
+            <a href="#sec-13" class="q-chip">13 YouTube</a>
+        </nav>
+
+        <!-- Responsive Workspace Grid -->
+        <div class="workspace-shell">
+
+            <!-- Desktop Sticky Sidebar TOC -->
+            <aside class="desktop-sidebar" aria-label="Article Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Tutorial Roadmap</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Concepts Revised</span>
+                            <strong id="sidebarRevCount">0 / 8</strong>
+                        </div>
+                        <div class="sp-bar">
+                            <div class="sp-fill" id="sidebarRevFill"></div>
+                        </div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> Overview &amp; Features</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Requirements</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Step 1: New Project</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Step 2: XML Layout</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Step 3: MainActivity.java</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Step 4: Internet Permission</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Step 5: Run &amp; Output</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> How It Works (Simulator)</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Common Problems</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Before Publishing</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Conclusion &amp; Revision</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> FAQs</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Video &amp; CodeCloner</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <article itemscope itemtype="https://schema.org/TechArticle">
+
+                    <!-- Section 01: Introduction & Project Overview -->
+                    <section class="card reveal" id="sec-01">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-green">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                <span>01</span>
+                            </span>
+                            <span class="sec-title-text">Project Overview &amp; What We Will Build</span>
+                        </h2>
+
+                        <p>Want to convert your existing website into an Android application without building everything from scratch?</p>
+                        <p>In this beginner-friendly Android development project, we will learn how to convert any website into a functional Android application using <strong>Java, XML, and Android WebView</strong> in Android Studio.</p>
+                        <p>With the help of WebView, you can display a website directly inside your Android application instead of opening it in an external browser.</p>
+                        <p>In this tutorial, we will create a simple WebView Android application that loads a website, displays a loading indicator while the page is loading, supports JavaScript, and allows users to navigate back through previously visited website pages using the Android back button.</p>
+                        <p>We will build everything step by step, starting from creating a new Android Studio project to implementing the complete Java and XML code.</p>
+
+                        <div class="callout-box callout-blue">
+                            <svg class="callout-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <div><strong>No advanced Android development knowledge is required.</strong> If you understand basic Java and have some familiarity with Android Studio, you can easily follow this project.</div>
+                        </div>
+
+                        <h3 class="sub-heading">Project Overview</h3>
+                        <div class="overview-grid">
+                            <div class="ov-item">
+                                <span class="ov-label">Project Name</span>
+                                <span class="ov-val">WebView Demo</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Category</span>
+                                <span class="ov-val">Android Development</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Difficulty Level</span>
+                                <span class="ov-val">Beginner</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Language</span>
+                                <span class="ov-val">Java</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">UI Design</span>
+                                <span class="ov-val">XML</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Tool</span>
+                                <span class="ov-val">Android Studio</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Main Component</span>
+                                <span class="ov-val">Android WebView</span>
+                            </div>
+                            <div class="ov-item">
+                                <span class="ov-label">Demo Target</span>
+                                <span class="ov-val">CodeCloner Web</span>
+                            </div>
+                        </div>
+
+                        <h3 class="sub-heading">What Are We Going to Build?</h3>
+                        <p>We are going to develop a simple Android application that loads an existing website inside the app using the WebView component. For demonstration purposes, we will use the CodeCloner website:</p>
+
+                        <div class="demo-url-card">
+                            <div class="demo-url-left">
+                                <span class="demo-url-tag">DEMO WEBSITE URL</span>
+                                <a href="https://code-cloner.vercel.app/" target="_blank" rel="noopener noreferrer" class="demo-url-link">https://code-cloner.vercel.app/</a>
+                            </div>
+                            <a href="https://code-cloner.vercel.app/" target="_blank" rel="noopener noreferrer" class="demo-open-btn">
+                                <span>Visit Site</span>
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                        </div>
+                        <p>You can replace this URL with your own website or any other website that allows embedding in a WebView.</p>
+
+                        <h3 class="sub-heading">Features of This Project</h3>
+                        <ul class="clean-list icon-list">
+                            <li><span class="list-ico tone-blue" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Load a website directly inside an Android application.</span></li>
+                            <li><span class="list-ico tone-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span>Display website content using Android WebView.</span></li>
+                            <li><span class="list-ico tone-orange" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Enable JavaScript for interactive website functionality.</span></li>
+                            <li><span class="list-ico tone-teal" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>Enable DOM Storage for websites that use browser-based storage.</span></li>
+                            <li><span class="list-ico tone-purple" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></span><span>Display a ProgressBar while a webpage is loading.</span></li>
+                            <li><span class="list-ico tone-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></span><span>Hide the ProgressBar automatically after the page finishes loading.</span></li>
+                            <li><span class="list-ico tone-amber" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg></span><span>Navigate between website pages using the Android back button.</span></li>
+                            <li><span class="list-ico tone-rose" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>Open the website without redirecting users to an external browser.</span></li>
+                        </ul>
+
+                        <h3 class="sub-heading">Expected Application Output</h3>
+                        <p>After completing this project, your Android application will display the selected website directly inside the application.</p>
+                        <p>When the user opens the app, the website will start loading. A loading indicator will appear during the loading process and disappear when the page is ready. Users will also be able to navigate back to previously visited pages using their device's back button.</p>
+
+                        <!-- Image Placeholder 1 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 1</span>
+                                <p class="placeholder-title">Final WebView Android App Screenshot</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="Final WebView Android App Screenshot"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 1: Expected WebView Android App displaying the CodeCloner website inside the native Android screen.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 02: Requirements Before Starting -->
+                    <section class="card reveal" id="sec-02">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                <span>02</span>
+                            </span>
+                            <span class="sec-title-text">Requirements Before Starting</span>
+                        </h2>
+                        <p>Before creating this project, make sure you have the following ready (tap each item to check off your setup):</p>
+
+                        <div class="req-checklist" id="reqChecklist">
+                            <button type="button" class="req-item" data-req-id="req1" aria-pressed="false">
+                                <span class="req-box" aria-hidden="true">&#10003;</span>
+                                <span><strong>1.</strong> Android Studio installed on your computer.</span>
+                            </button>
+                            <button type="button" class="req-item" data-req-id="req2" aria-pressed="false">
+                                <span class="req-box" aria-hidden="true">&#10003;</span>
+                                <span><strong>2.</strong> Basic knowledge of Java programming.</span>
+                            </button>
+                            <button type="button" class="req-item" data-req-id="req3" aria-pressed="false">
+                                <span class="req-box" aria-hidden="true">&#10003;</span>
+                                <span><strong>3.</strong> Basic understanding of XML layouts.</span>
+                            </button>
+                            <button type="button" class="req-item" data-req-id="req4" aria-pressed="false">
+                                <span class="req-box" aria-hidden="true">&#10003;</span>
+                                <span><strong>4.</strong> An active internet connection.</span>
+                            </button>
+                            <button type="button" class="req-item" data-req-id="req5" aria-pressed="false">
+                                <span class="req-box" aria-hidden="true">&#10003;</span>
+                                <span><strong>5.</strong> A website URL that you want to display inside your Android application.</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Section 03: Step 1 - Create a New Android Studio Project -->
+                    <section class="card reveal" id="sec-03">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-indigo">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>03</span>
+                            </span>
+                            <span class="sec-title-text">Step 1: Create a New Android Studio Project</span>
+                        </h2>
+                        <p>First, open Android Studio on your computer and follow these steps:</p>
+
+                        <ol class="step-flow-list">
+                            <li><span class="step-num-dot">1</span><span>Open <strong>Android Studio</strong>.</span></li>
+                            <li><span class="step-num-dot">2</span><span>Click on <strong>New Project</strong>.</span></li>
+                            <li><span class="step-num-dot">3</span><span>Select <strong>Empty Views Activity</strong> from the available templates.</span></li>
+                            <li><span class="step-num-dot">4</span><span>Click <strong>Next</strong>.</span></li>
+                        </ol>
+
+                        <!-- Image Placeholder 2 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 2</span>
+                                <p class="placeholder-title">Android Studio New Project Screen</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="Android Studio New Project Empty Views Activity"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 2: Selecting Empty Views Activity in Android Studio New Project wizard.</figcaption>
+                        </figure>
+
+                        <p>Now configure your Android project using the following settings:</p>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Setting Field</th>
+                                        <th>Recommended Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Name</strong></td>
+                                        <td><span class="tag-chip chip-blue">WebView Demo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Package Name</strong></td>
+                                        <td>Any package name of your choice, e.g. <code class="inline-code">practice.app.webviewdemo</code> (must match your Java file).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Language</strong></td>
+                                        <td><span class="tag-chip chip-orange">Java</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Minimum SDK</strong></td>
+                                        <td>Choose according to your project requirements.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p>After entering the details, click <strong>Finish</strong>. Wait for Android Studio to create the project and complete Gradle synchronization.</p>
+
+                        <div class="callout-box callout-amber">
+                            <svg class="callout-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <div><strong>Important:</strong> You can use your own package name. The package name shown in this tutorial is only an example. If you choose a different package name, make sure the <code class="inline-code">package</code> declaration at the top of your <code class="inline-code">MainActivity.java</code> file matches it.</div>
+                        </div>
+
+                        <!-- Image Placeholder 3 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 3</span>
+                                <p class="placeholder-title">Android Studio Project Configuration Screen</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="Android Studio Project Configuration Screen"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 3: Configuring Name, Package Name, Java language, and Minimum SDK.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 04: Step 2 - Design the XML Layout -->
+                    <section class="card reveal" id="sec-04">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                                <span>04</span>
+                            </span>
+                            <span class="sec-title-text">Step 2: Design the XML Layout (activity_main.xml)</span>
+                        </h2>
+
+                        <div class="file-path-pill">app &gt; res &gt; layout &gt; activity_main.xml</div>
+                        <p>Now that our project has been created, let's design the user interface. Open the <code class="inline-code">activity_main.xml</code> file and switch to the <strong>Code</strong> view.</p>
+                        <p>We will use two main components inside a <code class="inline-code">RelativeLayout</code> parent layout so that we can easily position the <code class="inline-code">ProgressBar</code> at the center of the screen:</p>
+
+                        <ul class="clean-list icon-list">
+                            <li><span class="list-ico tone-blue" aria-hidden="true">1</span><span><strong>WebView:</strong> This component will display the website inside our Android application.</span></li>
+                            <li><span class="list-ico tone-orange" aria-hidden="true">2</span><span><strong>ProgressBar:</strong> This component will display a loading indicator while the website is loading.</span></li>
+                        </ul>
+
+                        <h3 class="sub-heading">Complete activity_main.xml Code &amp; Live Layout Preview</h3>
+
+                        <div class="demo-tabs" data-tab-group="xml-demo">
+                            <div class="tab-bar" role="tablist">
+                                <button type="button" class="tab-btn active" data-tab="xml-code" role="tab" aria-selected="true">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                    activity_main.xml
+                                </button>
+                                <button type="button" class="tab-btn" data-tab="xml-preview" role="tab" aria-selected="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                    UI Layout Preview
+                                </button>
+                            </div>
+
+                            <div class="tab-panel active" data-panel="xml-code">
+                                <div class="code-window">
+                                    <div class="code-header">
+                                        <div class="code-dots"><i></i><i></i><i></i></div>
+                                        <span class="file-label">res/layout/activity_main.xml</span>
+                                        <button type="button" class="copy-btn" aria-label="Copy XML code">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                            <span>Copy</span>
+                                        </button>
+                                    </div>
+                                    <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity"&gt;
+
+    &lt;WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/&gt;
+
+    &lt;ProgressBar
+        android:id="@+id/pgBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_centerInParent="true"/&gt;
+
+&lt;/RelativeLayout&gt;</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="tab-panel" data-panel="xml-preview">
+                                <div class="sim-box" style="margin-top: 8px;">
+                                    <div class="sim-header">
+                                        <div class="sim-title">
+                                            <span class="sim-badge">XML PREVIEW</span>
+                                            <span>RelativeLayout Layer Inspector</span>
+                                        </div>
+                                        <button type="button" class="mini-action-btn" id="toggleXmlLoaderBtn">Toggle ProgressBar (GONE / VISIBLE)</button>
+                                    </div>
+                                    <div class="phone-frame">
+                                        <div class="phone-statusbar"><span>9:41</span><span>5G &bull; 100%</span></div>
+                                        <div class="phone-appbar"><span>WebView Demo</span><span>@id/main</span></div>
+                                        <div class="phone-screen">
+                                            <div class="phone-web-card" id="xmlPreviewCard">
+                                                <strong>&lt;WebView android:id="@+id/webView" /&gt;</strong>
+                                                <span>match_parent &times; match_parent fills the entire screen</span>
+                                            </div>
+                                            <div class="phone-spinner-overlay" id="xmlPreviewSpinner" hidden>
+                                                <div class="android-spinner"></div>
+                                                <span style="font-size:11px;font-weight:800;color:#0f172a;">@id/pgBar (centerInParent="true")</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="sub-heading">Understanding the XML Code</h3>
+                        <p>Let's understand the important components one by one.</p>
+
+                        <div class="elements-stack">
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">1. RelativeLayout</span>
+                                    <span class="element-chip">Parent Container</span>
+                                </div>
+                                <p>RelativeLayout is our parent layout. It allows us to position the WebView and ProgressBar inside the application screen. We have used <code class="inline-code">match_parent</code> for both width and height so that the layout occupies the available screen space.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">2. WebView</span>
+                                    <span class="element-chip">android:id="@+id/webView"</span>
+                                </div>
+                                <div class="code-window">
+                                    <div class="code-header">
+                                        <div class="code-dots"><i></i><i></i><i></i></div>
+                                        <span class="file-label">XML &bull; WebView Component</span>
+                                        <button type="button" class="copy-btn" aria-label="Copy WebView XML">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                            <span>Copy</span>
+                                        </button>
+                                    </div>
+                                    <pre><code>&lt;WebView
+    android:id="@+id/webView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/&gt;</code></pre>
+                                </div>
+                                <p>WebView is an Android UI component that allows us to display web pages inside an Android application. <code class="inline-code">android:id="@+id/webView"</code> assigns a unique ID, while <code class="inline-code">layout_width="match_parent"</code> and <code class="inline-code">layout_height="match_parent"</code> make it occupy the full available width and height. We will use this ID in our Java file to access the WebView.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">3. ProgressBar</span>
+                                    <span class="element-chip">android:id="@+id/pgBar"</span>
+                                </div>
+                                <div class="code-window">
+                                    <div class="code-header">
+                                        <div class="code-dots"><i></i><i></i><i></i></div>
+                                        <span class="file-label">XML &bull; ProgressBar Component</span>
+                                        <button type="button" class="copy-btn" aria-label="Copy ProgressBar XML">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                            <span>Copy</span>
+                                        </button>
+                                    </div>
+                                    <pre><code>&lt;ProgressBar
+    android:id="@+id/pgBar"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    android:layout_centerInParent="true"/&gt;</code></pre>
+                                </div>
+                                <p>ProgressBar is used to indicate that a webpage is currently loading. <code class="inline-code">wrap_content</code> makes it occupy only the required space, <code class="inline-code">android:visibility="gone"</code> keeps it hidden initially, and <code class="inline-code">android:layout_centerInParent="true"</code> positions it at the center of the screen. Later, we will control its visibility using Java code.</p>
+                            </div>
+                        </div>
+
+                        <!-- Image Placeholder 4 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 4</span>
+                                <p class="placeholder-title">XML Layout Design in Android Studio</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="XML Layout Design in Android Studio"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 4: activity_main.xml layout code and Design preview in Android Studio.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 05: Step 3 - Write the MainActivity.java Code -->
+                    <section class="card reveal" id="sec-05">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-orange">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                <span>05</span>
+                            </span>
+                            <span class="sec-title-text">Step 3: Write the MainActivity.java Code</span>
+                        </h2>
+
+                        <div class="file-path-pill">app &gt; java &gt; your package name &gt; MainActivity.java</div>
+                        <p>Now let's implement the main functionality of our application. Open <code class="inline-code">MainActivity.java</code>. We will write the Java code that initializes the WebView, configures its settings, loads our website, manages the loading indicator, and handles the Android back button.</p>
+
+                        <h3 class="sub-heading">Complete MainActivity.java Code</h3>
+                        <div class="code-window">
+                            <div class="code-header">
+                                <div class="code-dots"><i></i><i></i><i></i></div>
+                                <span class="file-label">java/.../MainActivity.java</span>
+                                <button type="button" class="copy-btn" aria-label="Copy MainActivity.java code">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre><code>package practice.app.webviewdemo;
+
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.view.View;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.ProgressBar;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    WebView webView;
+    ProgressBar pgBar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        // Initialize views
+        webView = findViewById(R.id.webView);
+        pgBar = findViewById(R.id.pgBar);
+
+        // WebView settings
+        WebSettings webSettings = webView.getSettings();
+
+        // Enable JavaScript
+        webSettings.setJavaScriptEnabled(true);
+
+        // Enable DOM Storage
+        webSettings.setDomStorageEnabled(true);
+
+        // WebView Client
+        webView.setWebViewClient(new WebViewClient() {
+
+            @Override
+            public void onPageStarted(WebView view, String url,
+                                      Bitmap favicon) {
+
+                // Show ProgressBar when page starts loading
+                pgBar.setVisibility(View.VISIBLE);
+
+                super.onPageStarted(view, url, favicon);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+
+                // Hide ProgressBar after page loading
+                pgBar.setVisibility(View.GONE);
+
+                super.onPageFinished(view, url);
+            }
+        });
+
+        // Load website
+        webView.loadUrl("https://code-cloner.vercel.app/");
+
+        // Handle Android back button
+        getOnBackPressedDispatcher().addCallback(
+                this, new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        if (webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            finish();
+                        }
+                    }
+                });
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="callout-box callout-amber">
+                            <svg class="callout-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <div><strong>Important:</strong> The package declaration in the first line must match the package name you selected while creating your project. If you selected another package name, replace <code class="inline-code">practice.app.webviewdemo</code> accordingly.</div>
+                        </div>
+
+                        <h3 class="sub-heading">Understanding the Java Code Step by Step</h3>
+                        <p>Now let's understand how every block of this code works:</p>
+
+                        <div class="elements-stack">
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">1. Declare WebView and ProgressBar Variables</span>
+                                    <span class="element-chip">Class Fields</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>WebView webView;
+ProgressBar pgBar;</code></pre>
+                                </div>
+                                <p><code class="inline-code">webView</code> holds the reference to our WebView component, and <code class="inline-code">pgBar</code> holds the reference to our ProgressBar component. These variables allow us to access and control XML components using Java.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">2. Initialize the Views</span>
+                                    <span class="element-chip">findViewById()</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>webView = findViewById(R.id.webView);
+pgBar = findViewById(R.id.pgBar);</code></pre>
+                                </div>
+                                <p>The <code class="inline-code">findViewById()</code> method connects Java variables with the views defined in our XML layout (<code class="inline-code">R.id.webView</code> and <code class="inline-code">R.id.pgBar</code> from <code class="inline-code">activity_main.xml</code>). Now we can control both components using Java code.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">3. Configure WebView Settings</span>
+                                    <span class="element-chip">WebSettings</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>WebSettings webSettings = webView.getSettings();</code></pre>
+                                </div>
+                                <p>The <code class="inline-code">getSettings()</code> method returns the <code class="inline-code">WebSettings</code> object associated with our WebView. Using this object, we can configure how web pages behave inside the WebView.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">4. Enable JavaScript</span>
+                                    <span class="element-chip">Interactive UI</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>webSettings.setJavaScriptEnabled(true);</code></pre>
+                                </div>
+                                <p>Many modern websites use JavaScript for navigation menus, buttons, animations, and dynamic content. By default, JavaScript is disabled in Android WebView. We enable it by calling <code class="inline-code">setJavaScriptEnabled(true)</code>.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">5. Enable DOM Storage</span>
+                                    <span class="element-chip">Local &amp; Session Storage</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>webSettings.setDomStorageEnabled(true);</code></pre>
+                                </div>
+                                <p>DOM Storage allows websites to store data in browser storage mechanisms such as Local Storage and Session Storage to manage user preferences, sessions, and app state for better compatibility.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">6. Set WebViewClient</span>
+                                    <span class="element-chip">In-App Navigation</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>webView.setWebViewClient(new WebViewClient() {</code></pre>
+                                </div>
+                                <p><code class="inline-code">WebViewClient</code> manages webpage navigation and loading events inside our application, keeping normal website navigation inside the WebView instead of opening every link in an external browser.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">7. Show ProgressBar When the Page Starts Loading</span>
+                                    <span class="element-chip">onPageStarted()</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>@Override
+public void onPageStarted(WebView view, String url,
+                          Bitmap favicon) {
+
+    pgBar.setVisibility(View.VISIBLE);
+
+    super.onPageStarted(view, url, favicon);
+}</code></pre>
+                                </div>
+                                <p>The <code class="inline-code">onPageStarted()</code> method is called when WebView starts loading a webpage. Setting <code class="inline-code">pgBar.setVisibility(View.VISIBLE)</code> displays the loading indicator while the page loads.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">8. Hide ProgressBar When the Page Finishes Loading</span>
+                                    <span class="element-chip">onPageFinished()</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>@Override
+public void onPageFinished(WebView view, String url) {
+
+    pgBar.setVisibility(View.GONE);
+
+    super.onPageFinished(view, url);
+}</code></pre>
+                                </div>
+                                <p>The <code class="inline-code">onPageFinished()</code> method runs when WebView finishes loading the main page. Setting <code class="inline-code">pgBar.setVisibility(View.GONE)</code> hides the ProgressBar so users only see it while loading.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">9. Load the Website Inside WebView</span>
+                                    <span class="element-chip">loadUrl()</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>webView.loadUrl("https://code-cloner.vercel.app/");</code></pre>
+                                </div>
+                                <p>This is the most important line of our project. <code class="inline-code">loadUrl()</code> tells WebView which website to open. Replace this with your own URL, for example <code class="inline-code">webView.loadUrl("https://www.example.com/");</code>.</p>
+                            </div>
+
+                            <div class="element-block">
+                                <div class="element-head">
+                                    <span class="element-label">10. Handle the Android Back Button</span>
+                                    <span class="element-chip">OnBackPressedCallback</span>
+                                </div>
+                                <div class="code-window">
+                                    <pre><code>getOnBackPressedDispatcher().addCallback(
+        this, new OnBackPressedCallback(true) {
+
+            @Override
+            public void handleOnBackPressed() {
+
+                if (webView.canGoBack()) {
+                    webView.goBack();
+                } else {
+                    finish();
+                }
+            }
+        });</code></pre>
+                                </div>
+                                <p>If a user clicks links inside your website and then presses the Android back button, we want them to go back to the previous webpage instead of closing the app immediately:</p>
+                                <ul class="clean-list icon-list" style="margin-top:8px;margin-bottom:0;">
+                                    <li><span class="list-ico tone-blue" aria-hidden="true">?</span><span><code class="inline-code">webView.canGoBack()</code> returns <code class="inline-code">true</code> if a previous page exists in browsing history, or <code class="inline-code">false</code> otherwise.</span></li>
+                                    <li><span class="list-ico tone-green" aria-hidden="true">&larr;</span><span><code class="inline-code">webView.goBack()</code> navigates to the previous webpage in WebView history.</span></li>
+                                    <li><span class="list-ico tone-rose" aria-hidden="true">&times;</span><span><code class="inline-code">finish()</code> closes the current Activity if there is no previous webpage available.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Image Placeholder 5 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 5</span>
+                                <p class="placeholder-title">MainActivity.java Code in Android Studio</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="MainActivity.java Code in Android Studio"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 5: Complete MainActivity.java implementation inside Android Studio.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 06: Step 4 - Add Internet Permission -->
+                    <section class="card reveal" id="sec-06">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-teal">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <span>06</span>
+                            </span>
+                            <span class="sec-title-text">Step 4: Add Internet Permission in AndroidManifest.xml</span>
+                        </h2>
+
+                        <div class="file-path-pill">app &gt; manifests &gt; AndroidManifest.xml</div>
+                        <p>Our application needs internet access to load websites. Without the required internet permission, WebView will not be able to access online website content.</p>
+                        <p>Open <code class="inline-code">AndroidManifest.xml</code> and add the following permission above the <code class="inline-code">&lt;application&gt;</code> tag, directly inside the <code class="inline-code">&lt;manifest&gt;</code> tag:</p>
+
+                        <div class="code-window">
+                            <div class="code-header">
+                                <div class="code-dots"><i></i><i></i><i></i></div>
+                                <span class="file-label">Permission Line</span>
+                                <button type="button" class="copy-btn" aria-label="Copy INTERNET permission line">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre><code>&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</code></pre>
+                        </div>
+
+                        <p>Your manifest structure should look similar to this:</p>
+                        <div class="code-window">
+                            <div class="code-header">
+                                <div class="code-dots"><i></i><i></i><i></i></div>
+                                <span class="file-label">manifests/AndroidManifest.xml</span>
+                                <button type="button" class="copy-btn" aria-label="Copy AndroidManifest.xml code">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+
+    &lt;application
+        android:allowBackup="true"
+        android:label="WebView Demo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WebViewDemo"&gt;
+
+        &lt;activity
+            android:name=".MainActivity"
+            android:exported="true"&gt;
+
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN"/&gt;
+
+                &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+            &lt;/intent-filter&gt;
+
+        &lt;/activity&gt;
+
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+                        </div>
+
+                        <div class="callout-box callout-blue">
+                            <svg class="callout-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <div><strong>Note:</strong> The application theme and other attributes may be different in your project. Keep your existing Android Studio-generated application configuration and simply add the <code class="inline-code">INTERNET</code> permission in the correct location.</div>
+                        </div>
+
+                        <h3 class="sub-heading">Why Do We Need Internet Permission?</h3>
+                        <p><code class="inline-code">&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</code> allows our application to open network connections and access online resources. Because it is a normal permission, Android does not display a runtime permission popup for it.</p>
+
+                        <!-- Image Placeholder 6 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 6</span>
+                                <p class="placeholder-title">AndroidManifest.xml Internet Permission</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="AndroidManifest.xml Internet Permission"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 6: INTERNET permission added inside AndroidManifest.xml.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 07: Step 5 - Run the Android Application -->
+                    <section class="card reveal" id="sec-07">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-green">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>07</span>
+                            </span>
+                            <span class="sec-title-text">Step 5: Run the Android Application</span>
+                        </h2>
+                        <p>Congratulations! We have completed the main development of our WebView application. Now let's test our project:</p>
+
+                        <ol class="step-flow-list">
+                            <li><span class="step-num-dot">1</span><span>Connect your Android smartphone to your computer using a USB cable.</span></li>
+                            <li><span class="step-num-dot">2</span><span>Enable <strong>USB debugging</strong> on your smartphone.</span></li>
+                            <li><span class="step-num-dot">3</span><span>Select your connected device in Android Studio.</span></li>
+                            <li><span class="step-num-dot">4</span><span>Click the <strong>Run</strong> button.</span></li>
+                            <li><span class="step-num-dot">5</span><span>Wait for Android Studio to install and launch the application.</span></li>
+                        </ol>
+
+                        <p>Make sure your smartphone has an active internet connection. When the application starts, WebView will load the CodeCloner website directly inside your Android application.</p>
+
+                        <!-- Image Placeholder 7 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 7</span>
+                                <p class="placeholder-title">Running WebView Android Application</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="Running WebView Android Application"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 7: Launching the WebView Demo app on a connected Android device.</figcaption>
+                        </figure>
+
+                        <h3 class="sub-heading">Final Output</h3>
+                        <p>After successfully running the project, you should be able to:</p>
+                        <ul class="clean-list check-list">
+                            <li>Open the selected website inside the application.</li>
+                            <li>View website content without opening an external browser.</li>
+                            <li>See a loading indicator while the webpage loads.</li>
+                            <li>Navigate between different website pages.</li>
+                            <li>Return to previously visited pages using the Android back button.</li>
+                        </ul>
+
+                        <!-- Image Placeholder 8 -->
+                        <figure>
+                            <div class="image-placeholder">
+                                <div class="placeholder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                                <span class="placeholder-tag">IMAGE PLACEHOLDER &bull; FIG 8</span>
+                                <p class="placeholder-title">Final Application Output / Website Loaded in WebView</p>
+                                <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_IMAGE_LINK_HERE" alt="Final Application Output Website Loaded in WebView"&gt;</code></p>
+                            </div>
+                            <figcaption class="figure-caption">Figure 8: Website loaded cleanly inside WebView without external browser redirects.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Section 08: How Does This Project Work? + Interactive Lifecycle Simulator -->
+                    <section class="card reveal" id="sec-08">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-indigo">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                <span>08</span>
+                            </span>
+                            <span class="sec-title-text">How Does This Project Work? (Interactive Flow)</span>
+                        </h2>
+
+                        <p>Test the live Android WebView lifecycle below to see how <code class="inline-code">ProgressBar</code>, <code class="inline-code">WebViewClient</code>, and <code class="inline-code">OnBackPressedCallback</code> respond step by step:</p>
+
+                        <!-- Interactive WebView Lifecycle Simulator -->
+                        <div class="sim-box">
+                            <div class="sim-header">
+                                <div class="sim-title">
+                                    <span class="sim-badge">INTERACTIVE LAB</span>
+                                    <span>WebView Lifecycle &amp; Back Navigation Simulator</span>
+                                </div>
+                            </div>
+                            <div class="sim-controls">
+                                <button type="button" class="sim-btn active" data-sim-step="launch">1. Launch &amp; Load URL</button>
+                                <button type="button" class="sim-btn" data-sim-step="finished">2. Page Finished</button>
+                                <button type="button" class="sim-btn" data-sim-step="navigate">3. Open Sub-Page</button>
+                                <button type="button" class="sim-btn" data-sim-step="back">4. Press Back Button</button>
+                            </div>
+                            <div class="sim-stage">
+                                <div class="phone-frame">
+                                    <div class="phone-statusbar"><span>CodeCloner App</span><span id="simPgState">pgBar: VISIBLE</span></div>
+                                    <div class="phone-appbar">
+                                        <span id="simUrlBar">https://code-cloner.vercel.app/</span>
+                                        <span id="simHistBadge">History: 1</span>
+                                    </div>
+                                    <div class="phone-screen">
+                                        <div class="phone-web-card" id="simWebCard">
+                                            <strong id="simPageTitle">CodeCloner Home</strong>
+                                            <span id="simPageDesc">Loading website inside Android WebView...</span>
+                                            <button type="button" class="phone-web-btn" id="simInnerLinkBtn">Open Android Articles &rarr;</button>
+                                        </div>
+                                        <div class="phone-spinner-overlay" id="simSpinner">
+                                            <div class="android-spinner"></div>
+                                            <span style="font-size:11px;font-weight:800;color:#0f172a;">onPageStarted() &bull; Loading...</span>
+                                        </div>
+                                    </div>
+                                    <div class="phone-navbar">
+                                        <button type="button" class="nav-pill-btn" id="simDeviceBackBtn">&larr; Back</button>
+                                        <span style="font-size:10px;color:#94a3b8;">Android Nav Bar</span>
+                                    </div>
+                                </div>
+                                <div class="sim-log-card">
+                                    <div class="sim-log-title">MainActivity.java Execution Log</div>
+                                    <div id="simLogText">
+                                        &gt; MainActivity.onCreate()<br>
+                                        &gt; webSettings.setJavaScriptEnabled(true)<br>
+                                        &gt; webSettings.setDomStorageEnabled(true)<br>
+                                        &gt; webView.loadUrl("https://code-cloner.vercel.app/")<br>
+                                        &gt; onPageStarted() &rarr; pgBar.setVisibility(View.VISIBLE)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="sub-heading">Complete 9-Step Application Flow</h3>
+                        <ol class="step-flow-list">
+                            <li><span class="step-num-dot">1</span><span>The user launches the Android application.</span></li>
+                            <li><span class="step-num-dot">2</span><span><code class="inline-code">MainActivity</code> initializes the WebView and ProgressBar.</span></li>
+                            <li><span class="step-num-dot">3</span><span>WebView settings are configured to enable JavaScript and DOM Storage.</span></li>
+                            <li><span class="step-num-dot">4</span><span>The <code class="inline-code">WebViewClient</code> monitors webpage loading events.</span></li>
+                            <li><span class="step-num-dot">5</span><span>The application loads the specified website using <code class="inline-code">loadUrl()</code>.</span></li>
+                            <li><span class="step-num-dot">6</span><span>When loading starts, the ProgressBar becomes visible.</span></li>
+                            <li><span class="step-num-dot">7</span><span>When the main page finishes loading, the ProgressBar becomes hidden.</span></li>
+                            <li><span class="step-num-dot">8</span><span>When the user presses the Android back button, the application checks the WebView browsing history.</span></li>
+                            <li><span class="step-num-dot">9</span><span>If a previous page exists, WebView navigates back. Otherwise, the Activity closes.</span></li>
+                        </ol>
+                    </section>
+
+                    <!-- Section 09: Common Problems and Their Solutions -->
+                    <section class="card reveal" id="sec-09">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-rose">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                <span>09</span>
+                            </span>
+                            <span class="sec-title-text">Common Problems and Their Solutions</span>
+                        </h2>
+
+                        <div class="trouble-grid">
+                            <div class="trouble-card">
+                                <div class="trouble-title">1. Website Is Not Loading</div>
+                                <p style="margin-bottom:6px;"><strong>Possible reasons:</strong></p>
+                                <ul class="trouble-bullets">
+                                    <li>Internet connection is unavailable.</li>
+                                    <li><code class="inline-code">INTERNET</code> permission is missing.</li>
+                                    <li>The website is temporarily unavailable.</li>
+                                    <li>The website blocks loading inside WebView.</li>
+                                </ul>
+                                <div class="trouble-sol"><strong>Solution:</strong> Check your internet connection, verify the <code class="inline-code">INTERNET</code> permission, and test the website URL in a regular browser.</div>
+                            </div>
+
+                            <div class="trouble-card">
+                                <div class="trouble-title">2. JavaScript Features Are Not Working</div>
+                                <p>Some websites require JavaScript to display their content and interactive functionality. Make sure you have enabled JavaScript:</p>
+                                <div class="code-window">
+                                    <pre><code>webSettings.setJavaScriptEnabled(true);</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="trouble-card">
+                                <div class="trouble-title">3. Website Opens in an External Browser</div>
+                                <p>Make sure you have configured <code class="inline-code">WebViewClient</code> so WebView handles normal webpage navigation inside the application:</p>
+                                <div class="code-window">
+                                    <pre><code>webView.setWebViewClient(new WebViewClient());</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="trouble-card">
+                                <div class="trouble-title">4. Back Button Closes the Application</div>
+                                <p>Make sure you have implemented the WebView history check so the app navigates back whenever possible:</p>
+                                <div class="code-window">
+                                    <pre><code>if (webView.canGoBack()) {
+    webView.goBack();
+} else {
+    finish();
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 10: Important Things Before Publishing -->
+                    <section class="card tips-card reveal" id="sec-10">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-amber">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span>10</span>
+                            </span>
+                            <span class="sec-title-text">Important Things to Know Before Publishing</span>
+                        </h2>
+                        <p>Although WebView makes it easy to display a website inside an Android application, there are a few important things to consider before publishing your app:</p>
+
+                        <ul class="clean-list tip-list">
+                            <li>Use a trusted website and make sure you have permission to display its content.</li>
+                            <li>Prefer <strong>HTTPS</strong> websites for secure communication.</li>
+                            <li>Avoid enabling JavaScript unless your website requires it.</li>
+                            <li>Do not add unnecessary JavaScript interfaces.</li>
+                            <li>Consider handling network errors and providing a retry option.</li>
+                            <li>Test website navigation, login functionality, downloads, and other website-specific features.</li>
+                            <li>Make sure your application provides a useful experience beyond simply displaying a website if you plan to publish it on Google Play.</li>
+                        </ul>
+
+                        <div class="callout-box callout-rose">
+                            <svg class="callout-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <div><strong>Security Tip:</strong> This project enables JavaScript because the demonstration website requires it. Only load trusted websites in your WebView. Never load untrusted URLs without appropriate security checks.</div>
+                        </div>
+                    </section>
+
+                    <!-- Section 11: Conclusion & Interactive Quick Revision -->
+                    <section class="card revision-card reveal" id="sec-11">
+                        <div class="title-with-action">
+                            <h2 class="section-title">
+                                <span class="sec-badge tone-green">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span>11</span>
+                                </span>
+                                <span class="sec-title-text">Conclusion &amp; Quick Revision</span>
+                            </h2>
+                            <span class="rev-counter" id="revCounter">0 / 8 Revised</span>
+                        </div>
+
+                        <p>In this project, we learned how to convert an existing website into a basic Android application using Java and XML in Android Studio. We explored the Android WebView component, configured JavaScript and DOM Storage, implemented a ProgressBar for webpage loading, loaded a website using <code class="inline-code" style="background:#0f172a;color:#38bdf8;border-color:#334155;">loadUrl()</code>, and handled the Android back button using WebView browsing history.</p>
+                        <p>You can use the same concept to create applications for your own websites, educational platforms, business websites, portfolios, and other web-based projects. <strong>Keep learning, keep building, and keep cloning with CodeCloner!</strong></p>
+
+                        <div class="revision-grid" id="revisionGrid">
+                            <button type="button" class="rev-item" data-rev-id="r1"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>WebView</strong> = renders website inside app</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r2"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>ProgressBar</strong> = loading indicator (VISIBLE / GONE)</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r3"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>setJavaScriptEnabled(true)</strong> = interactive JS</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r4"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>setDomStorageEnabled(true)</strong> = Local/Session storage</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r5"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>WebViewClient</strong> = keeps links inside app</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r6"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>loadUrl()</strong> = loads target website URL</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r7"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>canGoBack() / goBack()</strong> = back navigation</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r8"><span class="rev-check" aria-hidden="true">&#10003;</span><span><strong>INTERNET Permission</strong> = required in Manifest</span></button>
+                        </div>
+                    </section>
+
+                    <!-- Section 12: Frequently Asked Questions (FAQs) -->
+                    <section class="card reveal" id="sec-12">
+                        <div class="title-with-action">
+                            <h2 class="section-title">
+                                <span class="sec-badge tone-purple">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    <span>12</span>
+                                </span>
+                                <span class="sec-title-text">Frequently Asked Questions (FAQs)</span>
+                            </h2>
+                            <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                        </div>
+
+                        <div class="qa-accordion" id="qaAccordion">
+                            <div class="qa-item open">
+                                <button type="button" class="qa-trigger" aria-expanded="true">
+                                    <span class="qa-q-badge">Q1</span>
+                                    <span class="qa-question">What is WebView in Android?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">Android WebView is a UI component that allows developers to display web content directly inside an Android application.</div>
+                                </div>
+                            </div>
+
+                            <div class="qa-item">
+                                <button type="button" class="qa-trigger" aria-expanded="false">
+                                    <span class="qa-q-badge">Q2</span>
+                                    <span class="qa-question">Can we convert any website into an Android app using WebView?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">You can display many websites using WebView, but some websites may block embedded browsers or depend on functionality that requires additional implementation.</div>
+                                </div>
+                            </div>
+
+                            <div class="qa-item">
+                                <button type="button" class="qa-trigger" aria-expanded="false">
+                                    <span class="qa-q-badge">Q3</span>
+                                    <span class="qa-question">Is JavaScript enabled by default in Android WebView?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">No. JavaScript is disabled by default. You can enable it using <code class="inline-code">setJavaScriptEnabled(true)</code>.</div>
+                                </div>
+                            </div>
+
+                            <div class="qa-item">
+                                <button type="button" class="qa-trigger" aria-expanded="false">
+                                    <span class="qa-q-badge">Q4</span>
+                                    <span class="qa-question">Why do we need INTERNET permission?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">The INTERNET permission allows the application to access network resources and load online website content.</div>
+                                </div>
+                            </div>
+
+                            <div class="qa-item">
+                                <button type="button" class="qa-trigger" aria-expanded="false">
+                                    <span class="qa-q-badge">Q5</span>
+                                    <span class="qa-question">Can we use our own website instead of CodeCloner?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">Yes! Simply replace the URL inside <code class="inline-code">webView.loadUrl()</code> with your own website URL.</div>
+                                </div>
+                            </div>
+
+                            <div class="qa-item">
+                                <button type="button" class="qa-trigger" aria-expanded="false">
+                                    <span class="qa-q-badge">Q6</span>
+                                    <span class="qa-question">Can we create a WebView application using Java?</span>
+                                    <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="qa-panel">
+                                    <div class="qa-answer">Yes. Android WebView can be implemented using Java with an XML-based user interface.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 13: Keep Learning with CodeCloner + YouTube Video & Channel Links -->
+                    <section class="card youtube-card reveal" id="sec-13">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-rose">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>13</span>
+                            </span>
+                            <span class="sec-title-text">Keep Learning with CodeCloner (Video &amp; Links)</span>
+                        </h2>
+                        <p>Enjoyed this project? Explore more beginner-friendly Android development tutorials and practical projects on CodeCloner.</p>
+
+                        <div class="yt-box">
+                            <span class="yt-video-label">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+                                <span>Watch the Complete Video Tutorial</span>
+                            </span>
+                            <div class="yt-video-title">How to Convert a Website into an Android App Using Android Studio (Java &amp; WebView)</div>
+                            <div class="yt-actions">
+                                <!-- Replace [YOUR-VIDEO-LINK] with your YouTube Video ID/URL -->
+                                <a href="https://youtu.be/[YOUR-VIDEO-LINK]" target="_blank" rel="noopener noreferrer" class="yt-btn-watch">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Watch on YouTube</span>
+                                </a>
+                                <!-- Replace @CodeCloner if your YouTube channel handle is different -->
+                                <a href="https://www.youtube.com/@CodeCloner?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="yt-btn-channel">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                                    <span>Subscribe to CodeCloner</span>
+                                </a>
+                                <a href="https://code-cloner.vercel.app/" target="_blank" rel="noopener noreferrer" class="yt-btn-site">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <span>Visit CodeCloner</span>
+                                </a>
+                            </div>
+                            <p style="margin:0;font-size:12.5px;color:#cbd5e1;">Subscribe to <strong>CodeCloner</strong> for more practical Android Studio projects, Java tutorials, and application development guides. (Video placeholder: <code class="inline-code" style="background:#0f172a;color:#fca5a5;border-color:#334155;">https://youtu.be/[YOUR-VIDEO-LINK]</code>)</p>
+                        </div>
+                    </section>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Android WebView Complete Tutorial</span>
+            <span><a href="https://code-cloner.vercel.app/" target="_blank" rel="noopener noreferrer">code-cloner.vercel.app</a> &bull; Java &amp; XML Guide</span>
+        </footer>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Drawer Toggle
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 145;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const quickStrip = document.querySelector('.quick-nav-strip');
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Code / Live UI Preview Tab Switcher
+            document.querySelectorAll('.demo-tabs').forEach((group) => {
+                const buttons = group.querySelectorAll('.tab-btn');
+                const panels = group.querySelectorAll('.tab-panel');
+                buttons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.dataset.tab;
+                        buttons.forEach((b) => {
+                            const active = b === btn;
+                            b.classList.toggle('active', active);
+                            b.setAttribute('aria-selected', String(active));
+                        });
+                        panels.forEach((p) => {
+                            p.classList.toggle('active', p.dataset.panel === target);
+                        });
+                    });
+                });
+            });
+
+            // Step 2 XML Preview ProgressBar Toggle
+            const toggleXmlLoaderBtn = document.getElementById('toggleXmlLoaderBtn');
+            const xmlPreviewSpinner = document.getElementById('xmlPreviewSpinner');
+            const xmlPreviewCard = document.getElementById('xmlPreviewCard');
+            toggleXmlLoaderBtn?.addEventListener('click', () => {
+                if (!xmlPreviewSpinner || !xmlPreviewCard) return;
+                const isHidden = xmlPreviewSpinner.hidden;
+                xmlPreviewSpinner.hidden = !isHidden;
+                xmlPreviewCard.classList.toggle('is-loading', isHidden);
+            });
+
+            // 6. Interactive Prerequisite Readiness Checklist (Section 02)
+            const REQ_KEY = 'codecloner_webview_req_v1';
+            const reqBtns = Array.from(document.querySelectorAll('#reqChecklist .req-item'));
+            let savedReq = {};
+            try { savedReq = JSON.parse(localStorage.getItem(REQ_KEY) || '{}'); } catch {}
+
+            function syncReqUI() {
+                reqBtns.forEach((btn) => {
+                    const checked = Boolean(savedReq[btn.dataset.reqId]);
+                    btn.classList.toggle('checked', checked);
+                    btn.setAttribute('aria-pressed', String(checked));
+                });
+            }
+            reqBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.reqId;
+                    savedReq[id] = !savedReq[id];
+                    try { localStorage.setItem(REQ_KEY, JSON.stringify(savedReq)); } catch {}
+                    syncReqUI();
+                });
+            });
+            syncReqUI();
+
+            // 7. Interactive WebView Lifecycle Simulator (Section 08)
+            const simBtns = Array.from(document.querySelectorAll('.sim-btn[data-sim-step]'));
+            const simPgState = document.getElementById('simPgState');
+            const simUrlBar = document.getElementById('simUrlBar');
+            const simHistBadge = document.getElementById('simHistBadge');
+            const simPageTitle = document.getElementById('simPageTitle');
+            const simPageDesc = document.getElementById('simPageDesc');
+            const simWebCard = document.getElementById('simWebCard');
+            const simSpinner = document.getElementById('simSpinner');
+            const simLogText = document.getElementById('simLogText');
+            const simInnerLinkBtn = document.getElementById('simInnerLinkBtn');
+            const simDeviceBackBtn = document.getElementById('simDeviceBackBtn');
+
+            let simHistoryStack = ['https://code-cloner.vercel.app/'];
+
+            function setSimStep(step) {
+                simBtns.forEach((b) => b.classList.toggle('active', b.dataset.simStep === step));
+                if (!simSpinner || !simWebCard || !simLogText) return;
+
+                if (step === 'launch') {
+                    simHistoryStack = ['https://code-cloner.vercel.app/'];
+                    simSpinner.hidden = false;
+                    simWebCard.classList.add('is-loading');
+                    simPgState.textContent = 'pgBar: VISIBLE';
+                    simUrlBar.textContent = 'https://code-cloner.vercel.app/';
+                    simHistBadge.textContent = 'History: 1';
+                    simPageTitle.textContent = 'CodeCloner Home';
+                    simPageDesc.textContent = 'Loading website inside Android WebView...';
+                    simLogText.innerHTML = '&gt; MainActivity.onCreate()<br>&gt; webSettings.setJavaScriptEnabled(true)<br>&gt; webSettings.setDomStorageEnabled(true)<br>&gt; webView.loadUrl("https://code-cloner.vercel.app/")<br>&gt; onPageStarted() &rarr; pgBar.setVisibility(View.VISIBLE)';
+                } else if (step === 'finished') {
+                    simSpinner.hidden = true;
+                    simWebCard.classList.remove('is-loading');
+                    simPgState.textContent = 'pgBar: GONE';
+                    simUrlBar.textContent = simHistoryStack[simHistoryStack.length - 1];
+                    simHistBadge.textContent = 'History: ' + simHistoryStack.length;
+                    simPageTitle.textContent = 'CodeCloner Ready!';
+                    simPageDesc.textContent = 'Website loaded inside WebView without external browser.';
+                    simLogText.innerHTML = '&gt; onPageFinished() triggered!<br>&gt; pgBar.setVisibility(View.GONE)<br>&gt; Website is now interactive inside WebView.';
+                } else if (step === 'navigate') {
+                    const nextUrl = 'https://code-cloner.vercel.app/articles';
+                    if (simHistoryStack[simHistoryStack.length - 1] !== nextUrl) {
+                        simHistoryStack.push(nextUrl);
+                    }
+                    simSpinner.hidden = true;
+                    simWebCard.classList.remove('is-loading');
+                    simPgState.textContent = 'pgBar: GONE';
+                    simUrlBar.textContent = nextUrl;
+                    simHistBadge.textContent = 'History: ' + simHistoryStack.length;
+                    simPageTitle.textContent = 'CodeCloner Articles Page';
+                    simPageDesc.textContent = 'WebViewClient kept navigation inside the app.';
+                    simLogText.innerHTML = '&gt; User tapped link inside website<br>&gt; WebViewClient keeps link in-app<br>&gt; onPageStarted() &rarr; pgBar VISIBLE<br>&gt; onPageFinished() &rarr; pgBar GONE<br>&gt; webView.canGoBack() == true';
+                } else if (step === 'back') {
+                    simSpinner.hidden = true;
+                    simWebCard.classList.remove('is-loading');
+                    simPgState.textContent = 'pgBar: GONE';
+                    if (simHistoryStack.length > 1) {
+                        simHistoryStack.pop();
+                        simUrlBar.textContent = simHistoryStack[simHistoryStack.length - 1];
+                        simHistBadge.textContent = 'History: ' + simHistoryStack.length;
+                        simPageTitle.textContent = 'CodeCloner Home';
+                        simPageDesc.textContent = 'Returned to previous webpage via webView.goBack().';
+                        simLogText.innerHTML = '&gt; handleOnBackPressed() triggered<br>&gt; webView.canGoBack() is TRUE<br>&gt; webView.goBack() &rarr; Previous page restored!';
+                    } else {
+                        simUrlBar.textContent = 'Activity Closing...';
+                        simHistBadge.textContent = 'History: 0';
+                        simPageTitle.textContent = 'finish() Called';
+                        simPageDesc.textContent = 'No previous page in history, so Activity closes cleanly.';
+                        simLogText.innerHTML = '&gt; handleOnBackPressed() triggered<br>&gt; webView.canGoBack() is FALSE<br>&gt; finish() &rarr; App Activity closed.';
+                    }
+                }
+            }
+
+            simBtns.forEach((btn) => {
+                btn.addEventListener('click', () => setSimStep(btn.dataset.simStep));
+            });
+            simInnerLinkBtn?.addEventListener('click', () => setSimStep('navigate'));
+            simDeviceBackBtn?.addEventListener('click', () => setSimStep('back'));
+
+            // 8. FAQ Accordion (Section 12)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 9. Interactive Quick Revision Checklist (Section 11)
+            const REV_STORAGE_KEY = 'codecloner_webview_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            const sidebarRevCount = document.getElementById('sidebarRevCount');
+            const sidebarRevFill = document.getElementById('sidebarRevFill');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                const total = revItems.length;
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                if (revCounter) revCounter.textContent = `${count} / ${total} Revised`;
+                if (sidebarRevCount) sidebarRevCount.textContent = `${count} / ${total}`;
+                if (sidebarRevFill) sidebarRevFill.style.width = pct + '%';
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+
+            // 10. In-Page Search & Section Jump Filter
+            const searchInput = document.getElementById('articleSearchInput');
+            const searchClearBtn = document.getElementById('searchClearBtn');
+            const searchResultsBar = document.getElementById('searchResultsBar');
+
+            function runArticleSearch() {
+                if (!searchInput || !searchResultsBar || !searchClearBtn) return;
+                const q = searchInput.value.trim().toLowerCase();
+                searchClearBtn.hidden = q.length === 0;
+
+                if (!q) {
+                    searchResultsBar.hidden = true;
+                    searchResultsBar.innerHTML = '';
+                    sections.forEach((sec) => {
+                        sec.classList.remove('search-dimmed', 'search-matched');
+                    });
+                    return;
+                }
+
+                const matches = [];
+                sections.forEach((sec) => {
+                    const text = sec.innerText.toLowerCase();
+                    const titleEl = sec.querySelector('.sec-title-text');
+                    const title = titleEl ? titleEl.textContent.trim() : sec.id;
+                    const isMatch = text.includes(q);
+                    sec.classList.toggle('search-matched', isMatch);
+                    sec.classList.toggle('search-dimmed', !isMatch);
+                    if (isMatch) {
+                        matches.push({ id: sec.id, title });
+                    }
+                });
+
+                searchResultsBar.hidden = false;
+                if (matches.length === 0) {
+                    searchResultsBar.innerHTML = `<span class="search-count-pill">0 matches</span><span>No section matched "${q.replace(/[<>&"]/g, '')}". Try keywords like WebView, ProgressBar, JavaScript, INTERNET, or canGoBack.</span>`;
+                } else {
+                    const chips = matches.map((m) => `<a href="#${m.id}" class="search-hit-chip">${m.title}</a>`).join('');
+                    searchResultsBar.innerHTML = `<span class="search-count-pill">${matches.length} section${matches.length > 1 ? 's' : ''} found</span>${chips}`;
+                }
+            }
+
+            searchInput?.addEventListener('input', runArticleSearch);
+            searchClearBtn?.addEventListener('click', () => {
+                if (!searchInput) return;
+                searchInput.value = '';
+                runArticleSearch();
+                searchInput.focus();
+            });
+        })();
+    </script>
+</body>
+</html>
