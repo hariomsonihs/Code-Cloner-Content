@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 05: HTML Styles</title>
+    <link rel="stylesheet" href="chapter_5.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".5"></circle>
+                    <circle cx="17.5" cy="10.5" r=".5"></circle>
+                    <circle cx="8.5" cy="7.5" r=".5"></circle>
+                    <circle cx="6.5" cy="12.5" r=".5"></circle>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 05 &bull; HTML Styles</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 05</span>
+                <h3>HTML Styles &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What are HTML Styles?</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> The style Attribute &amp; Syntax</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> 3 Ways to Apply Styles</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Inline CSS (With Output)</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Internal CSS (With Output)</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> External CSS &amp; Working Steps</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Comparison &amp; Priority Rules</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Common Style Properties</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Interactive Style Lab</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> How Styles Work (Tree)</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Complete Webpage Example</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">16 Interactive Sections</span>
+            </div>
+            <div class="chapter-meta">CHAPTER 05 &bull; WEB DEVELOPMENT FUNDAMENTALS</div>
+            <h1>HTML Styles</h1>
+            <p class="subtitle">Complete Detailed Guide &mdash; Definitions, Syntax Breakdown, Inline, Internal &amp; External CSS, Working Steps, Live Style Lab, Best Practices, Exercises &amp; Interview Q&amp;A</p>
+
+            <!-- Quick Stats Strip -->
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+                    <span>3 Styling Types</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Live Style Lab</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>4 Exercises</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>6 Interview Q&amp;As</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Scroll Chips (Mobile & Tablet App Navigation) -->
+        <nav class="quick-nav-strip" aria-label="Quick topic jump">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 Syntax</a>
+            <a href="#sec-03" class="q-chip">03 Ways</a>
+            <a href="#sec-04" class="q-chip">04 Inline</a>
+            <a href="#sec-05" class="q-chip">05 Internal</a>
+            <a href="#sec-06" class="q-chip">06 External</a>
+            <a href="#sec-07" class="q-chip">07 Priority</a>
+            <a href="#sec-08" class="q-chip">08 Properties</a>
+            <a href="#sec-09" class="q-chip">09 Style Lab</a>
+            <a href="#sec-10" class="q-chip">10 How It Works</a>
+            <a href="#sec-11" class="q-chip">11 Full Demo</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Best Practices</a>
+            <a href="#sec-14" class="q-chip">14 Interview</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
+        </nav>
+
+        <!-- Responsive Workspace Grid -->
+        <div class="workspace-shell">
+
+            <!-- Desktop Sticky Sidebar TOC -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Roadmap</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar">
+                            <div class="sp-fill" id="sidebarExFill"></div>
+                        </div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What are HTML Styles?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Style Attribute &amp; Syntax</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> 3 Ways to Apply Styles</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Inline CSS</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Internal CSS</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> External CSS</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Comparison &amp; Priority</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Common Style Properties</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Interactive Style Lab</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> How Styles Work (Tree)</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Complete Webpage Demo</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Q&amp;A</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What are HTML Styles?</span>
+                    </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; DECORATING AN EMPTY ROOM</span>
+                        <p>Raw HTML gives you a solid concrete room with doors and windows, but everything starts plain black text on a white wall. <strong>HTML Styles (CSS)</strong> act as your interior designer &mdash; choosing colors, typography, padding, borders, and alignment so users enjoy reading your page.</p>
+                    </div>
+                    <p><strong>HTML Styles</strong> are used to change the visual appearance of HTML elements &mdash; such as text color, background color, font family, font size, alignment, borders, and spacing. Under the hood, HTML styling is powered by <strong>CSS (Cascading Style Sheets)</strong>.</p>
+
+                    <div class="highlight-stack">
+                        <div class="hl-item hl-orange">
+                            <span class="hl-tag">PLAIN HTML</span>
+                            <span>Without styles, browsers render plain black text on a white background with basic default fonts and zero spacing design.</span>
+                        </div>
+                        <div class="hl-item hl-blue">
+                            <span class="hl-tag">STYLED HTML</span>
+                            <span>With HTML styles (CSS), your webpage becomes colorful, readable, aligned, responsive, and attractive like modern apps.</span>
+                        </div>
+                    </div>
+
+                    <!-- Figure 5.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_5/plain_vs_styled_html-5.1.png" alt="Plain HTML vs Styled HTML" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 5.1: Side-by-side comparison showing unstyled HTML structure versus CSS-styled visual design.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">The HTML style Attribute &amp; Syntax</span>
+                    </h2>
+                    <p>The simplest way to style an individual element is by using the HTML <code class="inline-code">style</code> attribute inside its opening tag.</p>
+
+                    <h3 class="sub-heading">General Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">HTML STYLE ATTRIBUTE SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;tagname style="property: value;"&gt;
+  Content
+&lt;/tagname&gt;</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">Example</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">STYLED PARAGRAPH EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;p style="color: blue; font-size: 18px;"&gt;
+  Welcome to CodeCloner!
+&lt;/p&gt;</code></pre>
+                    </div>
+
+                    <!-- Explicit Breakdown Box -->
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;p&gt; ... &lt;/p&gt;</code> &rarr; <strong>HTML Element / Tag</strong> (creates a paragraph).</li>
+                            <li><code class="inline-code">style</code> &rarr; <strong>HTML Attribute</strong> used inside the opening tag to add CSS rules.</li>
+                            <li><code class="inline-code">color</code> &amp; <code class="inline-code">font-size</code> &rarr; <strong>CSS Properties</strong> (what visual aspect you want to change).</li>
+                            <li><code class="inline-code">blue</code> &amp; <code class="inline-code">18px</code> &rarr; <strong>Property Values</strong> (the exact color and size applied).</li>
+                            <li><code class="inline-code">;</code> &rarr; <strong>Semicolon</strong> separating multiple CSS property-value pairs inside quotes <code class="inline-code">" "</code>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Live Output -->
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview</span>
+                        </div>
+                        <div class="browser-body">
+                            <p style="color: #2563eb; font-size: 18px; margin: 0; font-weight: 600;">Welcome to CodeCloner!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">3 Ways / Types to Apply Styles in HTML</span>
+                    </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">KEY IDEA &bull; ONE STICKER vs. ONE PAGE vs. WHOLE BOOK</span>
+                        <p><strong>Inline CSS</strong> is like coloring one word with a highlighter; <strong>Internal CSS</strong> sets style rules for a single notebook page; and <strong>External CSS</strong> is the master design guide shared across an entire multi-page website!</p>
+                    </div>
+                    <p>CSS styles can be added to an HTML document in <strong>three main ways</strong>, depending on project size and reusability:</p>
+
+                    <!-- Figure 5.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_5/ways_to_apply_css-5.2.png" alt="Inline Internal External CSS Overview" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 5.2: Overview of the three ways to connect styles to an HTML document.</p>
+
+                    <div class="sections-grid">
+                        <div class="sec-pill pill-orange">
+                            <div class="pill-top"><code class="inline-code">1. Inline CSS</code><span class="pill-tag">Single Tag</span></div>
+                            <span>Written directly inside an element's <code class="inline-code">style="..."</code> attribute.</span>
+                        </div>
+                        <div class="sec-pill pill-blue">
+                            <div class="pill-top"><code class="inline-code">2. Internal CSS</code><span class="pill-tag">Single Page</span></div>
+                            <span>Written inside a <code class="inline-code">&lt;style&gt;</code> tag inside the <code class="inline-code">&lt;head&gt;</code> section.</span>
+                        </div>
+                        <div class="sec-pill pill-indigo">
+                            <div class="pill-top"><code class="inline-code">3. External CSS</code><span class="pill-tag">Multi-Page</span></div>
+                            <span>Written in a separate <code class="inline-code">.css</code> file linked via <code class="inline-code">&lt;link&gt;</code>.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">1. Inline CSS (Style Inside Element)</span>
+                    </h2>
+                    <p><strong>Definition:</strong> Inline CSS applies a unique style directly to a <strong>single HTML element</strong> using the <code class="inline-code">style</code> attribute inside its opening tag.</p>
+
+                    <h3 class="sub-heading">Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">INLINE CSS SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;element style="property1: value1; property2: value2;"&gt;
+  Text
+&lt;/element&gt;</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">Example</h3>
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">INLINE-DEMO.HTML</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1 style="color: white; background-color: #2563eb; padding: 10px;"&gt;
+    Inline Styled Heading
+  &lt;/h1&gt;
+  &lt;p style="color: #ea580c; font-weight: bold;"&gt;
+    This paragraph uses inline CSS.
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;h1 style="..."&gt;</code> &rarr; Applies styles <strong>only</strong> to this specific <code class="inline-code">&lt;h1&gt;</code> tag (other headings on the page stay unaffected).</li>
+                            <li><code class="inline-code">color: white;</code> &rarr; Sets heading text color to white.</li>
+                            <li><code class="inline-code">background-color: #2563eb;</code> &rarr; Sets royal blue background behind the heading.</li>
+                            <li><code class="inline-code">padding: 10px;</code> &rarr; Adds <code class="inline-code">10px</code> inner breathing space around the heading text.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">localhost:3000/inline-demo.html</span>
+                        </div>
+                        <div class="browser-body">
+                            <h1 style="color: #ffffff; background-color: #2563eb; padding: 10px 14px; border-radius: 6px; font-size: 20px; margin-bottom: 10px;">Inline Styled Heading</h1>
+                            <p style="color: #ea580c; font-weight: 700; margin: 0;">This paragraph uses inline CSS.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>STEPS OF HOW INLINE CSS WORKS</h3>
+                        <ol class="steps-ol">
+                            <li>Browser reads the opening tag (<code class="inline-code">&lt;h1&gt;</code>).</li>
+                            <li>It detects the <code class="inline-code">style</code> attribute directly on that element.</li>
+                            <li>It parses each <code class="inline-code">property: value;</code> rule and paints that single element immediately.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">2. Internal CSS (Style Inside &lt;head&gt;)</span>
+                    </h2>
+                    <p><strong>Definition:</strong> Internal CSS (also called Embedded CSS) is used to style a <strong>single complete HTML page</strong> by placing CSS rules inside a <code class="inline-code">&lt;style&gt;</code> element inside the <code class="inline-code">&lt;head&gt;</code> section.</p>
+
+                    <h3 class="sub-heading">Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">INTERNAL CSS SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    selector {
+      property: value;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">Example</h3>
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">INTERNAL-DEMO.HTML</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body {
+      background-color: #f8fafc;
+    }
+    h1 {
+      color: #0f172a;
+      text-align: center;
+    }
+    p {
+      color: #475569;
+      font-size: 16px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Internal CSS Demo&lt;/h1&gt;
+  &lt;p&gt;Every paragraph on this page gets this style!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;style&gt; ... &lt;/style&gt;</code> &rarr; Container tag placed inside <code class="inline-code">&lt;head&gt;</code> to write CSS rules for the entire page.</li>
+                            <li><code class="inline-code">h1</code>, <code class="inline-code">p</code>, <code class="inline-code">body</code> &rarr; <strong>CSS Selectors</strong> that target all matching HTML tags on the page.</li>
+                            <li><code class="inline-code">{ ... }</code> &rarr; Curly braces wrap all style declarations for that selector.</li>
+                            <li><code class="inline-code">text-align: center;</code> &rarr; Centers the heading text horizontally.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">localhost:3000/internal-demo.html</span>
+                        </div>
+                        <div class="browser-body" style="background: #f8fafc;">
+                            <h1 style="color: #0f172a; text-align: center; font-size: 21px; margin-bottom: 8px;">Internal CSS Demo</h1>
+                            <p style="color: #475569; font-size: 15px; margin: 0; text-align: center;">Every paragraph on this page gets this style!</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>STEPS OF HOW INTERNAL CSS WORKS</h3>
+                        <ol class="steps-ol">
+                            <li>Browser reads <code class="inline-code">&lt;head&gt;</code> first and collects every rule inside <code class="inline-code">&lt;style&gt;</code>.</li>
+                            <li>As it builds the <code class="inline-code">&lt;body&gt;</code> elements, it matches selectors (<code class="inline-code">h1</code>, <code class="inline-code">p</code>) to every matching tag on the page.</li>
+                            <li>All <code class="inline-code">&lt;p&gt;</code> tags share the same style automatically without repeating code!</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">3. External CSS (Separate .css File)</span>
+                    </h2>
+                    <p><strong>Definition:</strong> External CSS keeps all style rules inside a separate <code class="inline-code">.css</code> file (like <code class="inline-code">style.css</code>) and connects it to one or many HTML pages using the <code class="inline-code">&lt;link&gt;</code> tag inside <code class="inline-code">&lt;head&gt;</code>. This is the <strong>industry standard</strong> for real websites!</p>
+
+                    <h3 class="sub-heading">Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">EXTERNAL LINK SYNTAX (INSIDE &lt;HEAD&gt;)</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">Example (Two Linked Files)</h3>
+                    <div class="split-demo">
+                        <div class="code-window">
+                            <div class="code-header">
+                                <div class="code-dots"><i></i><i></i><i></i></div>
+                                <span class="file-label">1. INDEX.HTML</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;External CSS&lt;/h1&gt;
+  &lt;p&gt;Styled from style.css!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+
+                        <div class="code-window">
+                            <div class="code-header">
+                                <div class="code-dots"><i></i><i></i><i></i></div>
+                                <span class="file-label">2. STYLE.CSS</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <pre><code>body {
+  background-color: #eff6ff;
+}
+
+h1 {
+  color: #1d4ed8;
+}
+
+p {
+  color: #0f172a;
+  font-size: 16px;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;link&gt;</code> &rarr; <strong>Void HTML Tag</strong> (no closing tag) placed inside <code class="inline-code">&lt;head&gt;</code> to connect an external resource.</li>
+                            <li><code class="inline-code">rel</code> &rarr; <strong>Relationship Attribute</strong>; <code class="inline-code">"stylesheet"</code> tells the browser the linked file is a CSS stylesheet.</li>
+                            <li><code class="inline-code">href</code> &rarr; <strong>Hypertext Reference Attribute</strong>; <code class="inline-code">"style.css"</code> is the path/filename of your CSS file.</li>
+                            <li><strong>Note:</strong> Inside <code class="inline-code">style.css</code>, you write pure CSS directly &mdash; <em>never</em> put <code class="inline-code">&lt;style&gt;</code> tags inside a <code class="inline-code">.css</code> file!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">localhost:3000/index.html (linked with style.css)</span>
+                        </div>
+                        <div class="browser-body" style="background: #eff6ff;">
+                            <h1 style="color: #1d4ed8; font-size: 21px; margin-bottom: 6px;">External CSS</h1>
+                            <p style="color: #0f172a; font-size: 15px; margin: 0;">Styled from style.css!</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>STEPS OF HOW EXTERNAL CSS WORKS</h3>
+                        <ol class="steps-ol">
+                            <li>Browser opens <code class="inline-code">index.html</code> and reads <code class="inline-code">&lt;link rel="stylesheet" href="style.css"&gt;</code> inside <code class="inline-code">&lt;head&gt;</code>.</li>
+                            <li>Browser sends a second request to fetch <code class="inline-code">style.css</code> from the folder or server.</li>
+                            <li>Browser parses all CSS rules from <code class="inline-code">style.css</code> and caches the file for fast loading across other pages.</li>
+                            <li>Change one line in <code class="inline-code">style.css</code>, and 100+ linked HTML pages update instantly!</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">Inline vs Internal vs External &amp; Priority Rules</span>
+                    </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">PRIORITY RULE &bull; CLOSEST INSTRUCTION WINS</span>
+                        <p>Suppose the school uniform rule (<strong>External CSS</strong>) says white shirt, your class teacher (<strong>Internal CSS</strong>) says blue, and a direct note pinned to your collar (<strong>Inline style</strong>) says red &mdash; the closest instruction directly on the element wins!</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Inline CSS</th>
+                                    <th>Internal CSS</th>
+                                    <th>External CSS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Where Written</strong></td>
+                                    <td>Inside tag's <code class="inline-code">style=""</code></td>
+                                    <td>Inside <code class="inline-code">&lt;style&gt;</code> in <code class="inline-code">&lt;head&gt;</code></td>
+                                    <td>Separate <code class="inline-code">.css</code> file via <code class="inline-code">&lt;link&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scope</strong></td>
+                                    <td>Single element only</td>
+                                    <td>Single HTML page</td>
+                                    <td>Entire multi-page website</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reusability</strong></td>
+                                    <td><span class="badge-orange">Low</span></td>
+                                    <td><span class="badge-blue">Medium</span></td>
+                                    <td><span class="badge-green">Highest</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maintenance</strong></td>
+                                    <td>Hard for big sites</td>
+                                    <td>Good for small 1-page sites</td>
+                                    <td>Very easy &amp; clean</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Priority</strong></td>
+                                    <td><strong>#1 Highest</strong> (overrides others)</td>
+                                    <td>#2 (Last declared wins)</td>
+                                    <td>#2 (Last declared wins)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>CASCADE PRIORITY ORDER (WHO WINS?)</h3>
+                        <div class="priority-chain">
+                            <span class="tree-node node-orange">1. Inline CSS (Highest)</span>
+                            <span class="wf-arrow">&gt;</span>
+                            <span class="tree-node node-blue">2. Internal / External (Last Loaded)</span>
+                            <span class="wf-arrow">&gt;</span>
+                            <span class="tree-node node-dark">3. Browser Default (Lowest)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">Essential HTML Style Properties</span>
+                    </h2>
+                    <p>These 6 CSS properties are the foundation of styling text, colors, and boxes in HTML:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Syntax Example</th>
+                                    <th>What It Does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">color</code></td>
+                                    <td><code class="inline-code">color: #2563eb;</code></td>
+                                    <td>Changes the text color</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">background-color</code></td>
+                                    <td><code class="inline-code">background-color: #fef3c7;</code></td>
+                                    <td>Sets background color behind the element</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">font-family</code></td>
+                                    <td><code class="inline-code">font-family: Arial, sans-serif;</code></td>
+                                    <td>Changes the font typeface</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">font-size</code></td>
+                                    <td><code class="inline-code">font-size: 20px;</code></td>
+                                    <td>Controls text size (<code class="inline-code">px</code>, <code class="inline-code">rem</code>, <code class="inline-code">%</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">text-align</code></td>
+                                    <td><code class="inline-code">text-align: center;</code></td>
+                                    <td>Aligns text (<code class="inline-code">left</code>, <code class="inline-code">center</code>, <code class="inline-code">right</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">border</code> &amp; <code class="inline-code">padding</code></td>
+                                    <td><code class="inline-code">border: 2px solid #0f172a; padding: 12px;</code></td>
+                                    <td>Draws a box outline and adds inner spacing</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">COMBINING MULTIPLE PROPERTIES</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;div style="background-color: #eff6ff; color: #1e3a8a; font-size: 16px; text-align: center; padding: 12px; border: 2px solid #2563eb;"&gt;
+  Styled Box Element
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;div&gt;</code> &rarr; Block container element holding the box.</li>
+                            <li><code class="inline-code">style="..."</code> &rarr; Holds 6 CSS rules, each separated by a semicolon (<code class="inline-code">;</code>).</li>
+                            <li><code class="inline-code">border: 2px solid #2563eb;</code> &rarr; Shorthand rule: <code class="inline-code">2px</code> thickness + <code class="inline-code">solid</code> line + <code class="inline-code">#2563eb</code> blue color.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 09: Interactive Style Playground -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Interactive HTML Style Lab</span>
+                    </h2>
+                    <p>Tap the controls below to test HTML style properties live and see the exact generated <code class="inline-code">style="..."</code> attribute!</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">INTERACTIVE LAB</span>
+                                <strong>Customize Element Styles Live!</strong>
+                            </div>
+                            <div class="color-swatches" aria-label="Text color theme">
+                                <button type="button" class="swatch active" data-color="#0f172a" style="background:#0f172a" title="Navy Text"></button>
+                                <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb" title="Blue Text"></button>
+                                <button type="button" class="swatch" data-color="#ea580c" style="background:#ea580c" title="Orange Text"></button>
+                                <button type="button" class="swatch" data-color="#059669" style="background:#059669" title="Green Text"></button>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle active" data-style-prop="bg" aria-pressed="true">
+                                <span class="pg-dot"></span> background-color
+                            </button>
+                            <button type="button" class="pg-toggle active" data-style-prop="center" aria-pressed="true">
+                                <span class="pg-dot"></span> text-align: center
+                            </button>
+                            <button type="button" class="pg-toggle active" data-style-prop="big" aria-pressed="true">
+                                <span class="pg-dot"></span> font-size: 20px
+                            </button>
+                            <button type="button" class="pg-toggle active" data-style-prop="border" aria-pressed="true">
+                                <span class="pg-dot"></span> border &amp; radius
+                            </button>
+                        </div>
+
+                        <div class="pg-stage">
+                            <div class="style-lab-box" id="styleLabBox">
+                                Hello! I am a Live Styled HTML Element.
+                            </div>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="styleLabCode">&lt;div style="color: #0f172a; background-color: #eff6ff; text-align: center; font-size: 20px; border: 2px solid #2563eb; border-radius: 10px; padding: 14px;"&gt;...&lt;/div&gt;</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">How Styles Work Behind the Scenes</span>
+                    </h2>
+                    <p>When a browser opens your HTML file, it follows a strict pipeline to convert raw HTML + CSS into a visual screen:</p>
+
+                    <!-- Figure 5.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_5/css_dom_render_tree-5.3.png" alt="Browser CSS Rendering Pipeline" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 5.3: How HTML DOM and CSS styles merge into the browser's Render Tree.</p>
+
+                    <div class="info-box">
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            HTML STYLING HIERARCHY TREE
+                        </h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Styling Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">HTML Document</span>
+                                    <span class="tree-role">Browser Parses Structure &amp; Styles</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;head&gt; Styles</span>
+                                            <span class="tree-role">External (&lt;link&gt;) &amp; Internal (&lt;style&gt;)</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">Inline style=""</span>
+                                            <span class="tree-role">Highest Priority on Specific Element</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-blue">Cascade Engine</span>
+                                            <span class="tree-role">Matches Selectors &amp; Resolves Conflicts</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-teal">Final Painted Screen</span>
+                                                    <span class="tree-role">Colors, Fonts, Borders &amp; Layout Displayed</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">Complete Styled Webpage Example</span>
+                    </h2>
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">CARD.HTML &bull; COMPLETE STYLED PAGE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Styled Card&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+    }
+    .profile-box {
+      background-color: #ffffff;
+      border: 2px solid #2563eb;
+      padding: 16px;
+      text-align: center;
+    }
+    .profile-box h1 {
+      color: #0f172a;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="profile-box"&gt;
+    &lt;h1&gt;Hariom Kumar&lt;/h1&gt;
+    &lt;p style="color: #ea580c; font-weight: bold;"&gt;
+      Web Developer &amp; Student
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">class="profile-box"</code> &rarr; Assigns a reusable class name to the <code class="inline-code">&lt;div&gt;</code>.</li>
+                            <li><code class="inline-code">.profile-box</code> &rarr; The dot (<code class="inline-code">.</code>) selects that class in Internal CSS.</li>
+                            <li><code class="inline-code">&lt;p style="color: #ea580c;"&gt;</code> &rarr; Combines Internal CSS (for layout) with Inline CSS (for one highlighted subtitle).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Live Simulated Output -->
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">http://localhost:3000/card.html</span>
+                        </div>
+                        <div class="browser-body" style="background: #f1f5f9;">
+                            <div style="background: #ffffff; border: 2px solid #2563eb; padding: 16px; text-align: center; border-radius: 10px;">
+                                <h1 style="color: #0f172a; font-size: 20px; margin-bottom: 6px;">Hariom Kumar</h1>
+                                <p style="color: #ea580c; font-weight: 700; margin: 0;">Web Developer &amp; Student</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Figure 5.4 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_5/rendered_browser_output-5.4.png" alt="Styled Profile Card Output" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 5.4: Browser rendering showing internal CSS card layout combined with inline subtitle color.</p>
+                </section>
+
+                <!-- Section 12 -->
+                <section class="card reveal warning-card" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li>Forgetting the semicolon (<code class="inline-code">;</code>) between two CSS properties, which breaks both rules.</li>
+                        <li>Writing <code class="inline-code">&lt;style&gt;</code> tags inside an external <code class="inline-code">.css</code> file (external CSS files should contain CSS rules only).</li>
+                        <li>Misspelling <code class="inline-code">rel="stylesheet"</code> or giving a wrong file path in <code class="inline-code">href="style.css"</code>.</li>
+                        <li>Using Inline CSS everywhere on large multi-page websites, making future color/font updates painful.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13 -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always use <strong>External CSS</strong> (<code class="inline-code">&lt;link rel="stylesheet" href="style.css"&gt;</code>) for real websites to keep HTML clean and styles reusable.</li>
+                        <li>Place <code class="inline-code">&lt;style&gt;</code> and <code class="inline-code">&lt;link&gt;</code> tags inside <code class="inline-code">&lt;head&gt;</code> so styles load before the page paints.</li>
+                        <li>Use semantic class names (e.g., <code class="inline-code">.profile-card</code>) instead of repeating Inline CSS across multiple elements.</li>
+                        <li>Always end every CSS declaration with a semicolon (<code class="inline-code">;</code>) and wrap <code class="inline-code">style="..."</code> values properly in quotes.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Interactive Interview Q&A Accordion -->
+                <section class="card reveal" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-orange">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+                    <p>Tap any question card below to reveal or hide the answer:</p>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">What is the HTML style attribute and its syntax?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The <code class="inline-code">style</code> attribute adds inline CSS directly to an HTML element using the syntax <code class="inline-code">&lt;tag style="property: value;"&gt;</code>.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">What are the 3 ways to apply CSS styles in HTML?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>1. Inline CSS</strong> (via <code class="inline-code">style=""</code> attribute), <strong>2. Internal CSS</strong> (via <code class="inline-code">&lt;style&gt;</code> inside <code class="inline-code">&lt;head&gt;</code>), and <strong>3. External CSS</strong> (separate <code class="inline-code">.css</code> file linked via <code class="inline-code">&lt;link&gt;</code>).</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">Which CSS method has the highest priority?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><strong>Inline CSS</strong> has the highest priority and overrides Internal and External CSS (unless <code class="inline-code">!important</code> is used). Between Internal and External, whichever appears last in <code class="inline-code">&lt;head&gt;</code> wins.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">How do you link an External CSS file to HTML?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Place <code class="inline-code">&lt;link rel="stylesheet" href="style.css"&gt;</code> inside the <code class="inline-code">&lt;head&gt;</code> tag, where <code class="inline-code">rel</code> specifies stylesheet and <code class="inline-code">href</code> specifies the file path.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">Why is External CSS preferred over Inline &amp; Internal CSS?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">External CSS separates content from design, allows styling hundreds of HTML pages from one file, keeps HTML clean, and enables browser caching for faster page loads.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q6</span>
+                                <span class="qa-question">Difference between color and background-color?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">color</code> changes the foreground <strong>text color</strong>, whereas <code class="inline-code">background-color</code> fills the background area behind the element's content and padding.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15: Practice Exercises (Hands-On Lab) -->
+                <section class="card reveal exercises-section" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+                    <p>Practice Inline, Internal, and External CSS in your editor. Tap <strong>Mark Done</strong> after testing each task in your browser!</p>
+
+                    <div class="ex-progress-track">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">LEVEL 1 &bull; INLINE CSS</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 1: Inline Styled Greeting Banner</h3>
+                            <ul class="ex-tasks">
+                                <li>Create an <code class="inline-code">&lt;h1&gt;</code> with <code class="inline-code">style="color: white; background-color: navy; text-align: center; padding: 15px;"</code>.</li>
+                                <li>Add a <code class="inline-code">&lt;p&gt;</code> below it styled with <code class="inline-code">font-size: 18px; color: green;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Make sure every property inside <code class="inline-code">style="..."</code> ends with a semicolon <code class="inline-code">;</code>!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">LEVEL 2 &bull; INTERNAL CSS</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 2: Internal CSS Styled Notes Page</h3>
+                            <ul class="ex-tasks">
+                                <li>Add a <code class="inline-code">&lt;style&gt;</code> block inside <code class="inline-code">&lt;head&gt;</code>.</li>
+                                <li>Style <code class="inline-code">body</code> background, <code class="inline-code">h1</code> font-family, and all <code class="inline-code">p</code> tags with <code class="inline-code">padding</code> and <code class="inline-code">border</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Put 3 separate <code class="inline-code">&lt;p&gt;</code> paragraphs inside <code class="inline-code">&lt;body&gt;</code> and notice how one <code class="inline-code">p { ... }</code> rule styles all three!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">LEVEL 3 &bull; EXTERNAL CSS</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 3: External Stylesheet Setup</h3>
+                            <ul class="ex-tasks">
+                                <li>Create two files in the same folder: <code class="inline-code">home.html</code> and <code class="inline-code">home.css</code>.</li>
+                                <li>Link them using <code class="inline-code">&lt;link rel="stylesheet" href="home.css"&gt;</code> and style a card box.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Do not write <code class="inline-code">&lt;style&gt;</code> tags inside <code class="inline-code">home.css</code>; write CSS selectors like <code class="inline-code">h1 { color: blue; }</code> directly!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">LEVEL 4 &bull; CASCADE TEST</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 4: CSS Priority Experiment</h3>
+                            <ul class="ex-tasks">
+                                <li>Give the same <code class="inline-code">&lt;h1&gt;</code> three colors: red in External CSS, green in Internal CSS, and orange in Inline CSS.</li>
+                                <li>Open in browser, verify which color wins, then remove Inline CSS and test again!</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Inline CSS always wins first! When you remove Inline CSS, whichever of Internal or External appears lower inside <code class="inline-code">&lt;head&gt;</code> wins.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 16: Interactive Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-accent">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 9 Revised</span>
+                    </div>
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>HTML Styles</strong> = powered by CSS for visual design</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>style="prop: val;"</strong> = inline attribute syntax</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Inline CSS</strong> = inside element tag (1 element)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Internal CSS</strong> = &lt;style&gt; inside &lt;head&gt; (1 page)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>External CSS</strong> = &lt;link rel="stylesheet" href="..."&gt;</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Priority</strong> = Inline &gt; Last Loaded (Internal/External)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r7">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>color &amp; background-color</strong> = text &amp; background</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r8">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>font-size &amp; text-align</strong> = size &amp; alignment</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r9">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>External CSS</strong> = best practice for real websites</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 05: HTML Styles</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
+        </footer>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Drawer Toggle
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Interactive HTML Style Lab (Section 09)
+            const styleLabBox = document.getElementById('styleLabBox');
+            const styleLabCode = document.getElementById('styleLabCode');
+            const labState = { color: '#0f172a', bg: true, center: true, big: true, border: true };
+
+            function renderStyleLab() {
+                if (!styleLabBox || !styleLabCode) return;
+                styleLabBox.style.color = labState.color;
+                styleLabBox.style.backgroundColor = labState.bg ? '#eff6ff' : '#ffffff';
+                styleLabBox.style.textAlign = labState.center ? 'center' : 'left';
+                styleLabBox.style.fontSize = labState.big ? '20px' : '14px';
+                styleLabBox.style.border = labState.border ? '2px solid #2563eb' : '1px solid #cbd5e1';
+                styleLabBox.style.borderRadius = labState.border ? '10px' : '0px';
+                styleLabBox.style.padding = '14px';
+
+                const rules = [`color: ${labState.color};`];
+                if (labState.bg) rules.push('background-color: #eff6ff;');
+                if (labState.center) rules.push('text-align: center;');
+                if (labState.big) rules.push('font-size: 20px;');
+                if (labState.border) rules.push('border: 2px solid #2563eb; border-radius: 10px;');
+                rules.push('padding: 14px;');
+
+                const lt = '\x3C';
+                const gt = '\x3E';
+                styleLabCode.textContent = `${lt}div style="${rules.join(' ')}"${gt}...${lt}/div${gt}`;
+            }
+
+            document.querySelectorAll('.pg-toggle[data-style-prop]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const prop = btn.dataset.styleProp;
+                    labState[prop] = !labState[prop];
+                    btn.classList.toggle('active', labState[prop]);
+                    btn.setAttribute('aria-pressed', String(labState[prop]));
+                    renderStyleLab();
+                });
+            });
+
+            document.querySelectorAll('.color-swatches .swatch').forEach((sw) => {
+                sw.addEventListener('click', () => {
+                    document.querySelectorAll('.color-swatches .swatch').forEach((s) => s.classList.remove('active'));
+                    sw.classList.add('active');
+                    labState.color = sw.dataset.color || '#0f172a';
+                    renderStyleLab();
+                });
+            });
+            renderStyleLab();
+
+            // 6. Interview Q&A Accordion (Section 14)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 7. Practice Exercises Tracking & Hints (Section 15)
+            const EX_STORAGE_KEY = 'codecloner_ch05_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 8. Interactive Quick Revision Checklist (Section 16)
+            const REV_STORAGE_KEY = 'codecloner_ch05_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

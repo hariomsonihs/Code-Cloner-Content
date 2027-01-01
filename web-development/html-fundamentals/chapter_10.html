@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 10: HTML Video</title>
+    <link rel="stylesheet" href="chapter_10.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 10 &bull; HTML Video</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 10</span>
+                <h3>HTML Video &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What is HTML Video &amp; Use Cases</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Syntax, First Example &amp; Player</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Video Attributes &amp; Poster Concept</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Formats, Sources &amp; Fallback</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> CSS Styling &amp; Responsive Video</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Subtitles (&lt;track&gt;) &amp; WebVTT (.vtt)</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Video JS Methods, Props &amp; Events</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Audio vs Video &amp; Media Rules</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Audio + Video Mini Project</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Interactive Video Lab</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Video Hierarchy Tree</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 10</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 10</p>
+            <h1>HTML Video</h1>
+            <p class="subtitle">Complete Interactive Guide &mdash; &lt;video&gt; Syntax, Attributes (controls, autoplay, muted, loop, poster, width, height, preload, playsinline, crossorigin), Supported Formats, Responsive CSS Video, &lt;track&gt; Subtitles &amp; VTT Files, JavaScript Methods/Properties/Events, Audio vs Video, Multimedia Rules &amp; Project</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    16 Detailed Sections
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Interactive Video Lab + VTT
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    JS API + Mini Project
+                </span>
+            </div>
+        </header>
+
+        <!-- Quick Sticky Nav Strip (Mobile & Tablet) -->
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 Syntax &amp; Player</a>
+            <a href="#sec-03" class="q-chip">03 Attributes</a>
+            <a href="#sec-04" class="q-chip">04 Formats</a>
+            <a href="#sec-05" class="q-chip">05 Responsive CSS</a>
+            <a href="#sec-06" class="q-chip">06 Track &amp; VTT</a>
+            <a href="#sec-07" class="q-chip">07 JS Video API</a>
+            <a href="#sec-08" class="q-chip">08 Audio vs Video</a>
+            <a href="#sec-09" class="q-chip">09 Mini Project</a>
+            <a href="#sec-10" class="q-chip">10 Live Lab</a>
+            <a href="#sec-11" class="q-chip">11 Tree</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Practices</a>
+            <a href="#sec-14" class="q-chip">14 Q&amp;A</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
+        </nav>
+
+        <div class="workspace-shell">
+
+            <!-- Sticky Sidebar (Laptop / Desktop Only) -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Contents</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What is HTML Video?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Syntax, Example &amp; Player</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Attributes &amp; Poster</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Formats &amp; Fallbacks</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> CSS &amp; Responsive Video</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Subtitles &amp; VTT File</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> JS Video Methods &amp; Events</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Audio vs Video &amp; Rules</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Audio + Video Project</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Interactive Video Lab</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Video Hierarchy Tree</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Questions</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Reading Content -->
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What is HTML Video &amp; Use Cases?</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; NATIVE WEB VIDEO</span>
+                        <p>HTML5 introduced the built-in <code class="inline-code">&lt;video&gt;</code> element so websites can play high-definition videos directly inside any smartphone or desktop browser without requiring third-party browser plugins like Adobe Flash.</p>
+                    </div>
+
+                    <p><strong>Definition:</strong> The HTML <code class="inline-code">&lt;video&gt;</code> element embeds motion picture media (video + optional audio) into a webpage. It is a paired tag (<code class="inline-code">&lt;video&gt;...&lt;/video&gt;</code>) that provides native Play/Pause, timeline scrubbing, fullscreen mode, volume controls, and closed captions.</p>
+
+                    <h3 class="sub-heading">Popular Use Cases</h3>
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </span>
+                            <span><strong>Online Courses &amp; Tutorials:</strong> Coding lessons, lectures, and step-by-step product walkthroughs with subtitles.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </span>
+                            <span><strong>Product Demos &amp; Hero Backgrounds:</strong> Silent looping clips showcasing apps or landing-page hero visuals.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-green" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </span>
+                            <span><strong>Social Media &amp; Video Portfolios:</strong> Inline auto-playing reels (<code class="inline-code">muted loop playsinline</code>) and customer testimonials.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Figure 10.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_10/html5_video_player_anatomy-10.1.png" alt="Figure 10.1: HTML5 Video Player Anatomy and Native Controls" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 10.1: Native HTML5 &lt;video&gt; viewport, poster frame, timeline bar, captions, and fullscreen button.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">Video Syntax, First Example &amp; Interactive Player</span>
+                    </h2>
+
+                    <h3 class="sub-heading">General Syntax &amp; First Video Example</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">FIRST HTML VIDEO EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- Basic HTML5 Video Player --&gt;
+&lt;video controls width="640" height="360"&gt;
+  &lt;source src="tutorial.mp4" type="video/mp4"&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;</code></pre>
+                    </div>
+
+                    <div class="element-anatomy-visual" aria-label="Video element anatomy">
+                        <div class="eav-part eav-open">
+                            <small>Video Tag</small>
+                            <code>&lt;video</code>
+                        </div>
+                        <div class="eav-part eav-total">
+                            <small>UI + Size</small>
+                            <code>controls width="640"</code>
+                        </div>
+                        <div class="eav-part eav-content">
+                            <small>Video Source</small>
+                            <code>&lt;source src="tutorial.mp4" type="video/mp4"&gt;</code>
+                        </div>
+                        <div class="eav-part eav-close">
+                            <small>Closing Tag</small>
+                            <code>&lt;/video&gt;</code>
+                        </div>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;video&gt; ... &lt;/video&gt;</code> &rarr; Paired element that creates the video player box.</li>
+                            <li><code class="inline-code">controls</code> &rarr; Shows Play/Pause, timeline scrubber, volume, captions, and fullscreen buttons.</li>
+                            <li><code class="inline-code">width="640" height="360"</code> &rarr; Sets 16:9 box dimensions in pixels to prevent page layout shift while loading.</li>
+                            <li><code class="inline-code">&lt;source src="tutorial.mp4" type="video/mp4"&gt;</code> &rarr; Points to the video file and declares its MIME type.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Interactive Video Player Demo &bull; Tap Play, Mute, Speed or CC!</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="video-player-shell">
+                                <div class="video-screen" id="demoVideoScreen">
+                                    <span class="video-poster-badge" id="demoPosterBadge">POSTER &bull; Ready to Play</span>
+                                    <button type="button" class="video-screen-pulse" id="demoScreenPlayBtn" aria-label="Play simulated video">&#9654;</button>
+                                    <strong id="demoScreenTitle" style="font-size:15px;">HTML5 Video Demo Player</strong>
+                                    <span id="demoScreenSub" style="font-size:12px;color:#cbd5e1;">Click Play to test controls, speed &amp; subtitles</span>
+                                    <div class="video-subtitle-bar" id="demoSubtitleBar" hidden>Welcome to CodeCloner HTML Video Lesson!</div>
+                                </div>
+                                <div class="video-controls-bar">
+                                    <button type="button" class="v-btn" id="demoVPlayBtn">Play</button>
+                                    <div class="v-timeline"><div class="v-timeline-fill" id="demoVFill"></div></div>
+                                    <span class="v-time" id="demoVTime">0:00 / 0:08</span>
+                                    <button type="button" class="v-btn is-active" id="demoVCCBtn">CC</button>
+                                    <button type="button" class="v-btn" id="demoVMuteBtn">Sound</button>
+                                    <button type="button" class="v-btn" id="demoVSpeedBtn">1x</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Video Attributes &amp; The Poster Image Concept</span>
+                    </h2>
+                    <p>HTML5 gives <code class="inline-code">&lt;video&gt;</code> rich attributes to control playback, mobile behavior, preloading, and thumbnail previews:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Value</th>
+                                    <th>Purpose &amp; Behavior</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">controls</code></td>
+                                    <td>Boolean</td>
+                                    <td>Renders Play/Pause, timeline, volume, captions &amp; fullscreen controls</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">autoplay</code></td>
+                                    <td>Boolean</td>
+                                    <td>Starts video automatically (requires <code class="inline-code">muted</code> on Chrome, Edge &amp; Safari!)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">muted</code></td>
+                                    <td>Boolean</td>
+                                    <td>Silences video audio on load</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">loop</code></td>
+                                    <td>Boolean</td>
+                                    <td>Replays the video continuously after ending</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">poster</code></td>
+                                    <td><code class="inline-code">"thumb.jpg"</code></td>
+                                    <td>Displays a custom thumbnail image <em>before</em> the user clicks Play or while buffering</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">width</code> / <code class="inline-code">height</code></td>
+                                    <td>Pixels (e.g., <code class="inline-code">"640"</code>)</td>
+                                    <td>Sets frame size so the page layout never jumps while video metadata loads</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">preload</code></td>
+                                    <td><code class="inline-code">none|metadata|auto</code></td>
+                                    <td>Controls whether video data downloads on page load (<code class="inline-code">metadata</code> is best default)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">playsinline</code></td>
+                                    <td>Boolean</td>
+                                    <td>Allows video to play inside the webpage on iPhone/iOS instead of forcing fullscreen popup</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">crossorigin</code></td>
+                                    <td><code class="inline-code">anonymous|use-credentials</code></td>
+                                    <td>Handles CORS permissions when loading videos or <code class="inline-code">.vtt</code> tracks from an external domain</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="story-callout" style="margin-top:14px;">
+                        <span class="story-tag">KEY CONCEPT &bull; WHAT IS THE POSTER ATTRIBUTE?</span>
+                        <p>Without <code class="inline-code">poster</code>, browsers either show a blank black box (<code class="inline-code">preload="none"</code>) or an awkward random first frame! Adding <code class="inline-code">poster="thumbnail.jpg"</code> displays an attractive YouTube-style cover image until the viewer hits Play.</p>
+                    </div>
+
+                    <h3 class="sub-heading">HTML Video with Poster, Autoplay, Muted, Loop &amp; Playsinline</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">HERO LOOP VIDEO WITH POSTER</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;video
+  poster="course-thumbnail.jpg"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  width="640"
+  height="360"&gt;
+  &lt;source src="hero-preview.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; ATTRIBUTE COMBINATION EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">autoplay muted loop playsinline</code> &rarr; The golden 4-attribute combo used by Instagram, YouTube previews, and landing pages so videos auto-play smoothly on both Android/iOS and desktop!</li>
+                            <li><code class="inline-code">poster="course-thumbnail.jpg"</code> &rarr; Shows a sharp cover image instantly if the video takes a second to buffer.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">Supported Video Formats &amp; Multi-Source Fallback</span>
+                    </h2>
+                    <p>HTML5 supports three standard video container formats across modern browsers:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Format</th>
+                                    <th>Extension</th>
+                                    <th>MIME Type</th>
+                                    <th>Browser Support</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-green">MP4 (H.264)</span></td>
+                                    <td><code class="inline-code">.mp4</code></td>
+                                    <td><code class="inline-code">video/mp4</code></td>
+                                    <td>Supported by 99%+ of desktop &amp; mobile browsers (Safari, Chrome, Edge, Firefox)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-blue">WebM (VP9/AV1)</span></td>
+                                    <td><code class="inline-code">.webm</code></td>
+                                    <td><code class="inline-code">video/webm</code></td>
+                                    <td>Open-source &amp; ultra-small file size; supported across Chrome, Firefox, Edge &amp; modern Safari</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">OGG (Theora)</span></td>
+                                    <td><code class="inline-code">.ogv</code> / <code class="inline-code">.ogg</code></td>
+                                    <td><code class="inline-code">video/ogg</code></td>
+                                    <td>Legacy open format (Chrome/Firefox only; skip for Safari/iOS)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Figure 10.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_10/video_multi_source_fallback-10.2.png" alt="Figure 10.2: Multi-Source Video Fallback — WebM, MP4 and Download Link" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 10.2: Browser scans &lt;source&gt; tags top-to-bottom and picks the smallest compatible video format.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">MULTI-SOURCE VIDEO WITH FALLBACK</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;video controls poster="cover.jpg"&gt;
+  &lt;source src="lesson.webm" type="video/webm"&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+  &lt;p&gt;Video not supported. &lt;a href="lesson.mp4" download&gt;Download MP4&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Responsive Video &amp; Styling Video Using CSS</span>
+                    </h2>
+                    <p>Fixed <code class="inline-code">width="800"</code> breaks mobile screens! Use CSS <code class="inline-code">width: 100%; max-width: 720px; height: auto; aspect-ratio: 16 / 9;</code> so your video player fills phones smoothly while staying crisp on laptops:</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">RESPONSIVE &amp; STYLED VIDEO CSS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;style&gt;
+  .responsive-video {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+  }
+&lt;/style&gt;
+
+&lt;video class="responsive-video" controls poster="thumb.jpg"&gt;
+  &lt;source src="course.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CSS VIDEO EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">width: 100%; max-width: 720px; height: auto;</code> &rarr; Shrinks cleanly on mobile screens and stops at 720px centered on desktops.</li>
+                            <li><code class="inline-code">aspect-ratio: 16 / 9;</code> &rarr; Reserves the exact widescreen shape before video frames load.</li>
+                            <li><code class="inline-code">object-fit: cover;</code> &rarr; Fills background/card containers without black letterbox bars!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; CSS Styled 16:9 Responsive Frame</span>
+                        </div>
+                        <div class="browser-body">
+                            <div style="max-width:440px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;border:2px solid #2563eb;box-shadow:0 12px 24px rgba(37,99,235,0.18);background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;">
+                                <span style="background:#f97316;font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;margin-bottom:6px;">16:9 RESPONSIVE + ROUNDED CORNERS</span>
+                                <strong style="font-size:15px;">width: 100%; max-width: 720px; border-radius: 14px;</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h2M11 11h6"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">HTML Video with Subtitles (&lt;track&gt;) &amp; WebVTT (.vtt) File</span>
+                    </h2>
+                    <p>Adding captions makes your videos accessible to deaf/hard-of-hearing users, people watching on mute in public, and global learners! HTML uses the void <code class="inline-code">&lt;track&gt;</code> tag paired with a <strong>WebVTT (<code class="inline-code">.vtt</code>)</strong> file.</p>
+
+                    <div class="story-callout">
+                        <span class="story-tag">WHAT IS A VTT FILE? &bull; WEBVTT FORMAT</span>
+                        <p>A <strong>WebVTT (.vtt)</strong> (<em>Web Video Text Tracks</em>) file is a simple plain-text file storing timed subtitle lines. Its very first line <strong>must</strong> start with the word <code class="inline-code">WEBVTT</code>, followed by start &rarr; end timestamps and the spoken text!</p>
+                    </div>
+
+                    <!-- Figure 10.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_10/video_track_webvtt_subtitles-10.3.png" alt="Figure 10.3: Video Track Subtitles Linked to a WebVTT File" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 10.3: Synchronizing timed captions from captions-en.vtt onto the &lt;video&gt; screen via &lt;track&gt;.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">VIDEO + MULTI-LANGUAGE &lt;TRACK&gt; HTML</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;video controls width="640"&gt;
+  &lt;source src="lecture.mp4" type="video/mp4"&gt;
+  &lt;track src="subtitles-en.vtt" kind="subtitles" srclang="en" label="English" default&gt;
+  &lt;track src="subtitles-hi.vtt" kind="subtitles" srclang="hi" label="Hindi"&gt;
+&lt;/video&gt;</code></pre>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">SUBTITLES-EN.VTT &bull; SAMPLE WEBVTT FILE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.000
+Welcome to CodeCloner HTML Video Guide!
+
+00:00:04.500 --&gt; 00:00:08.500
+Today we learn tracks, attributes, and JavaScript control.</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; TRACK ATTRIBUTE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">kind="subtitles"</code> &rarr; Specifies text type (<code class="inline-code">subtitles</code>, <code class="inline-code">captions</code>, <code class="inline-code">chapters</code>, or <code class="inline-code">descriptions</code>).</li>
+                            <li><code class="inline-code">srclang="en"</code> &amp; <code class="inline-code">label="English"</code> &rarr; Sets language code and menu label shown inside the browser&rsquo;s CC button.</li>
+                            <li><code class="inline-code">default</code> &rarr; Turns that subtitle track ON automatically unless the user turns it off.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">HTML Video Using JavaScript (Methods, Properties &amp; Events)</span>
+                    </h2>
+                    <p>JavaScript lets you build custom Netflix-style players, keyboard shortcuts, speed toggles, and completion tracking on top of <code class="inline-code">&lt;video&gt;</code>:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Name</th>
+                                    <th>What It Does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">Methods</span></td>
+                                    <td><code class="inline-code">.play()</code> / <code class="inline-code">.pause()</code> / <code class="inline-code">.load()</code> / <code class="inline-code">.requestFullscreen()</code></td>
+                                    <td>Starts playback, pauses video, reloads sources, or opens fullscreen mode</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">Properties</span></td>
+                                    <td><code class="inline-code">.currentTime</code>, <code class="inline-code">.duration</code>, <code class="inline-code">.paused</code>, <code class="inline-code">.muted</code>, <code class="inline-code">.volume</code>, <code class="inline-code">.playbackRate</code>, <code class="inline-code">.ended</code></td>
+                                    <td>Read or change seconds elapsed, total length, volume (0.0&ndash;1.0), and playback speed (<code class="inline-code">1.5</code>, <code class="inline-code">2.0</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">Events</span></td>
+                                    <td><code class="inline-code">play</code>, <code class="inline-code">pause</code>, <code class="inline-code">ended</code>, <code class="inline-code">timeupdate</code>, <code class="inline-code">loadedmetadata</code>, <code class="inline-code">volumechange</code>, <code class="inline-code">error</code></td>
+                                    <td>Fires callbacks when playback starts, pauses, reaches 100%, updates timeline, or fails to load</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window compact" style="margin-top:12px;">
+                        <div class="code-header">
+                            <span class="file-label">CUSTOM JS VIDEO CONTROLLER</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;video id="myVideo" width="480" src="demo.mp4"&gt;&lt;/video&gt;
+&lt;button onclick="togglePlay()"&gt;Play / Pause&lt;/button&gt;
+&lt;button onclick="setFast()"&gt;1.5x Speed&lt;/button&gt;
+
+&lt;script&gt;
+  const vid = document.getElementById("myVideo");
+  function togglePlay() {
+    if (vid.paused) vid.play(); else vid.pause();
+  }
+  function setFast() {
+    vid.playbackRate = 1.5;
+  }
+  vid.addEventListener("ended", () =&gt; alert("Lesson Completed!"));
+&lt;/script&gt;</code></pre>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Interactive JS Methods &amp; Events Simulator</span>
+                        </div>
+                        <div class="browser-body">
+                            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                                <button type="button" class="v-btn is-active" id="jsMethodPlay">vid.play()</button>
+                                <button type="button" class="v-btn" id="jsMethodPause">vid.pause()</button>
+                                <button type="button" class="v-btn" id="jsMethodSkip">vid.currentTime += 5</button>
+                                <button type="button" class="v-btn" id="jsMethodRate">playbackRate = 1.5</button>
+                            </div>
+                            <div class="js-event-log" id="jsEventLog">[Event Ready] Click any JS Video method button above to inspect state &amp; event firing.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio vs HTML Video &amp; Multimedia Rules</span>
+                    </h2>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>&lt;audio&gt; Element</th>
+                                    <th>&lt;video&gt; Element</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Media Type</strong></td>
+                                    <td>Sound / Voice / Music only</td>
+                                    <td>Moving visuals + Audio</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Visual Viewport</strong></td>
+                                    <td>Compact horizontal control bar only</td>
+                                    <td>Resizable screen box (<code class="inline-code">width</code>, <code class="inline-code">height</code>, fullscreen)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Extra Attributes</strong></td>
+                                    <td>No <code class="inline-code">poster</code>, <code class="inline-code">width</code>, <code class="inline-code">height</code>, or <code class="inline-code">playsinline</code></td>
+                                    <td>Supports <code class="inline-code">poster</code>, <code class="inline-code">width</code>, <code class="inline-code">height</code>, <code class="inline-code">playsinline</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Primary Formats</strong></td>
+                                    <td>MP3, OGG, WAV, AAC</td>
+                                    <td>MP4, WebM, OGG</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="sub-heading">Important HTML Multimedia Rules</h3>
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">1</span>
+                            <span><strong>Respect Autoplay Policy:</strong> Never use unmuted <code class="inline-code">autoplay</code>; always pair <code class="inline-code">autoplay</code> with <code class="inline-code">muted</code> or wait for user action.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">2</span>
+                            <span><strong>Optimize File Size:</strong> Compress heavy camera footage using WebM/MP4 and set <code class="inline-code">preload="metadata"</code> to save user bandwidth.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-green" aria-hidden="true">3</span>
+                            <span><strong>Accessibility First:</strong> Provide <code class="inline-code">&lt;track&gt;</code> subtitles/captions on instructional videos and fallback download links.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Practical HTML Audio &amp; Video Mini Project</span>
+                    </h2>
+                    <p>Let&rsquo;s combine everything from Chapters 09 and 10 into one clean <strong>Course Lesson Media Hub</strong> pairing a responsive captioned video with a downloadable audio summary:</p>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">LESSON-HUB.HTML &bull; AUDIO + VIDEO PROJECT</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;article class="media-card"&gt;
+  &lt;h2&gt;Lesson 10: HTML Multimedia Masterclass&lt;/h2&gt;
+
+  &lt;video controls poster="lesson-cover.jpg" preload="metadata" playsinline style="width:100%;border-radius:12px;"&gt;
+    &lt;source src="lesson.webm" type="video/webm"&gt;
+    &lt;source src="lesson.mp4" type="video/mp4"&gt;
+    &lt;track src="captions-en.vtt" kind="subtitles" srclang="en" label="English" default&gt;
+  &lt;/video&gt;
+
+  &lt;h3&gt;Listen Offline: Audio Revision Summary&lt;/h3&gt;
+  &lt;audio controls preload="metadata" style="width:100%;"&gt;
+    &lt;source src="lesson-summary.mp3" type="audio/mpeg"&gt;
+  &lt;/audio&gt;
+&lt;/article&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 10: Interactive Video Attribute Studio Lab -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-accent">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Interactive &lt;video&gt; Attribute Studio Lab</span>
+                    </h2>
+                    <p>Toggle video attributes below to inspect real-time preview changes and clean HTML markup:</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">LIVE LAB</span>
+                                <strong>Build Your &lt;video&gt; Element!</strong>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle active" id="labControlsBtn" aria-pressed="true"><span class="pg-dot"></span>controls</button>
+                            <button type="button" class="pg-toggle active" id="labPosterBtn" aria-pressed="true"><span class="pg-dot"></span>poster</button>
+                            <button type="button" class="pg-toggle" id="labAutoMutedBtn" aria-pressed="false"><span class="pg-dot"></span>autoplay muted loop</button>
+                            <button type="button" class="pg-toggle active" id="labTrackBtn" aria-pressed="true"><span class="pg-dot"></span>&lt;track&gt; Subtitles</button>
+                            <button type="button" class="pg-toggle active" id="labPlaysinlineBtn" aria-pressed="true"><span class="pg-dot"></span>playsinline</button>
+                        </div>
+
+                        <div class="pg-stage" id="videoLabStage">
+                            <div id="labVideoBox" style="max-width:340px;margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid #1e293b;background:#0f172a;color:#fff;padding:18px 12px;">
+                                <strong style="display:block;font-size:14px;margin-bottom:4px;" id="labScreenHeading">Poster Thumbnail Active</strong>
+                                <span style="font-size:12px;color:#93c5fd;" id="labSubPreview">[CC] Subtitles Ready</span>
+                                <div class="lab-badge-strip" id="videoLabBadges"></div>
+                            </div>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="videoLabCode"></code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11: Hierarchy Tree -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">HTML Video Hierarchy Tree</span>
+                    </h2>
+                    <div class="info-box">
+                        <h3>HTML VIDEO ELEMENT STRUCTURE</h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Video Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">&lt;video&gt;</span>
+                                    <span class="tree-role">controls, poster, autoplay, muted, loop, playsinline, preload, width, height</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-blue">&lt;source&gt; (WebM)</span>
+                                            <span class="tree-role">src="video.webm" type="video/webm"</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;source&gt; (MP4)</span>
+                                            <span class="tree-role">src="video.mp4" type="video/mp4"</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-teal">&lt;track&gt; (.vtt)</span>
+                                            <span class="tree-role">Subtitles, captions &amp; chapters</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">Fallback Content</span>
+                                            <span class="tree-role">Message + download link if unsupported</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Common Mistakes -->
+                <section class="card reveal warning-card" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Using <code class="inline-code">autoplay</code> without <code class="inline-code">muted</code>:</strong> Chrome, Safari, and Edge block unmuted autoplay completely.</li>
+                        <li><strong>Forgetting <code class="inline-code">playsinline</code> on mobile websites:</strong> Without <code class="inline-code">playsinline</code>, iOS Safari often hijacks hero background clips into a fullscreen player popup.</li>
+                        <li><strong>Missing <code class="inline-code">WEBVTT</code> header at line 1 of a <code class="inline-code">.vtt</code> file:</strong> Browsers reject subtitle files unless the very first line says <code class="inline-code">WEBVTT</code>.</li>
+                        <li><strong>Fixed wide width without CSS responsiveness:</strong> Adding <code class="inline-code">width="800"</code> without CSS <code class="inline-code">max-width: 100%; height: auto;</code> causes horizontal overflow on mobile phones.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13: Best Practices -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always provide an <code class="inline-code">.mp4</code> source (<code class="inline-code">video/mp4</code>) plus optional <code class="inline-code">.webm</code> for smaller bandwidth.</li>
+                        <li>Set a clear <code class="inline-code">poster</code> thumbnail image and <code class="inline-code">preload="metadata"</code> for clean visual loading and fast page speed.</li>
+                        <li>Make every video container mobile-ready with <code class="inline-code">width: 100%; height: auto;</code> or <code class="inline-code">aspect-ratio: 16 / 9;</code>.</li>
+                        <li>Include WebVTT (<code class="inline-code">.vtt</code>) subtitles via <code class="inline-code">&lt;track&gt;</code> on tutorials and spoken content.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Common Interview Questions -->
+                <section class="card reveal" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">What does the poster attribute do on an HTML &lt;video&gt; tag?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">It specifies a static preview image displayed inside the video viewport while the video is downloading or before the user clicks Play.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">Why is playsinline used alongside autoplay muted loop?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">On iPhones and iOS browsers, <code class="inline-code">playsinline</code> tells Safari to play the video smoothly inside its webpage box instead of launching a fullscreen video modal automatically.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">What is a .vtt file and how is it attached to HTML video?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">A <strong>WebVTT (.vtt)</strong> file holds timed captions/subtitles starting with a <code class="inline-code">WEBVTT</code> header. It is linked inside <code class="inline-code">&lt;video&gt;</code> using the <code class="inline-code">&lt;track src="sub.vtt" kind="subtitles" srclang="en"&gt;</code> tag.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">Name 3 JavaScript properties and 2 events commonly used with &lt;video&gt;.</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Properties: <code class="inline-code">.currentTime</code>, <code class="inline-code">.duration</code>, <code class="inline-code">.playbackRate</code> (and <code class="inline-code">.paused</code>/<code class="inline-code">.muted</code>). Events: <code class="inline-code">timeupdate</code> and <code class="inline-code">ended</code> (plus <code class="inline-code">play</code>, <code class="inline-code">pause</code>, <code class="inline-code">loadedmetadata</code>).</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">How do you make an HTML5 &lt;video&gt; fully responsive?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Style the element with CSS <code class="inline-code">width: 100%; max-width: 100%; height: auto;</code> (and optionally <code class="inline-code">aspect-ratio: 16 / 9;</code>).</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15: Practice Exercises -->
+                <section class="card reveal exercises-section" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+
+                    <div class="ex-progress-track" aria-hidden="true">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">TASK 1 &bull; BEGINNER</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Responsive Video with Poster</h3>
+                            <ul class="ex-tasks">
+                                <li>Embed an MP4 + WebM video with <code class="inline-code">controls</code> and <code class="inline-code">poster="thumb.jpg"</code>.</li>
+                                <li>Apply <code class="inline-code">width: 100%; height: auto; border-radius: 12px;</code> in CSS.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Put two <code class="inline-code">&lt;source&gt;</code> tags inside <code class="inline-code">&lt;video controls poster="thumb.jpg"&gt;</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">TASK 2 &bull; SUBTITLES</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Write a WebVTT File + &lt;track&gt;</h3>
+                            <ul class="ex-tasks">
+                                <li>Create <code class="inline-code">captions.vtt</code> starting with <code class="inline-code">WEBVTT</code> and two timed cues.</li>
+                                <li>Attach it using <code class="inline-code">&lt;track kind="subtitles" srclang="en" label="English" default&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Format timestamps cleanly as <code class="inline-code">00:00:01.000 --&gt; 00:00:04.000</code> inside your <code class="inline-code">.vtt</code> file.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">TASK 3 &bull; HERO LOOP</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Silent Autoplay Background Clip</h3>
+                            <ul class="ex-tasks">
+                                <li>Create a looping hero background video using <code class="inline-code">autoplay muted loop playsinline</code>.</li>
+                                <li>Style it with <code class="inline-code">object-fit: cover;</code> inside a section banner.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Never forget <code class="inline-code">muted</code> and <code class="inline-code">playsinline</code> on auto-playing mobile videos.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">TASK 4 &bull; JAVASCRIPT + MEDIA</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Course Video + Audio Hub with JS</h3>
+                            <ul class="ex-tasks">
+                                <li>Add a button to toggle <code class="inline-code">.playbackRate = 1.5</code> and a listener for the <code class="inline-code">ended</code> event.</li>
+                                <li>Include an <code class="inline-code">&lt;audio controls&gt;</code> summary block right below the video card.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Use <code class="inline-code">vid.addEventListener('ended', () =&gt; { ... })</code> to trigger completion UI.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 16: Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-amber">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                    </div>
+
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>poster</strong> shows cover art before Play</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>autoplay muted playsinline</strong> works on mobile</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;track&gt; + .vtt</strong> adds subtitles</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>video/mp4 &amp; video/webm</strong> cover browsers</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>.play() / .currentTime / ended</strong> control JS</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>width: 100%; height: auto</strong> makes responsive</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 10: HTML Video</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
+        </footer>
+
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Topics Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Interactive Video Player Simulator (Section 02)
+            const demoPosterBadge = document.getElementById('demoPosterBadge');
+            const demoScreenPlayBtn = document.getElementById('demoScreenPlayBtn');
+            const demoScreenTitle = document.getElementById('demoScreenTitle');
+            const demoScreenSub = document.getElementById('demoScreenSub');
+            const demoSubtitleBar = document.getElementById('demoSubtitleBar');
+            const demoVPlayBtn = document.getElementById('demoVPlayBtn');
+            const demoVFill = document.getElementById('demoVFill');
+            const demoVTime = document.getElementById('demoVTime');
+            const demoVCCBtn = document.getElementById('demoVCCBtn');
+            const demoVMuteBtn = document.getElementById('demoVMuteBtn');
+            const demoVSpeedBtn = document.getElementById('demoVSpeedBtn');
+
+            const vSim = { playing: false, cc: true, muted: false, speed: 1, step: 0, timer: null };
+            const cues = [
+                'Welcome to CodeCloner HTML Video Lesson!',
+                'Notice how poster disappears once playback begins.',
+                'Subtitles sync smoothly from a .vtt track file.',
+                'Try toggling Speed, Mute, or CC controls below!'
+            ];
+
+            function syncVideoSimUI() {
+                if (demoVPlayBtn) demoVPlayBtn.textContent = vSim.playing ? 'Pause' : 'Play';
+                if (demoScreenPlayBtn) demoScreenPlayBtn.textContent = vSim.playing ? '||' : '\u25B6';
+                if (demoPosterBadge) {
+                    demoPosterBadge.textContent = vSim.playing ? `PLAYING (${vSim.speed}x)` : 'POSTER \u2022 Paused';
+                }
+                if (demoSubtitleBar) {
+                    demoSubtitleBar.hidden = !(vSim.cc && vSim.playing);
+                    const cueIdx = Math.min(cues.length - 1, Math.floor(vSim.step / 2));
+                    demoSubtitleBar.textContent = cues[cueIdx];
+                }
+                if (demoVFill) demoVFill.style.width = Math.round((vSim.step / 8) * 100) + '%';
+                if (demoVTime) demoVTime.textContent = `0:0${vSim.step} / 0:08`;
+            }
+
+            function toggleSimVideo() {
+                if (vSim.playing) {
+                    clearInterval(vSim.timer);
+                    vSim.timer = null;
+                    vSim.playing = false;
+                    syncVideoSimUI();
+                    return;
+                }
+                vSim.playing = true;
+                if (demoScreenTitle) demoScreenTitle.textContent = 'Playing Lesson: HTML Video';
+                if (demoScreenSub) demoScreenSub.textContent = vSim.muted ? 'Audio Muted' : 'Audio On (Simulated)';
+                syncVideoSimUI();
+                const tickMs = vSim.speed === 2 ? 450 : (vSim.speed === 1.5 ? 600 : 900);
+                vSim.timer = setInterval(() => {
+                    vSim.step++;
+                    if (vSim.step > 8) {
+                        clearInterval(vSim.timer);
+                        vSim.timer = null;
+                        vSim.playing = false;
+                        vSim.step = 0;
+                        if (demoScreenTitle) demoScreenTitle.textContent = 'Lesson Finished!';
+                    }
+                    syncVideoSimUI();
+                }, tickMs);
+            }
+
+            demoScreenPlayBtn?.addEventListener('click', toggleSimVideo);
+            demoVPlayBtn?.addEventListener('click', toggleSimVideo);
+
+            demoVCCBtn?.addEventListener('click', () => {
+                vSim.cc = !vSim.cc;
+                demoVCCBtn.classList.toggle('is-active', vSim.cc);
+                syncVideoSimUI();
+            });
+
+            demoVMuteBtn?.addEventListener('click', () => {
+                vSim.muted = !vSim.muted;
+                demoVMuteBtn.classList.toggle('is-active', vSim.muted);
+                demoVMuteBtn.textContent = vSim.muted ? 'Muted' : 'Sound';
+                if (demoScreenSub) demoScreenSub.textContent = vSim.muted ? 'Audio Muted' : 'Audio On';
+            });
+
+            demoVSpeedBtn?.addEventListener('click', () => {
+                vSim.speed = vSim.speed === 1 ? 1.5 : (vSim.speed === 1.5 ? 2 : 1);
+                demoVSpeedBtn.textContent = `${vSim.speed}x`;
+                if (vSim.playing) {
+                    toggleSimVideo();
+                    toggleSimVideo();
+                } else {
+                    syncVideoSimUI();
+                }
+            });
+
+            // 6. JS Methods & Events Logger (Section 07)
+            const jsEventLog = document.getElementById('jsEventLog');
+            document.getElementById('jsMethodPlay')?.addEventListener('click', () => {
+                if (jsEventLog) jsEventLog.textContent = '[Event Fired: "play"] vid.paused === false | Video started playing.';
+            });
+            document.getElementById('jsMethodPause')?.addEventListener('click', () => {
+                if (jsEventLog) jsEventLog.textContent = '[Event Fired: "pause"] vid.paused === true | Video paused.';
+            });
+            document.getElementById('jsMethodSkip')?.addEventListener('click', () => {
+                if (jsEventLog) jsEventLog.textContent = '[Event Fired: "timeupdate"] vid.currentTime jumped +5 seconds.';
+            });
+            document.getElementById('jsMethodRate')?.addEventListener('click', () => {
+                if (jsEventLog) jsEventLog.textContent = '[Property Updated] vid.playbackRate = 1.5 (1.5x faster playback).';
+            });
+
+            // 7. Interactive Video Attribute Studio Lab (Section 10)
+            const vLab = { controls: true, poster: true, autoMuted: false, track: true, playsinline: true };
+            const labControlsBtn = document.getElementById('labControlsBtn');
+            const labPosterBtn = document.getElementById('labPosterBtn');
+            const labAutoMutedBtn = document.getElementById('labAutoMutedBtn');
+            const labTrackBtn = document.getElementById('labTrackBtn');
+            const labPlaysinlineBtn = document.getElementById('labPlaysinlineBtn');
+            const labScreenHeading = document.getElementById('labScreenHeading');
+            const labSubPreview = document.getElementById('labSubPreview');
+            const videoLabBadges = document.getElementById('videoLabBadges');
+            const videoLabCode = document.getElementById('videoLabCode');
+
+            function renderVideoLab() {
+                if (!labScreenHeading || !labSubPreview || !videoLabBadges || !videoLabCode) return;
+
+                labScreenHeading.textContent = vLab.poster ? 'Poster Thumbnail Active' : 'No Poster (Blank/First Frame)';
+                labSubPreview.style.display = vLab.track ? 'block' : 'none';
+
+                videoLabBadges.textContent = '';
+                const pills = [];
+                if (vLab.controls) pills.push('controls ON');
+                if (vLab.poster) pills.push('poster="..."');
+                if (vLab.autoMuted) pills.push('autoplay muted loop');
+                if (vLab.playsinline) pills.push('playsinline (iOS ready)');
+                if (vLab.track) pills.push('VTT Captions ON');
+
+                pills.forEach((txt) => {
+                    const span = document.createElement('span');
+                    span.className = 'lab-state-pill';
+                    span.style.color = '#0f172a';
+                    span.textContent = txt;
+                    videoLabBadges.appendChild(span);
+                });
+
+                const attrs = [];
+                if (vLab.controls) attrs.push('controls');
+                if (vLab.poster) attrs.push('poster="cover.jpg"');
+                if (vLab.autoMuted) {
+                    attrs.push('autoplay');
+                    attrs.push('muted');
+                    attrs.push('loop');
+                }
+                if (vLab.playsinline) attrs.push('playsinline');
+                attrs.push('width="640"');
+
+                const lt = '\x3C';
+                const gt = '\x3E';
+                const lines = [
+                    `${lt}video ${attrs.join(' ')}${gt}`,
+                    `  ${lt}source src="lesson.mp4" type="video/mp4"${gt}`
+                ];
+                if (vLab.track) {
+                    lines.push(`  ${lt}track src="subtitles.vtt" kind="subtitles" srclang="en" label="English" default${gt}`);
+                }
+                lines.push(`${lt}/video${gt}`);
+                videoLabCode.textContent = lines.join('\n');
+            }
+
+            [
+                [labControlsBtn, 'controls'],
+                [labPosterBtn, 'poster'],
+                [labAutoMutedBtn, 'autoMuted'],
+                [labTrackBtn, 'track'],
+                [labPlaysinlineBtn, 'playsinline']
+            ].forEach(([btn, key]) => {
+                btn?.addEventListener('click', () => {
+                    vLab[key] = !vLab[key];
+                    btn.classList.toggle('active', vLab[key]);
+                    btn.setAttribute('aria-pressed', String(vLab[key]));
+                    renderVideoLab();
+                });
+            });
+            renderVideoLab();
+
+            // 8. Interview Q&A Accordion (Section 14)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 9. Practice Exercises Tracking & Hints (Section 15)
+            const EX_STORAGE_KEY = 'codecloner_ch10_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 10. Interactive Quick Revision Checklist (Section 16)
+            const REV_STORAGE_KEY = 'codecloner_ch10_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

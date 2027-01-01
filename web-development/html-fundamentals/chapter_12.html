@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 12: HTML Form Elements &amp; Input Types</title>
+    <link rel="stylesheet" href="chapter_12.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M7 9h10M7 13h6"></path>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 12 &bull; Form Elements &amp; Inputs</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 12</span>
+                <h3>Form Elements &amp; 22 Input Types</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> Form Elements Overview</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> &lt;input&gt; &amp; All 22 Types</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Text &amp; Search Inputs</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Numeric Inputs (number, range)</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Date &amp; Time Input Types</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Choice Inputs (radio, checkbox)</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> File &amp; Color Input Types</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Special-Purpose Inputs</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> &lt;textarea&gt; Element</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> &lt;select&gt;, &lt;option&gt;, &lt;optgroup&gt;</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> &lt;button&gt; Element &amp; Types</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> &lt;label&gt; Element</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> &lt;output&gt; Element (Live Calc)</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> &lt;progress&gt; &amp; &lt;meter&gt;</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Form Values &amp; Key-Value</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Live Code &amp; Form Lab</a>
+            <a href="#sec-17" class="drawer-link"><span class="dl-num">17</span> 11 Practical Form Examples</a>
+            <a href="#sec-18" class="drawer-link"><span class="dl-num">18</span> Mistakes, Practices &amp; Summary</a>
+            <a href="#sec-19" class="drawer-link"><span class="dl-num">19</span> Q&amp;A, MCQs, Tasks &amp; Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 12</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 12</p>
+            <h1>HTML Form Elements &amp; Input Types</h1>
+            <p class="subtitle">Complete Interactive Reference &amp; Live Practical Lab &mdash; All 10 Form Elements (&lt;input&gt;, &lt;textarea&gt;, &lt;select&gt;, &lt;option&gt;, &lt;optgroup&gt;, &lt;button&gt;, &lt;label&gt;, &lt;output&gt;, &lt;progress&gt;, &lt;meter&gt;), All 22 Standard Input Types, Live Controls, Interactive Code Runner, 11 Practical Forms, MCQs &amp; Interview Prep</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/></svg>
+                    10 Elements &bull; 22 Input Types
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Live Hands-On Code Runner
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    11 Examples + MCQs + Tasks
+                </span>
+            </div>
+        </header>
+
+        <!-- Quick Sticky Nav Strip (Mobile & Tablet) -->
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Elements</a>
+            <a href="#sec-02" class="q-chip">02 22 Inputs</a>
+            <a href="#sec-03" class="q-chip">03 Text</a>
+            <a href="#sec-04" class="q-chip">04 Numeric</a>
+            <a href="#sec-05" class="q-chip">05 Date/Time</a>
+            <a href="#sec-06" class="q-chip">06 Radio/Check</a>
+            <a href="#sec-07" class="q-chip">07 File/Color</a>
+            <a href="#sec-08" class="q-chip">08 Special</a>
+            <a href="#sec-09" class="q-chip">09 Textarea</a>
+            <a href="#sec-10" class="q-chip">10 Select</a>
+            <a href="#sec-11" class="q-chip">11 Button</a>
+            <a href="#sec-12" class="q-chip">12 Label</a>
+            <a href="#sec-13" class="q-chip">13 Output</a>
+            <a href="#sec-14" class="q-chip">14 Progress/Meter</a>
+            <a href="#sec-15" class="q-chip">15 Values</a>
+            <a href="#sec-16" class="q-chip">16 Live Runner</a>
+            <a href="#sec-17" class="q-chip">17 11 Examples</a>
+            <a href="#sec-18" class="q-chip">18 Practices</a>
+            <a href="#sec-19" class="q-chip">19 Q&amp;A + Tasks</a>
+        </nav>
+
+        <div class="workspace-shell">
+
+            <!-- Sticky Sidebar (Laptop / Desktop Only) -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Contents</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> Form Elements Overview</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> &lt;input&gt; &amp; All 22 Types</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Text &amp; Search Inputs</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Numeric: number &amp; range</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Date &amp; Time Inputs</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Choice: radio &amp; checkbox</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> File &amp; Color Inputs</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Special-Purpose Inputs</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> The &lt;textarea&gt; Element</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> &lt;select&gt; &amp; &lt;optgroup&gt;</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> The &lt;button&gt; Element</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> The &lt;label&gt; Element</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> The &lt;output&gt; Element</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> &lt;progress&gt; &amp; &lt;meter&gt;</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Form Control Values</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Live HTML Practical Lab</a></li>
+                        <li><a href="#sec-17" class="s-link"><span class="s-num">17</span> 11 Practical Examples</a></li>
+                        <li><a href="#sec-18" class="s-link"><span class="s-num">18</span> Mistakes &amp; Best Practices</a></li>
+                        <li><a href="#sec-19" class="s-link"><span class="s-num">19</span> Q&amp;A, MCQs &amp; Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Reading Content -->
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue"><span>01</span></span>
+                        <span class="sec-title-text">Introduction to HTML Form Elements</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; ELEMENTS vs. INPUT TYPES</span>
+                        <p>If <code class="inline-code">&lt;form&gt;</code> is the outer envelope, <strong>Form Elements (Controls)</strong> are the interactive boxes inside it! Notice the clear difference: <strong>Form Elements</strong> are distinct HTML tags (<code class="inline-code">&lt;input&gt;</code>, <code class="inline-code">&lt;select&gt;</code>, <code class="inline-code">&lt;textarea&gt;</code>, <code class="inline-code">&lt;button&gt;</code>), whereas <strong>Input Types</strong> are modes selected via <code class="inline-code">&lt;input type="..."&gt;</code>.</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Element</th>
+                                    <th>Main Purpose</th>
+                                    <th>Default Behaviour</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code class="inline-code">&lt;input&gt;</code></td><td>Different types of user input (22 types)</td><td>Void tag; defaults to single-line <code class="inline-code">type="text"</code></td></tr>
+                                <tr><td><code class="inline-code">&lt;textarea&gt;</code></td><td>Multiline text input (bios, feedback, addresses)</td><td>Paired tag; user-resizable box</td></tr>
+                                <tr><td><code class="inline-code">&lt;select&gt;</code></td><td>Dropdown selection list</td><td>Selects first option unless <code class="inline-code">selected</code> is set</td></tr>
+                                <tr><td><code class="inline-code">&lt;option&gt;</code></td><td>Single dropdown choice inside <code class="inline-code">&lt;select&gt;</code></td><td>Submits its <code class="inline-code">value</code> (or inner text if omitted)</td></tr>
+                                <tr><td><code class="inline-code">&lt;optgroup&gt;</code></td><td>Grouping related dropdown choices</td><td>Displays bold unclickable group heading</td></tr>
+                                <tr><td><code class="inline-code">&lt;button&gt;</code></td><td>Clickable form/action buttons</td><td>Defaults to <code class="inline-code">type="submit"</code> inside <code class="inline-code">&lt;form&gt;</code></td></tr>
+                                <tr><td><code class="inline-code">&lt;label&gt;</code></td><td>Describing form controls accessibly</td><td>Focuses/toggles linked control when clicked</td></tr>
+                                <tr><td><code class="inline-code">&lt;output&gt;</code></td><td>Displaying live calculation results</td><td>Semantic live-region output</td></tr>
+                                <tr><td><code class="inline-code">&lt;progress&gt;</code></td><td>Showing task completion progress</td><td>Progress bar (<code class="inline-code">value</code> &amp; <code class="inline-code">max</code>)</td></tr>
+                                <tr><td><code class="inline-code">&lt;meter&gt;</code></td><td>Showing measurement within a range</td><td>Scalar gauge (green/yellow/red thresholds)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Figure 12.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_12/form_elements_and_input_types-12.1.png" alt="Figure 12.1: All 10 HTML Form Elements and 22 Standard Input Types" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 12.1: Complete overview of HTML form controls and all 22 input types.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo"><span>02</span></span>
+                        <span class="sec-title-text">The &lt;input&gt; Element &amp; All 22 Standard Input Types</span>
+                    </h2>
+                    <p><strong>Definition:</strong> The <code class="inline-code">&lt;input&gt;</code> tag is the most versatile HTML form control. It is a <strong>void (self-closing)</strong> element &mdash; it never has an <code class="inline-code">&lt;/input&gt;</code> closing tag! Changing its <code class="inline-code">type</code> attribute transforms the exact same tag into a text field, password box, slider, date calendar, color picker, or submit button. If <code class="inline-code">type</code> is omitted, it defaults to <code class="inline-code">text</code>.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">INPUT ELEMENT SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;input type="input_type" name="field_key" value="default_or_fixed_value"&gt;</code></pre>
+                    </div>
+
+                    <div class="input-group-grid">
+                        <div class="input-group-card">
+                            <div class="ig-title">Text &amp; Search (6)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">text</span><span class="ig-chip">password</span><span class="ig-chip">email</span><span class="ig-chip">search</span><span class="ig-chip">tel</span><span class="ig-chip">url</span>
+                            </div>
+                        </div>
+                        <div class="input-group-card">
+                            <div class="ig-title">Numeric (2)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">number</span><span class="ig-chip">range</span>
+                            </div>
+                        </div>
+                        <div class="input-group-card">
+                            <div class="ig-title">Date &amp; Time (5)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">date</span><span class="ig-chip">time</span><span class="ig-chip">datetime-local</span><span class="ig-chip">month</span><span class="ig-chip">week</span>
+                            </div>
+                        </div>
+                        <div class="input-group-card">
+                            <div class="ig-title">Choice (2)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">radio</span><span class="ig-chip">checkbox</span>
+                            </div>
+                        </div>
+                        <div class="input-group-card">
+                            <div class="ig-title">File &amp; Color (2)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">file</span><span class="ig-chip">color</span>
+                            </div>
+                        </div>
+                        <div class="input-group-card">
+                            <div class="ig-title">Special Purpose (5)</div>
+                            <div class="ig-chips">
+                                <span class="ig-chip">hidden</span><span class="ig-chip">image</span><span class="ig-chip">submit</span><span class="ig-chip">reset</span><span class="ig-chip">button</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive 22-Input Explorer -->
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">INTERACTIVE EXPLORER</span>
+                                <strong>Tap Any of the 22 Input Types to Test Live!</strong>
+                            </div>
+                        </div>
+                        <div class="pg-controls" id="type22Btns">
+                            <button type="button" class="pg-toggle active" data-t="text">text</button>
+                            <button type="button" class="pg-toggle" data-t="password">password</button>
+                            <button type="button" class="pg-toggle" data-t="email">email</button>
+                            <button type="button" class="pg-toggle" data-t="search">search</button>
+                            <button type="button" class="pg-toggle" data-t="tel">tel</button>
+                            <button type="button" class="pg-toggle" data-t="url">url</button>
+                            <button type="button" class="pg-toggle" data-t="number">number</button>
+                            <button type="button" class="pg-toggle" data-t="range">range</button>
+                            <button type="button" class="pg-toggle" data-t="date">date</button>
+                            <button type="button" class="pg-toggle" data-t="time">time</button>
+                            <button type="button" class="pg-toggle" data-t="datetime-local">datetime-local</button>
+                            <button type="button" class="pg-toggle" data-t="month">month</button>
+                            <button type="button" class="pg-toggle" data-t="week">week</button>
+                            <button type="button" class="pg-toggle" data-t="radio">radio</button>
+                            <button type="button" class="pg-toggle" data-t="checkbox">checkbox</button>
+                            <button type="button" class="pg-toggle" data-t="file">file</button>
+                            <button type="button" class="pg-toggle" data-t="color">color</button>
+                            <button type="button" class="pg-toggle" data-t="hidden">hidden</button>
+                            <button type="button" class="pg-toggle" data-t="submit">submit</button>
+                            <button type="button" class="pg-toggle" data-t="reset">reset</button>
+                            <button type="button" class="pg-toggle" data-t="button">button</button>
+                            <button type="button" class="pg-toggle" data-t="image">image</button>
+                        </div>
+                        <div class="pg-stage" id="explorer22Stage"></div>
+                        <div class="pg-css-readout"><code id="explorer22Code"></code></div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple"><span>03</span></span>
+                        <span class="sec-title-text">Text &amp; Search Input Types (text, password, email, search, tel, url)</span>
+                    </h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Type</th><th>Purpose &amp; Browser/Mobile Behaviour</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code class="inline-code">type="text"</code></td><td>Default single-line plain text (names, usernames, cities)</td></tr>
+                                <tr><td><code class="inline-code">type="password"</code></td><td>Masks typed characters as dots/asterisks for privacy</td></tr>
+                                <tr><td><code class="inline-code">type="email"</code></td><td>Validates <code class="inline-code">@</code> format on submit &amp; opens mobile keyboard with <code class="inline-code">@</code> and <code class="inline-code">.com</code></td></tr>
+                                <tr><td><code class="inline-code">type="search"</code></td><td>Optimized for search bars; often renders a quick clear (<code class="inline-code">&times;</code>) button</td></tr>
+                                <tr><td><code class="inline-code">type="tel"</code></td><td>Opens numeric phone dial-pad on mobile phones (allows <code class="inline-code">+</code>, <code class="inline-code">-</code>, spaces)</td></tr>
+                                <tr><td><code class="inline-code">type="url"</code></td><td>Checks valid web URL syntax starting with <code class="inline-code">http://</code> or <code class="inline-code">https://</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">ALL 6 TEXT-BASED INPUTS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;input type="text" name="username" placeholder="Full Name"&gt;
+&lt;input type="password" name="pass" placeholder="Secret Password"&gt;
+&lt;input type="email" name="userEmail" placeholder="name@example.com"&gt;
+&lt;input type="search" name="q" placeholder="Search lessons..."&gt;
+&lt;input type="tel" name="phone" placeholder="+91 9876543210"&gt;
+&lt;input type="url" name="website" placeholder="https://example.com"&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal"><span>04</span></span>
+                        <span class="sec-title-text">Numeric Input Types: number &amp; range</span>
+                    </h2>
+                    <p>Use <code class="inline-code">type="number"</code> when you want exact numeric entry (age, quantity, marks) with spinner arrows, and <code class="inline-code">type="range"</code> when you want a visual sliding bar (volume, price filter, brightness). Both support <code class="inline-code">min</code>, <code class="inline-code">max</code>, <code class="inline-code">step</code>, and <code class="inline-code">value</code>.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">NUMBER &amp; RANGE EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;!-- Exact number with increment/decrement steps of 5 --&gt;
+&lt;input type="number" name="marks" min="0" max="100" step="5" value="80"&gt;
+
+&lt;!-- Sliding range bar from 0 to 100 --&gt;
+&lt;input type="range" name="volume" min="0" max="100" step="10" value="60"&gt;</code></pre>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Practical Try-Out &bull; Number vs Range</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="liveNum">number (min=0, max=100, step=5)</label>
+                                    <input type="number" id="liveNum" min="0" max="100" step="5" value="80">
+                                    <span class="val-readout" id="liveNumVal">Current value: 80</span>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="liveRange">range Slider (min=0, max=100, step=10)</label>
+                                    <input type="range" id="liveRange" min="0" max="100" step="10" value="60">
+                                    <span class="val-readout" id="liveRangeVal">Selected slider value: 60</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange"><span>05</span></span>
+                        <span class="sec-title-text">Date &amp; Time Input Types (date, time, datetime-local, month, week)</span>
+                    </h2>
+                    <p>HTML5 provides native calendar and clock pickers across mobile &amp; desktop browsers, always submitting standardized ISO string formats regardless of how the user&rsquo;s country formats dates on screen:</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">ALL 5 DATE &amp; TIME INPUTS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;input type="date" name="dob"&gt;               &lt;!-- Value format: 2027-01-15 --&gt;
+&lt;input type="time" name="alarm"&gt;             &lt;!-- Value format: 14:30 --&gt;
+&lt;input type="datetime-local" name="meeting"&gt; &lt;!-- Value format: 2027-01-15T14:30 --&gt;
+&lt;input type="month" name="expiry"&gt;           &lt;!-- Value format: 2027-05 --&gt;
+&lt;input type="week" name="sprintWeek"&gt;        &lt;!-- Value format: 2027-W03 --&gt;</code></pre>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Practical Try-Out &bull; Pick Date / Time &amp; Inspect Exact Submitted Value</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="liveDate">type="date"</label>
+                                    <input type="date" id="liveDate" value="2027-01-15">
+                                    <span class="val-readout" id="liveDateVal">Value: 2027-01-15</span>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="liveTime">type="time"</label>
+                                    <input type="time" id="liveTime" value="14:30">
+                                    <span class="val-readout" id="liveTimeVal">Value: 14:30</span>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="liveMonth">type="month"</label>
+                                    <input type="month" id="liveMonth" value="2027-05">
+                                    <span class="val-readout" id="liveMonthVal">Value: 2027-05</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber"><span>06</span></span>
+                        <span class="sec-title-text">Choice-Based Inputs: radio vs checkbox</span>
+                    </h2>
+                    <p><strong>Radio Buttons (<code class="inline-code">type="radio"</code>)</strong> let users pick <strong>exactly ONE</strong> option from a group &mdash; all buttons in one group <em>must share the identical <code class="inline-code">name</code> attribute</em>. <strong>Checkboxes (<code class="inline-code">type="checkbox"</code>)</strong> allow <strong>zero, one, or multiple</strong> selections! Both use <code class="inline-code">checked</code> to mark a default choice.</p>
+
+                    <!-- Figure 12.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_12/radio_vs_checkbox_groups-12.2.png" alt="Figure 12.2: Radio Button Group (Single Choice) vs Checkbox Group (Multiple Choice)" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 12.2: Radio buttons enforce one selection per shared name group; checkboxes allow multi-selection.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">RADIO GROUP &amp; CHECKBOX GROUP</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;!-- Single Choice: All share name="gender" --&gt;
+&lt;label&gt;&lt;input type="radio" name="gender" value="male" checked&gt; Male&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="gender" value="female"&gt; Female&lt;/label&gt;
+
+&lt;!-- Multiple Choice: Select any skills --&gt;
+&lt;label&gt;&lt;input type="checkbox" name="skills" value="html" checked&gt; HTML&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="skills" value="css"&gt; CSS&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="skills" value="js"&gt; JavaScript&lt;/label&gt;</code></pre>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Practical Try-Out &bull; Click Radio &amp; Checkboxes</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label>Gender (Radio - Single Selection)</label>
+                                    <div class="inline-choice-row" id="liveRadioGroup">
+                                        <label><input type="radio" name="demoGender" value="male" checked> Male</label>
+                                        <label><input type="radio" name="demoGender" value="female"> Female</label>
+                                        <label><input type="radio" name="demoGender" value="other"> Other</label>
+                                    </div>
+                                    <span class="val-readout" id="liveRadioVal">Submitted: gender=male</span>
+                                </div>
+                                <div class="live-control-card">
+                                    <label>Skills (Checkbox - Multi Selection)</label>
+                                    <div class="inline-choice-row" id="liveCheckGroup">
+                                        <label><input type="checkbox" value="HTML" checked> HTML</label>
+                                        <label><input type="checkbox" value="CSS"> CSS</label>
+                                        <label><input type="checkbox" value="JS"> JS</label>
+                                    </div>
+                                    <span class="val-readout" id="liveCheckVal">Checked: [HTML]</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green"><span>07</span></span>
+                        <span class="sec-title-text">File &amp; Color Input Types (file &amp; color)</span>
+                    </h2>
+                    <p><code class="inline-code">type="file"</code> lets users pick documents or images from their device (add <code class="inline-code">multiple</code> for multi-file upload and <code class="inline-code">accept=".png,.jpg,.pdf"</code> to restrict formats; always submit with <code class="inline-code">POST</code> + <code class="inline-code">multipart/form-data</code>). <code class="inline-code">type="color"</code> opens the OS color picker and stores a 7-character hex string like <code class="inline-code">#2563eb</code>.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">FILE UPLOAD &amp; COLOR PICKER</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;input type="file" name="photos" accept="image/*" multiple&gt;
+&lt;input type="color" name="themeColor" value="#2563eb"&gt;</code></pre>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Practical Try-Out &bull; Pick Color or Select File</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="liveFile">Select File(s) (type="file" multiple)</label>
+                                    <input type="file" id="liveFile" multiple>
+                                    <span class="val-readout" id="liveFileVal">No file chosen yet</span>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="liveColor">Pick Theme Color (type="color")</label>
+                                    <input type="color" id="liveColor" value="#2563eb" style="width:100%;height:38px;cursor:pointer;border:none;">
+                                    <span class="val-readout" id="liveColorVal">Selected Hex: #2563eb</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue"><span>08</span></span>
+                        <span class="sec-title-text">Special-Purpose Inputs: hidden, image, submit, reset &amp; button</span>
+                    </h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Type</th><th>Purpose &amp; Important Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td><code class="inline-code">type="hidden"</code></td><td>Invisible field carrying internal IDs or CSRF tokens (<code class="inline-code">&lt;input type="hidden" name="userId" value="42"&gt;</code>). <strong>Security Warning:</strong> Anyone can edit hidden values in DevTools &mdash; never store prices or secrets here!</td></tr>
+                                <tr><td><code class="inline-code">type="image"</code></td><td>Uses an image (<code class="inline-code">src</code>, <code class="inline-code">alt</code>, <code class="inline-code">width</code>, <code class="inline-code">height</code>) as a graphical submit button; sends clicked <code class="inline-code">x</code> &amp; <code class="inline-code">y</code> coordinates</td></tr>
+                                <tr><td><code class="inline-code">type="submit"</code></td><td>Renders a form submit button using <code class="inline-code">value="Send"</code></td></tr>
+                                <tr><td><code class="inline-code">type="reset"</code></td><td>Resets all form inputs back to their initial default values</td></tr>
+                                <tr><td><code class="inline-code">type="button"</code></td><td>Clickable action button for JavaScript without submitting the form</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo"><span>09</span></span>
+                        <span class="sec-title-text">The &lt;textarea&gt; Element (Multiline Text)</span>
+                    </h2>
+                    <p>Unlike single-line <code class="inline-code">&lt;input type="text"&gt;</code>, <code class="inline-code">&lt;textarea&gt;</code> is a paired tag used for multi-line messages, addresses, and bios. Notice that default text goes <em>between</em> <code class="inline-code">&lt;textarea&gt;...&lt;/textarea&gt;</code> (NOT inside a <code class="inline-code">value</code> attribute!). Control initial height/width via <code class="inline-code">rows</code> and <code class="inline-code">cols</code>, and control drag-resizing with CSS <code class="inline-code">resize: vertical | none</code>.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">TEXTAREA SYNTAX &amp; EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;label for="bio"&gt;About Yourself:&lt;/label&gt;
+&lt;textarea id="bio" name="bio" rows="4" cols="40" placeholder="Write your bio..."&gt;Default text goes here!&lt;/textarea&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple"><span>10</span></span>
+                        <span class="sec-title-text">The &lt;select&gt;, &lt;option&gt; &amp; &lt;optgroup&gt; Elements</span>
+                    </h2>
+                    <p>Use <code class="inline-code">&lt;select&gt;</code> to build clean dropdown menus filled with <code class="inline-code">&lt;option&gt;</code> choices. Add <code class="inline-code">selected</code> on an <code class="inline-code">&lt;option&gt;</code> to set the default pick, add <code class="inline-code">multiple</code> on <code class="inline-code">&lt;select&gt;</code> for multi-selection, and use <code class="inline-code">&lt;optgroup label="..."&gt;</code> to organize long lists into categories.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">GROUPED DROPDOWN EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;label for="lang"&gt;Choose Technology:&lt;/label&gt;
+&lt;select id="lang" name="tech"&gt;
+  &lt;optgroup label="Frontend"&gt;
+    &lt;option value="html" selected&gt;HTML5&lt;/option&gt;
+    &lt;option value="css"&gt;CSS3&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label="Backend"&gt;
+    &lt;option value="node"&gt;Node.js&lt;/option&gt;
+    &lt;option value="py"&gt;Python&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal"><span>11</span></span>
+                        <span class="sec-title-text">The &lt;button&gt; Element (submit, reset, button)</span>
+                    </h2>
+                    <p>Unlike <code class="inline-code">&lt;input type="button" value="Click"&gt;</code> (which only accepts plain text), <code class="inline-code">&lt;button&gt;...&lt;/button&gt;</code> can hold icons, bold HTML, and badges inside it. <strong>Caution:</strong> Inside a <code class="inline-code">&lt;form&gt;</code>, a <code class="inline-code">&lt;button&gt;</code> without a <code class="inline-code">type</code> defaults to <code class="inline-code">submit</code>! Use <code class="inline-code">form="myFormId"</code> on a button placed <em>outside</em> a form to connect it remotely.</p>
+                </section>
+
+                <!-- Section 12 -->
+                <section class="card reveal" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange"><span>12</span></span>
+                        <span class="sec-title-text">The &lt;label&gt; Element (Explicit vs Implicit)</span>
+                    </h2>
+                    <p>Labels identify inputs for sighted users, screen readers, and mobile taps. <strong>Explicit Association</strong> matches <code class="inline-code">&lt;label for="id"&gt;</code> to an input&rsquo;s <code class="inline-code">id</code> (works anywhere in HTML). <strong>Implicit Association</strong> wraps the input inside <code class="inline-code">&lt;label&gt;&lt;input ...&gt; Text&lt;/label&gt;</code>.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">EXPLICIT vs IMPLICIT LABEL</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                        </div>
+                        <pre><code>&lt;!-- Explicit Association (Recommended) --&gt;
+&lt;label for="emailBox"&gt;Email Address:&lt;/label&gt;
+&lt;input type="email" id="emailBox" name="email"&gt;
+
+&lt;!-- Implicit Association --&gt;
+&lt;label&gt;&lt;input type="checkbox" name="agree"&gt; I accept the terms&lt;/label&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 13 -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber"><span>13</span></span>
+                        <span class="sec-title-text">The &lt;output&gt; Element (Live Calculation Results)</span>
+                    </h2>
+                    <p>Unlike plain <code class="inline-code">&lt;span&gt;</code> or <code class="inline-code">&lt;p&gt;</code>, the semantic <code class="inline-code">&lt;output name="res" for="a b"&gt;</code> tag explicitly tells browsers and screen readers that its value is the result of a form calculation:</p>
+
+                    <div class="live-calc-box">
+                        <div class="calc-row">
+                            <label for="calcQty"><strong>Quantity:</strong></label>
+                            <input type="range" id="calcQty" min="1" max="10" value="3">
+                            <span id="calcQtyDisp" class="badge-blue">3</span>
+                            <span>&times; &#8377;250 =</span>
+                            <output id="calcTotal" for="calcQty" class="calc-output-pill">&#8377;750</output>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 14 -->
+                <section class="card reveal" id="sec-14">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green"><span>14</span></span>
+                        <span class="sec-title-text">&lt;progress&gt; vs &lt;meter&gt; Elements (Interactive Demo)</span>
+                    </h2>
+                    <p><strong><code class="inline-code">&lt;progress&gt;</code></strong> tracks completion of an ongoing task (file upload, course completion; omit <code class="inline-code">value</code> for an animated <em>indeterminate</em> loading bar). <strong><code class="inline-code">&lt;meter&gt;</code></strong> measures a static value inside a known range (battery, disk space, exam score) with <code class="inline-code">min</code>, <code class="inline-code">max</code>, <code class="inline-code">low</code>, <code class="inline-code">high</code>, and <code class="inline-code">optimum</code> color zones!</p>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Try-Out &bull; Interactive &lt;progress&gt; &amp; &lt;meter&gt;</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label>&lt;progress value="65" max="100"&gt;</label>
+                                    <progress id="liveProgressEl" class="demo-progress" value="65" max="100"></progress>
+                                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                        <button type="button" class="demo-btn btn-primary" id="progStepBtn">+15% Upload</button>
+                                        <button type="button" class="demo-btn btn-dark" id="progIndetBtn">Toggle Indeterminate</button>
+                                    </div>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="liveMeterSlider">&lt;meter min="0" max="100" low="30" high="80" optimum="90"&gt;</label>
+                                    <meter id="liveMeterEl" class="demo-meter" min="0" max="100" low="30" high="80" optimum="90" value="85"></meter>
+                                    <input type="range" id="liveMeterSlider" min="0" max="100" value="85">
+                                    <span class="val-readout" id="liveMeterVal">Score / Health: 85 (Optimum Green Zone)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15 -->
+                <section class="card reveal" id="sec-15">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue"><span>15</span></span>
+                        <span class="sec-title-text">Understanding Form Control Values &amp; Key-Value Submission</span>
+                    </h2>
+                    <ul class="clean-list icon-list">
+                        <li><span class="list-ico tone-blue">1</span><span><strong>Text / Date / Number / Color:</strong> Submits <code class="inline-code">name=typed_or_picked_value</code> (or <code class="inline-code">name=</code> if empty).</span></li>
+                        <li><span class="list-ico tone-orange">2</span><span><strong>Radio &amp; Checkbox:</strong> Submits <code class="inline-code">name=value</code> <em>only when checked</em>! Unchecked checkboxes send nothing at all (if <code class="inline-code">value</code> is omitted, checked sends <code class="inline-code">on</code>).</span></li>
+                        <li><span class="list-ico tone-green">3</span><span><strong>Select &amp; Textarea:</strong> <code class="inline-code">&lt;select&gt;</code> submits the selected <code class="inline-code">&lt;option value="..."&gt;</code>; <code class="inline-code">&lt;textarea&gt;</code> submits its text content.</span></li>
+                    </ul>
+
+                    <!-- Figure 12.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_12/form_control_serialization-12.3.png" alt="Figure 12.3: How Different Form Controls Package name=value Pairs on Submit" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 12.3: Key-value serialization of text inputs, radio buttons, checkboxes, select options, and files.</p>
+                </section>
+
+                <!-- Section 16: Live Hands-On Form Code Runner Lab -->
+                <section class="card reveal" id="sec-16">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-accent"><span>16</span></span>
+                        <span class="sec-title-text">Live HTML Form Practical Lab (Edit &amp; Run Right Here!)</span>
+                    </h2>
+                    <p>Load any preset below OR edit the HTML code yourself and tap <strong>Run Live Output</strong> &mdash; you can even submit your rendered form to inspect the exact <code class="inline-code">FormData</code> key-value pairs!</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">LIVE CODE RUNNER</span>
+                                <strong>Practice HTML Forms Directly in Chapter!</strong>
+                            </div>
+                            <button type="button" class="demo-btn btn-orange" id="runLiveFormBtn">&#9654; Run Output</button>
+                        </div>
+
+                        <div class="pg-controls" id="runnerPresetBtns">
+                            <button type="button" class="pg-toggle active" data-preset="signup">Student Signup</button>
+                            <button type="button" class="pg-toggle" data-preset="rating">Product Rating &amp; Meter</button>
+                            <button type="button" class="pg-toggle" data-preset="profile">Profile Settings (Color/DOB)</button>
+                            <button type="button" class="pg-toggle" data-preset="upload">File Upload</button>
+                        </div>
+
+                        <div class="live-editor-wrap">
+                            <textarea class="editor-textarea" id="liveFormEditor" aria-label="HTML Form practice editor"></textarea>
+                            <div class="runner-preview-box" id="liveFormRunnerOut"></div>
+                        </div>
+                        <div class="pg-css-readout"><code id="liveSubmitLog">Submit your rendered form above to inspect captured Key=Value FormData here!</code></div>
+                    </div>
+                </section>
+
+                <!-- Section 17: 11 Practical Examples + Hierarchy Tree -->
+                <section class="card reveal" id="sec-17">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal"><span>17</span></span>
+                        <span class="sec-title-text">Practical Form Examples &amp; Hierarchy Tree</span>
+                    </h2>
+                    <p>Tap any category below to inspect clean code for all 11 classic form patterns:</p>
+
+                    <div class="form-tabs-bar" id="practicalExTabs">
+                        <button type="button" class="ftab-btn active" data-ptab="personal">Personal Info</button>
+                        <button type="button" class="ftab-btn" data-ptab="skills">Gender &amp; Skills</button>
+                        <button type="button" class="ftab-btn" data-ptab="dob">DOB &amp; Feedback</button>
+                        <button type="button" class="ftab-btn" data-ptab="complete">Complete Multi-Control</button>
+                    </div>
+
+                    <div class="ftab-panel active" data-ppanel="personal">
+                        <div class="code-window compact">
+                            <div class="code-header"><span class="file-label">PERSONAL INFORMATION &amp; LOGIN FORM</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                            <pre><code>&lt;form action="/profile" method="POST"&gt;
+  &lt;label for="pName"&gt;Full Name:&lt;/label&gt;
+  &lt;input type="text" id="pName" name="fullName" required&gt;
+  &lt;label for="pTel"&gt;Phone:&lt;/label&gt;
+  &lt;input type="tel" id="pTel" name="phone" required&gt;
+  &lt;button type="submit"&gt;Save Profile&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ppanel="skills">
+                        <div class="code-window compact">
+                            <div class="code-header"><span class="file-label">GENDER SELECTION &amp; SKILLS FORM</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                            <pre><code>&lt;form action="/skills" method="POST"&gt;
+  &lt;p&gt;Gender:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="radio" name="gender" value="M" checked&gt; Male&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="gender" value="F"&gt; Female&lt;/label&gt;
+  &lt;p&gt;Skills:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="skill" value="HTML"&gt; HTML&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="skill" value="CSS"&gt; CSS&lt;/label&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ppanel="dob">
+                        <div class="code-window compact">
+                            <div class="code-header"><span class="file-label">DOB, RATING &amp; FEEDBACK FORM</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                            <pre><code>&lt;form action="/feedback" method="POST"&gt;
+  &lt;label for="dob"&gt;Date of Birth:&lt;/label&gt;
+  &lt;input type="date" id="dob" name="dob"&gt;
+  &lt;label for="rate"&gt;Product Rating (1-5):&lt;/label&gt;
+  &lt;input type="range" id="rate" name="rating" min="1" max="5" value="5"&gt;
+  &lt;label for="fb"&gt;Comments:&lt;/label&gt;
+  &lt;textarea id="fb" name="comments" rows="3"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ppanel="complete">
+                        <div class="code-window compact">
+                            <div class="code-header"><span class="file-label">COMPLETE MULTI-CONTROL REGISTRATION FORM</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                            <pre><code>&lt;form action="/apply" method="POST" enctype="multipart/form-data"&gt;
+  &lt;input type="hidden" name="formVersion" value="v2"&gt;
+  &lt;label for="fn"&gt;Name:&lt;/label&gt; &lt;input type="text" id="fn" name="name" required&gt;
+  &lt;label for="em"&gt;Email:&lt;/label&gt; &lt;input type="email" id="em" name="email" required&gt;
+  &lt;label for="trk"&gt;Track:&lt;/label&gt;
+  &lt;select id="trk" name="track"&gt;
+    &lt;option value="web"&gt;Web Development&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;label for="cv"&gt;Resume:&lt;/label&gt; &lt;input type="file" id="cv" name="resume"&gt;
+  &lt;button type="submit"&gt;Submit Application&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>FORM ELEMENTS HIERARCHY TREE</h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Form Controls Tree">
+                            <div class="tree-root">
+                                <div class="tree-row"><span class="tree-node node-dark">&lt;form&gt;</span><span class="tree-role">Outer Container</span></div>
+                                <ul class="tree-branch">
+                                    <li><div class="tree-row"><span class="tree-node node-blue">&lt;label&gt; + &lt;input type="..."&gt;</span><span class="tree-role">22 Input Modes</span></div></li>
+                                    <li><div class="tree-row"><span class="tree-node node-indigo">&lt;select&gt; &rarr; &lt;optgroup&gt; &rarr; &lt;option&gt;</span><span class="tree-role">Grouped Dropdown</span></div></li>
+                                    <li><div class="tree-row"><span class="tree-node node-teal">&lt;textarea&gt; / &lt;button&gt;</span><span class="tree-role">Multiline Text &amp; Actions</span></div></li>
+                                    <li><div class="tree-row"><span class="tree-node node-orange">&lt;output&gt;, &lt;progress&gt;, &lt;meter&gt;</span><span class="tree-role">Results, Tasks &amp; Ranges</span></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 18 -->
+                <section class="card reveal warning-card" id="sec-18">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red"><span>18</span></span>
+                        <span class="sec-title-text">Common Mistakes, Best Practices &amp; Chapter Summary</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Different <code class="inline-code">name</code> attributes on Radio buttons:</strong> Makes all radio buttons selectable at once instead of enforcing a single pick!</li>
+                        <li><strong>Writing <code class="inline-code">&lt;textarea value="Hi"&gt;</code>:</strong> <code class="inline-code">&lt;textarea&gt;</code> ignores <code class="inline-code">value</code> in HTML; default text goes inside <code class="inline-code">&lt;textarea&gt;Hi&lt;/textarea&gt;</code>.</li>
+                        <li><strong>Storing sensitive secrets inside <code class="inline-code">type="hidden"</code>:</strong> Users can view and modify hidden fields using browser DevTools.</li>
+                        <li><strong>Using <code class="inline-code">type="text"</code> for numbers, dates, or emails:</strong> You lose mobile keyboards and built-in validation.</li>
+                    </ul>
+
+                    <ul class="clean-list check-list" style="margin-top:12px;">
+                        <li>Match every control with <code class="inline-code">&lt;label for="id"&gt;</code>, clear <code class="inline-code">name</code> keys, and the exact <code class="inline-code">type="..."</code>.</li>
+                        <li>Always set <code class="inline-code">type="button"</code> on non-submit buttons inside a <code class="inline-code">&lt;form&gt;</code> so they don&rsquo;t accidentally submit!</li>
+                        <li>Compare controls wisely: <code class="inline-code">&lt;select&gt;</code> enforces fixed options while <code class="inline-code">&lt;datalist&gt;</code> offers autocomplete suggestions while allowing custom typing; <code class="inline-code">&lt;progress&gt;</code> tracks task completion while <code class="inline-code">&lt;meter&gt;</code> shows range measurements.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 19: Interview Q&A, MCQs, Practice Exercises & Quick Revision -->
+                <section class="card reveal" id="sec-19">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue"><span>19</span></span>
+                            <span class="sec-title-text">Interview Q&amp;A, Interactive MCQs, Tasks &amp; Revision</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true"><span class="qa-q-badge">Q1</span><span class="qa-question">Difference between Radio Buttons and Checkboxes?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer">Radio buttons allow selecting only <strong>one</strong> option per shared <code class="inline-code">name</code> group; Checkboxes allow selecting <strong>zero, one, or multiple</strong> options independently.</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q2</span><span class="qa-question">Difference between &lt;select&gt; and &lt;datalist&gt;?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">&lt;select&gt;</code> forces the user to choose strictly from the listed <code class="inline-code">&lt;option&gt;</code>s, whereas <code class="inline-code">&lt;datalist&gt;</code> attaches autocomplete suggestions to an <code class="inline-code">&lt;input&gt;</code> while still letting the user type anything custom.</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q3</span><span class="qa-question">Difference between &lt;meter&gt; and &lt;progress&gt;?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">&lt;progress&gt;</code> shows completion progress of a task (e.g., downloading 65%); <code class="inline-code">&lt;meter&gt;</code> displays a scalar measurement inside a fixed min/max/optimum range (e.g., disk usage or test score).</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q4</span><span class="qa-question">Why prefer &lt;button type="submit"&gt; over &lt;input type="submit"&gt;?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">&lt;button&gt;</code> is a paired tag that lets you embed SVG icons, spans, and rich styling inside the button, whereas <code class="inline-code">&lt;input&gt;</code> only allows plain text in its <code class="inline-code">value</code> attribute.</div></div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Knowledge Check: Interactive MCQs</h3>
+                    <div class="mcq-list" id="mcqList">
+                        <div class="mcq-card" data-ans="c">
+                            <div class="mcq-q">1. How many standard input types exist in HTML5 (including text, date, choice, file, button, etc.)?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">10</button>
+                                <button type="button" class="mcq-opt" data-opt="b">15</button>
+                                <button type="button" class="mcq-opt" data-opt="c">22</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="b">
+                            <div class="mcq-q">2. Which element groups related &lt;option&gt; items under a bold label inside a &lt;select&gt; dropdown?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">&lt;fieldset&gt;</button>
+                                <button type="button" class="mcq-opt" data-opt="b">&lt;optgroup&gt;</button>
+                                <button type="button" class="mcq-opt" data-opt="c">&lt;legend&gt;</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="a">
+                            <div class="mcq-q">3. Where should default text be placed for a &lt;textarea&gt; element?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">Between &lt;textarea&gt; and &lt;/textarea&gt;</button>
+                                <button type="button" class="mcq-opt" data-opt="b">Inside the value="..." attribute</button>
+                                <button type="button" class="mcq-opt" data-opt="c">Inside a &lt;caption&gt; tag</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Practice Exercises (Hands-On Tasks)</h3>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="font-size:13px;font-weight:700;color:#6d28d9;">Track Your Progress</span>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+                    <div class="ex-progress-track" aria-hidden="true"><div class="ex-progress-fill" id="exProgressBar"></div></div>
+
+                    <div class="exercises-grid">
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top"><span class="ex-level level-easy">TASK 1 &bull; INPUTS</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Build a Profile Settings Form</h3>
+                            <ul class="ex-tasks">
+                                <li>Use <code class="inline-code">type="text"</code>, <code class="inline-code">email</code>, <code class="inline-code">date</code>, <code class="inline-code">color</code>, and <code class="inline-code">&lt;textarea&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Test your form directly inside Section 16&rsquo;s Live Code Runner!</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top"><span class="ex-level level-medium">TASK 2 &bull; RADIO &amp; CHECKBOX</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Gender &amp; Skills Selector</h3>
+                            <ul class="ex-tasks">
+                                <li>Group 3 radio buttons with identical <code class="inline-code">name="gender"</code> plus 3 skill checkboxes.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Give each radio and checkbox a distinct <code class="inline-code">value</code> attribute.</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top"><span class="ex-level level-pro">TASK 3 &bull; DROPDOWN</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Grouped Course Selector</h3>
+                            <ul class="ex-tasks">
+                                <li>Create a <code class="inline-code">&lt;select&gt;</code> using two <code class="inline-code">&lt;optgroup&gt;</code> categories and one <code class="inline-code">selected</code> option.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Use <code class="inline-code">&lt;optgroup label="Web"&gt;</code> around <code class="inline-code">&lt;option&gt;</code> items.</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top"><span class="ex-level level-challenge">TASK 4 &bull; METER &amp; OUTPUT</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Live Calculator &amp; Score Gauge</h3>
+                            <ul class="ex-tasks">
+                                <li>Connect a <code class="inline-code">type="range"</code> slider to an <code class="inline-code">&lt;output&gt;</code> tag and a <code class="inline-code">&lt;meter&gt;</code> bar.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Add <code class="inline-code">min</code>, <code class="inline-code">max</code>, <code class="inline-code">low</code>, <code class="inline-code">high</code>, and <code class="inline-code">optimum</code> on <code class="inline-code">&lt;meter&gt;</code>.</div>
+                        </article>
+                    </div>
+
+                    <div class="revision-card" style="padding:18px;border-radius:14px;margin-top:18px;">
+                        <div class="title-with-action" style="margin-bottom:12px;">
+                            <span style="font-size:16px;font-weight:800;color:#fff;">Quick Revision (Tap to Check Off)</span>
+                            <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                        </div>
+                        <div class="revision-grid" id="revisionGrid">
+                            <button type="button" class="rev-item" data-rev-id="r1"><span class="rev-check">&#10003;</span><span><strong>22 input types</strong> cover text, numbers, dates, choices &amp; files</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r2"><span class="rev-check">&#10003;</span><span><strong>Same name</strong> groups Radio Buttons; Checkboxes allow multi-pick</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r3"><span class="rev-check">&#10003;</span><span><strong>&lt;textarea&gt;</strong> takes text inside tags; <strong>&lt;select&gt;</strong> uses &lt;option&gt;</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r4"><span class="rev-check">&#10003;</span><span><strong>&lt;label for="id"&gt;</strong> boosts accessibility &amp; focus</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r5"><span class="rev-check">&#10003;</span><span><strong>&lt;progress&gt;</strong> = task; <strong>&lt;meter&gt;</strong> = range gauge</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r6"><span class="rev-check">&#10003;</span><span><strong>&lt;button&gt;</strong> defaults to submit inside forms</span></button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 12: Form Elements &amp; 22 Input Types</span>
+            <span>Interactive Complete Guide &bull; 19 Sections</span>
+        </footer>
+
+    </div>
+
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Topics Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) setDrawer(false);
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+                if (backToTopBtn) backToTopBtn.classList.toggle('visible', scrollTop > 360);
+
+                let currentId = sections[0]?.id || '';
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+                }
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => { updateScrollUI(); scrollTicking = false; });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+            backToTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // 3. Reveal Animation
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    if (el.getBoundingClientRect().top < window.innerHeight + 60) el.classList.add('is-visible');
+                    else observer.observe(el);
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    try { await navigator.clipboard.writeText(codeEl.innerText); } catch {}
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => { btn.classList.remove('copied'); if (label) label.textContent = 'Copy'; }, 1800);
+                });
+            });
+
+            // 5. Interactive 22-Input Explorer (Section 02)
+            const type22Btns = Array.from(document.querySelectorAll('#type22Btns .pg-toggle'));
+            const explorer22Stage = document.getElementById('explorer22Stage');
+            const explorer22Code = document.getElementById('explorer22Code');
+            const lt = '\x3C';
+            const gt = '\x3E';
+
+            const typeMeta = {
+                text: { attr: 'placeholder="Enter your name"', note: 'Single-line plain text' },
+                password: { attr: 'value="Secret123"', note: 'Masks characters with dots' },
+                email: { attr: 'placeholder="user@domain.com"', note: 'Validates @ email format' },
+                search: { attr: 'placeholder="Search..."', note: 'Shows quick clear icon' },
+                tel: { attr: 'placeholder="+91 9876543210"', note: 'Opens phone pad on mobile' },
+                url: { attr: 'placeholder="https://example.com"', note: 'Validates web address URL' },
+                number: { attr: 'min="0" max="100" value="42"', note: 'Numeric entry with arrows' },
+                range: { attr: 'min="0" max="100" value="65"', note: 'Sliding scale picker' },
+                date: { attr: 'value="2027-01-15"', note: 'Calendar date picker (YYYY-MM-DD)' },
+                time: { attr: 'value="14:30"', note: 'Clock picker (HH:MM)' },
+                'datetime-local': { attr: 'value="2027-01-15T14:30"', note: 'Combined date + time' },
+                month: { attr: 'value="2027-05"', note: 'Year and month picker' },
+                week: { attr: 'value="2027-W03"', note: 'ISO week picker' },
+                radio: { attr: 'name="grp" value="opt1" checked', note: 'Single choice in same-name group' },
+                checkbox: { attr: 'name="agree" value="yes" checked', note: 'Toggleable multi-choice box' },
+                file: { attr: 'accept=".png,.jpg,.pdf"', note: 'Opens device file chooser' },
+                color: { attr: 'value="#f97316"', note: 'Hex color swatch picker (#rrggbb)' },
+                hidden: { attr: 'name="uid" value="101"', note: 'Invisible field submitted in background' },
+                submit: { attr: 'value="Submit Form"', note: 'Submits enclosing form' },
+                reset: { attr: 'value="Reset Form"', note: 'Restores default input values' },
+                button: { attr: 'value="Click Action"', note: 'Custom JS button (no submit)' },
+                image: { attr: 'alt="Graphical Submit"', note: 'Image-based submit sending x/y coords' }
+            };
+
+            function renderExplorer22(t) {
+                if (!explorer22Stage || !explorer22Code) return;
+                const info = typeMeta[t] || typeMeta.text;
+                explorer22Stage.textContent = '';
+
+                const label = document.createElement('div');
+                label.style.cssText = 'font-size:12.5px;font-weight:700;color:#475569;margin-bottom:8px;';
+                label.textContent = `Testing type="${t}" — ${info.note}`;
+                explorer22Stage.appendChild(label);
+
+                if (t === 'hidden') {
+                    const msg = document.createElement('div');
+                    msg.style.cssText = 'font-size:13px;font-weight:700;color:#b91c1c;background:#fef2f2;padding:8px 12px;border-radius:8px;display:inline-block;';
+                    msg.textContent = 'Hidden input is invisible on screen, but submits uid=101 in the request!';
+                    explorer22Stage.appendChild(msg);
+                } else if (t === 'image') {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'demo-btn btn-orange';
+                    btn.textContent = 'Simulated Graphical Image Submit (Sends x & y coordinates)';
+                    explorer22Stage.appendChild(btn);
+                } else {
+                    const inp = document.createElement('input');
+                    inp.type = t;
+                    if (t === 'range') inp.min = '0', inp.max = '100', inp.value = '65';
+                    else if (t === 'number') inp.min = '0', inp.max = '100', inp.value = '42';
+                    else if (t === 'color') inp.value = '#f97316';
+                    else if (t === 'submit') inp.value = 'Submit Form';
+                    else if (t === 'reset') inp.value = 'Reset Form';
+                    else if (t === 'button') inp.value = 'Click Action';
+                    else if (t === 'date') inp.value = '2027-01-15';
+                    else if (t === 'time') inp.value = '14:30';
+                    else if (t === 'month') inp.value = '2027-05';
+                    else if (t === 'week') inp.value = '2027-W03';
+                    else if (t === 'datetime-local') inp.value = '2027-01-15T14:30';
+                    else if (t === 'password') inp.value = 'Secret123';
+                    else if (t === 'radio' || t === 'checkbox') inp.checked = true;
+                    else inp.placeholder = `Try typing (${t})...`;
+
+                    if (t !== 'radio' && t !== 'checkbox' && t !== 'color') {
+                        inp.style.cssText = 'padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:8px;max-width:260px;font-size:13.5px;';
+                    }
+                    const out = document.createElement('div');
+                    out.className = 'val-readout';
+                    out.style.marginTop = '8px';
+                    const syncVal = () => {
+                        if (t === 'radio' || t === 'checkbox') out.textContent = `checked: ${inp.checked}`;
+                        else if (t === 'file') out.textContent = `files count: ${inp.files?.length || 0}`;
+                        else out.textContent = `Live .value: "${inp.value}"`;
+                    };
+                    inp.addEventListener('input', syncVal);
+                    inp.addEventListener('change', syncVal);
+                    inp.addEventListener('click', (e) => { if (t === 'submit' || t === 'reset') e.preventDefault(); syncVal(); });
+                    explorer22Stage.appendChild(inp);
+                    explorer22Stage.appendChild(out);
+                    syncVal();
+                }
+
+                explorer22Code.textContent = `${lt}input type="${t}" ${info.attr}${gt}`;
+            }
+
+            type22Btns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    type22Btns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderExplorer22(btn.dataset.t || 'text');
+                });
+            });
+            renderExplorer22('text');
+
+            // 6. Section 04, 05, 06, 07, 13, 14 Inline Live Practical Controls
+            const liveNum = document.getElementById('liveNum');
+            const liveNumVal = document.getElementById('liveNumVal');
+            liveNum?.addEventListener('input', () => { if (liveNumVal) liveNumVal.textContent = `Current value: ${liveNum.value}`; });
+
+            const liveRange = document.getElementById('liveRange');
+            const liveRangeVal = document.getElementById('liveRangeVal');
+            liveRange?.addEventListener('input', () => { if (liveRangeVal) liveRangeVal.textContent = `Selected slider value: ${liveRange.value}`; });
+
+            const liveDate = document.getElementById('liveDate');
+            const liveDateVal = document.getElementById('liveDateVal');
+            liveDate?.addEventListener('input', () => { if (liveDateVal) liveDateVal.textContent = `Value: ${liveDate.value}`; });
+
+            const liveTime = document.getElementById('liveTime');
+            const liveTimeVal = document.getElementById('liveTimeVal');
+            liveTime?.addEventListener('input', () => { if (liveTimeVal) liveTimeVal.textContent = `Value: ${liveTime.value}`; });
+
+            const liveMonth = document.getElementById('liveMonth');
+            const liveMonthVal = document.getElementById('liveMonthVal');
+            liveMonth?.addEventListener('input', () => { if (liveMonthVal) liveMonthVal.textContent = `Value: ${liveMonth.value}`; });
+
+            const liveRadioVal = document.getElementById('liveRadioVal');
+            document.querySelectorAll('#liveRadioGroup input[type="radio"]').forEach((r) => {
+                r.addEventListener('change', () => { if (liveRadioVal) liveRadioVal.textContent = `Submitted: gender=${r.value}`; });
+            });
+
+            const liveCheckVal = document.getElementById('liveCheckVal');
+            const checkInputs = Array.from(document.querySelectorAll('#liveCheckGroup input[type="checkbox"]'));
+            checkInputs.forEach((c) => {
+                c.addEventListener('change', () => {
+                    const picked = checkInputs.filter((x) => x.checked).map((x) => x.value);
+                    if (liveCheckVal) liveCheckVal.textContent = `Checked: [${picked.join(', ') || 'none'}]`;
+                });
+            });
+
+            const liveFile = document.getElementById('liveFile');
+            const liveFileVal = document.getElementById('liveFileVal');
+            liveFile?.addEventListener('change', () => {
+                const names = Array.from(liveFile.files || []).map((f) => f.name);
+                if (liveFileVal) liveFileVal.textContent = names.length ? `Picked: ${names.join(', ')}` : 'No file chosen yet';
+            });
+
+            const liveColor = document.getElementById('liveColor');
+            const liveColorVal = document.getElementById('liveColorVal');
+            liveColor?.addEventListener('input', () => { if (liveColorVal) liveColorVal.textContent = `Selected Hex: ${liveColor.value}`; });
+
+            // Section 13 Live output calculator
+            const calcQty = document.getElementById('calcQty');
+            const calcQtyDisp = document.getElementById('calcQtyDisp');
+            const calcTotal = document.getElementById('calcTotal');
+            calcQty?.addEventListener('input', () => {
+                if (calcQtyDisp) calcQtyDisp.textContent = calcQty.value;
+                if (calcTotal) calcTotal.value = `\u20B9${Number(calcQty.value) * 250}`;
+            });
+
+            // Section 14 Live progress and meter controls
+            const liveProgressEl = document.getElementById('liveProgressEl');
+            document.getElementById('progStepBtn')?.addEventListener('click', () => {
+                if (!liveProgressEl) return;
+                if (!liveProgressEl.hasAttribute('value')) liveProgressEl.setAttribute('value', '20');
+                const next = (Number(liveProgressEl.value) + 15) > 100 ? 15 : (Number(liveProgressEl.value) + 15);
+                liveProgressEl.value = next;
+            });
+            document.getElementById('progIndetBtn')?.addEventListener('click', () => {
+                if (!liveProgressEl) return;
+                if (liveProgressEl.hasAttribute('value')) liveProgressEl.removeAttribute('value');
+                else liveProgressEl.setAttribute('value', '65');
+            });
+
+            const liveMeterEl = document.getElementById('liveMeterEl');
+            const liveMeterSlider = document.getElementById('liveMeterSlider');
+            const liveMeterVal = document.getElementById('liveMeterVal');
+            liveMeterSlider?.addEventListener('input', () => {
+                if (!liveMeterEl || !liveMeterVal) return;
+                const v = Number(liveMeterSlider.value);
+                liveMeterEl.value = v;
+                const zone = v >= 80 ? 'Optimum Green Zone' : (v >= 30 ? 'Medium Yellow Zone' : 'Low Warning Zone');
+                liveMeterVal.textContent = `Score / Health: ${v} (${zone})`;
+            });
+
+            // 7. Section 16 Live HTML Practical Form Runner
+            const liveFormEditor = document.getElementById('liveFormEditor');
+            const liveFormRunnerOut = document.getElementById('liveFormRunnerOut');
+            const liveSubmitLog = document.getElementById('liveSubmitLog');
+            const runLiveFormBtn = document.getElementById('runLiveFormBtn');
+            const runnerPresetBtns = Array.from(document.querySelectorAll('#runnerPresetBtns .pg-toggle'));
+
+            const presets = {
+                signup: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="rName"${gt}Full Name:${lt}/label${gt}`,
+                    `  ${lt}input type="text" id="rName" name="student" value="Hariom Kumar" required${gt}`,
+                    `  ${lt}label for="rEmail"${gt}Email:${lt}/label${gt}`,
+                    `  ${lt}input type="email" id="rEmail" name="email" value="hariom@example.com" required${gt}`,
+                    `  ${lt}label for="rTrack"${gt}Course Track:${lt}/label${gt}`,
+                    `  ${lt}select id="rTrack" name="track"${gt}`,
+                    `    ${lt}option value="html" selected${gt}HTML Fundamentals${lt}/option${gt}`,
+                    `    ${lt}option value="css"${gt}CSS Design${lt}/option${gt}`,
+                    `  ${lt}/select${gt}`,
+                    `  ${lt}button type="submit"${gt}Register Student${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                rating: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="pRate"${gt}Product Rating (1 to 5):${lt}/label${gt}`,
+                    `  ${lt}input type="range" id="pRate" name="rating" min="1" max="5" value="5"${gt}`,
+                    `  ${lt}label for="pNote"${gt}Review Comments:${lt}/label${gt}`,
+                    `  ${lt}textarea id="pNote" name="review" rows="3"${gt}Clean interactive controls!${lt}/textarea${gt}`,
+                    `  ${lt}button type="submit"${gt}Submit Review${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                profile: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="dobP"${gt}Date of Birth:${lt}/label${gt}`,
+                    `  ${lt}input type="date" id="dobP" name="dob" value="2005-08-15"${gt}`,
+                    `  ${lt}label for="colP"${gt}Theme Color:${lt}/label${gt}`,
+                    `  ${lt}input type="color" id="colP" name="accent" value="#f97316"${gt}`,
+                    `  ${lt}button type="submit"${gt}Save Settings${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                upload: [
+                    `${lt}form enctype="multipart/form-data"${gt}`,
+                    `  ${lt}input type="hidden" name="docType" value="resume"${gt}`,
+                    `  ${lt}label for="upCv"${gt}Select Document (PDF/PNG):${lt}/label${gt}`,
+                    `  ${lt}input type="file" id="upCv" name="resume" accept=".pdf,.png"${gt}`,
+                    `  ${lt}button type="submit"${gt}Upload File${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n')
+            };
+
+            function executeLiveSnippet() {
+                if (!liveFormEditor || !liveFormRunnerOut) return;
+                liveFormRunnerOut.innerHTML = liveFormEditor.value;
+                const renderedForm = liveFormRunnerOut.querySelector('form');
+                if (renderedForm) {
+                    renderedForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const fd = new FormData(renderedForm);
+                        const list = [];
+                        for (const [k, v] of fd.entries()) {
+                            const valStr = v instanceof File ? (v.name ? `[File: ${v.name}]` : '[No file]') : String(v);
+                            list.push(`${k}=${valStr}`);
+                        }
+                        if (liveSubmitLog) {
+                            liveSubmitLog.textContent = list.length
+                                ? `Captured FormData -> ${list.join(' & ')}`
+                                : 'Submitted! (Add name="..." attributes to capture values)';
+                        }
+                    });
+                }
+            }
+
+            if (liveFormEditor) {
+                liveFormEditor.value = presets.signup;
+                executeLiveSnippet();
+            }
+
+            runLiveFormBtn?.addEventListener('click', executeLiveSnippet);
+            runnerPresetBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const p = btn.dataset.preset || 'signup';
+                    runnerPresetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    if (liveFormEditor && presets[p]) {
+                        liveFormEditor.value = presets[p];
+                        executeLiveSnippet();
+                    }
+                });
+            });
+
+            // 8. Section 17 Practical Example Tabs
+            const exTabBtns = Array.from(document.querySelectorAll('#practicalExTabs .ftab-btn'));
+            const exPanels = Array.from(document.querySelectorAll('.ftab-panel[data-ppanel]'));
+            exTabBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.ptab;
+                    exTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    exPanels.forEach((p) => p.classList.toggle('active', p.dataset.ppanel === key));
+                });
+            });
+
+            // 9. Section 19 MCQs, Accordion, Exercises, Quick Revision
+            document.querySelectorAll('#mcqList .mcq-card').forEach((card) => {
+                const ans = card.dataset.ans;
+                const feedback = card.querySelector('.mcq-feedback');
+                const opts = Array.from(card.querySelectorAll('.mcq-opt'));
+                opts.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        opts.forEach((o) => o.classList.remove('is-right', 'is-wrong'));
+                        if (btn.dataset.opt === ans) {
+                            btn.classList.add('is-right');
+                            if (feedback) feedback.textContent = 'Correct! Well done.';
+                        } else {
+                            btn.classList.add('is-wrong');
+                            opts.find((o) => o.dataset.opt === ans)?.classList.add('is-right');
+                            if (feedback) feedback.textContent = 'Check the highlighted green answer.';
+                        }
+                    });
+                });
+            });
+
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                toggleAllQaBtn.textContent = qaItems.every((i) => i.classList.contains('open')) ? 'Collapse All' : 'Expand All';
+            }
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((i) => i.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            const EX_STORAGE_KEY = 'codecloner_ch12_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const isDone = Boolean(savedEx[card.dataset.exId]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+            exCards.forEach((card) => {
+                card.querySelector('.ex-done-btn')?.addEventListener('click', () => {
+                    savedEx[card.dataset.exId] = !savedEx[card.dataset.exId];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            const REV_STORAGE_KEY = 'codecloner_ch12_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const checked = Boolean(savedRev[btn.dataset.revId]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    savedRev[btn.dataset.revId] = !savedRev[btn.dataset.revId];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

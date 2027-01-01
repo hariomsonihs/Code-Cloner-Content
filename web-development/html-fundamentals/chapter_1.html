@@ -182,6 +182,10 @@
                         </span>
                         <span class="sec-title-text">What is HTML?</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; BUILDING A DIGITAL HOUSE</span>
+                        <p>Imagine constructing a brand-new house. Before you pick wall colors (CSS) or install smart switches (JavaScript), you first raise the <strong>brick walls, doors, and roof frame</strong>. On the web, <strong>HTML</strong> is that essential structural frame &mdash; every website you have ever visited starts with HTML.</p>
+                    </div>
                     <p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It is the standard language used to create and structure every webpage on the internet. Created by <strong>Tim Berners-Lee</strong> in 1991, HTML tells the web browser what content to display.</p>
 
                     <div class="highlight-stack">
@@ -229,10 +233,10 @@
                     </h2>
                     <p>Every modern website is built using three core frontend technologies working together in your browser:</p>
 
-                    <!-- Image Placeholder: Figure 1.1 -->
+                    <!-- Figure 1.1 -->
                     <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
-    <img src="https://i.ibb.co/NnjG6LX3/the-web-trio.png" alt="The Web Trio: HTML, CSS, and JavaScript" loading="lazy">
-</div>
+                        <img src="images/chapter_1/the_web_trio-1.1.png" alt="The Web Trio: HTML, CSS, and JavaScript" loading="lazy">
+                    </div>
                     <p class="figure-caption">Figure 1.1: How HTML, CSS, and JavaScript combine inside a browser to build an interactive webpage.</p>
 
                     <div class="table-responsive">
@@ -274,6 +278,10 @@
                         </span>
                         <span class="sec-title-text">Basic HTML Document Structure (Boilerplate)</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">WHY IT MATTERS &bull; ENVELOPE vs. LETTER</span>
+                        <p>Think of an HTML file like a sealed parcel: <code class="inline-code">&lt;head&gt;</code> is the <strong>shipping label on the outside</strong> (title, language rules, CSS links for the browser), while <code class="inline-code">&lt;body&gt;</code> is the <strong>actual gift inside</strong> that users see on screen.</p>
+                    </div>
                     <p>Every standard HTML5 page follows this clean starter template. Switch between the code and live output below:</p>
 
                     <div class="demo-tabs" data-tab-group="boilerplate-demo">
@@ -374,10 +382,10 @@
                     </h2>
                     <p>Browsers read HTML as a nested parent-child tree called the <strong>DOM (Document Object Model)</strong>, starting from <code class="inline-code">&lt;html&gt;</code> down to individual elements:</p>
 
-                    <!-- Image Placeholder: Figure 1.2 -->
+                    <!-- Figure 1.2 -->
                     <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
-    <img src="https://i.ibb.co/GD9nsHm/anatopy-of-html.png" alt="Anatomy of an HTML Document and DOM Tree" loading="lazy">
-</div>
+                        <img src="images/chapter_1/html_dom_tree-1.2.png" alt="Anatomy of an HTML Document and DOM Tree" loading="lazy">
+                    </div>
                     <p class="figure-caption">Figure 1.2: Visual parent-child DOM tree showing &lt;html&gt;, &lt;head&gt;, &lt;body&gt;, and nested content tags.</p>
 
                     <div class="info-box">
@@ -455,10 +463,10 @@
                     </h2>
                     <p>Beginners often mix up <strong>tags</strong>, <strong>elements</strong>, and <strong>attributes</strong>. Here is the exact difference:</p>
 
-                    <!-- Image Placeholder: Figure 1.3 -->
+                    <!-- Figure 1.3 -->
                     <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
-    <img src="https://i.ibb.co/3YjVpW3C/anatomy-of-element.png" alt="Anatomy of an HTML Element and Attribute" loading="lazy">
-</div>
+                        <img src="images/chapter_1/anatomy_of_element-1.3.png" alt="Anatomy of an HTML Element and Attribute" loading="lazy">
+                    </div>
                     <p class="figure-caption">Figure 1.3: Breakdown of opening tag, attribute name/value, content, and closing tag.</p>
 
                     <div class="elements-stack">
@@ -479,6 +487,16 @@
                                 <pre><code>&lt;h1&gt;
   Main Heading
 &lt;/h1&gt;</code></pre>
+                            </div>
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">&lt;h1&gt;</code> &rarr; <strong>Opening Tag</strong> (tells the browser: start the main level-1 heading here).</li>
+                                    <li><code class="inline-code">Main Heading</code> &rarr; <strong>Visible Content</strong> displayed boldly on screen.</li>
+                                    <li><code class="inline-code">&lt;/h1&gt;</code> &rarr; <strong>Closing Tag</strong> (uses a forward slash <code class="inline-code">/</code> to mark where the heading ends).</li>
+                                </ul>
                             </div>
                         </div>
 
@@ -520,6 +538,16 @@
   Visit Website
 &lt;/a&gt;
 &lt;img src="photo.jpg" alt="Profile Photo"&gt;</code></pre>
+                            </div>
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; ATTRIBUTE BREAKDOWN</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">href</code> = <strong>Attribute Name</strong> | <code class="inline-code">"https://example.com"</code> = <strong>Attribute Value</strong> (destination link URL).</li>
+                                    <li><code class="inline-code">target</code> = <strong>Attribute Name</strong> | <code class="inline-code">"_blank"</code> = <strong>Attribute Value</strong> (opens link in a new browser tab).</li>
+                                    <li><code class="inline-code">src</code> &amp; <code class="inline-code">alt</code> on <code class="inline-code">&lt;img&gt;</code> &rarr; Specify the image path (<code class="inline-code">"photo.jpg"</code>) and fallback text (<code class="inline-code">"Profile Photo"</code>).</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -745,10 +773,10 @@
                         </div>
                     </div>
 
-                    <!-- Image Placeholder: Figure 1.4 -->
+                    <!-- Figure 1.4 -->
                     <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
-    <img src="https://i.ibb.co/jvry98T5/render-browser-output.png" alt="Browser rendering of welcome.html" loading="lazy">
-</div>
+                        <img src="images/chapter_1/welcome_browser_output-1.4.png" alt="Browser rendering of welcome.html" loading="lazy">
+                    </div>
                     <p class="figure-caption">Figure 1.4: Browser rendering of welcome.html displaying heading, bold text, horizontal rule, and bulleted list.</p>
                 </section>
 

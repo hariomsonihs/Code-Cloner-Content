@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 08: HTML Images</title>
+    <link rel="stylesheet" href="chapter_8.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 08 &bull; HTML Images</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 08</span>
+                <h3>HTML Images &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What are HTML Images?</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Syntax, src &amp; alt Attributes</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> width, height &amp; Aspect Ratio</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Responsive &amp; Lazy Images</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Alignment &amp; Centering</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> CSS Background Images</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> &lt;figure&gt; &amp; &lt;figcaption&gt;</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> &lt;picture&gt; Element</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Image Maps &amp; Clickable Areas</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Interactive Image Studio</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Images Hierarchy Tree</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 08</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 08</p>
+            <h1>HTML Images</h1>
+            <p class="subtitle">Complete Interactive Guide &mdash; &lt;img&gt; Syntax, src &amp; alt Attributes, width &amp; height, Responsive Design, Centering &amp; Alignment, Background Images, &lt;figure&gt; &amp; &lt;figcaption&gt;, &lt;picture&gt;, Clickable Image Maps &amp; Interview Q&amp;A</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    16 Detailed Sections
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Interactive Image Studio
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Tasks + Revision
+                </span>
+            </div>
+        </header>
+
+        <!-- Quick Sticky Nav Strip (Mobile & Tablet) -->
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 src &amp; alt</a>
+            <a href="#sec-03" class="q-chip">03 Size</a>
+            <a href="#sec-04" class="q-chip">04 Responsive</a>
+            <a href="#sec-05" class="q-chip">05 Alignment</a>
+            <a href="#sec-06" class="q-chip">06 Background</a>
+            <a href="#sec-07" class="q-chip">07 Figure</a>
+            <a href="#sec-08" class="q-chip">08 Picture</a>
+            <a href="#sec-09" class="q-chip">09 Image Map</a>
+            <a href="#sec-10" class="q-chip">10 Live Studio</a>
+            <a href="#sec-11" class="q-chip">11 Tree</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Practices</a>
+            <a href="#sec-14" class="q-chip">14 Q&amp;A</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
+        </nav>
+
+        <div class="workspace-shell">
+
+            <!-- Sticky Sidebar (Laptop / Desktop Only) -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Contents</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What are HTML Images?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Syntax, src &amp; alt</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> width, height &amp; Ratio</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Responsive &amp; Lazy Loading</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Alignment &amp; Centering</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> CSS Background Images</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> &lt;figure&gt; &amp; &lt;figcaption&gt;</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> The &lt;picture&gt; Element</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Image Map: Clickable Area</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Interactive Image Studio</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Images Hierarchy Tree</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Questions</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Reading Content -->
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What are HTML Images?</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; LINKED, NOT EMBEDDED</span>
+                        <p>When you add a photo to a webpage, HTML does <strong>not</strong> paste pixels inside your <code class="inline-code">.html</code> file! Instead, the <code class="inline-code">&lt;img&gt;</code> tag places an empty picture frame on the page and tells the browser which image file to fetch and display inside that space.</p>
+                    </div>
+
+                    <p><strong>Definition:</strong> An <strong>HTML Image</strong> is embedded into a webpage using the <code class="inline-code">&lt;img&gt;</code> tag. It is a <strong>void (self-closing / empty) element</strong> &mdash; meaning it has attributes only and <em>no closing tag</em> (<code class="inline-code">&lt;/img&gt;</code> is invalid).</p>
+
+                    <h3 class="sub-heading">Popular Web Image Formats</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Format</th>
+                                    <th>Best Use Case</th>
+                                    <th>Key Feature</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">JPG / JPEG</span></td>
+                                    <td>Real-world photos &amp; portraits</td>
+                                    <td>Small file size; millions of colors (no transparency)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">PNG</span></td>
+                                    <td>Logos, UI screenshots &amp; icons</td>
+                                    <td>Supports crisp lossless quality &amp; transparent backgrounds</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">WebP / AVIF</span></td>
+                                    <td>Modern fast websites</td>
+                                    <td>25%&ndash;50% smaller than JPG/PNG + supports transparency</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">SVG</span></td>
+                                    <td>Icons, logos &amp; vector diagrams</td>
+                                    <td>Infinitely sharp at any zoom level (resolution-independent)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Figure 8.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_8/how_img_links_files-8.1.png" alt="How HTML Images Load via src" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 8.1: The HTML document holds the &lt;img&gt; tag while the browser fetches the actual image file via src.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">Image Syntax, src &amp; alt Attributes</span>
+                    </h2>
+                    <p>Every <code class="inline-code">&lt;img&gt;</code> element needs two mandatory attributes: <code class="inline-code">src</code> (where the image lives) and <code class="inline-code">alt</code> (text description if the image cannot be viewed).</p>
+
+                    <h3 class="sub-heading">General Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">HTML IMAGE SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;img src="image_path_or_url" alt="Meaningful description"&gt;</code></pre>
+                    </div>
+
+                    <div class="element-anatomy-visual" aria-label="Image tag anatomy">
+                        <div class="eav-part eav-open">
+                            <small>Void Tag</small>
+                            <code>&lt;img</code>
+                        </div>
+                        <div class="eav-part eav-total">
+                            <small>Source Path</small>
+                            <code>src="images/mountain.jpg"</code>
+                        </div>
+                        <div class="eav-part eav-content">
+                            <small>Fallback Text</small>
+                            <code>alt="Snowy mountain peak"</code>
+                        </div>
+                        <div class="eav-part eav-close">
+                            <small>End Bracket</small>
+                            <code>&gt;</code>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Example: Local &amp; Web Image</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">SRC &amp; ALT ATTRIBUTE EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- Relative path (file inside your project folder) --&gt;
+&lt;img src="images/sunset.jpg" alt="Orange sunset over ocean" title="Evening Sunset"&gt;
+
+&lt;!-- Absolute URL (hosted on another website) --&gt;
+&lt;img src="https://example.com/logo.png" alt="Company Logo"&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;img&gt;</code> &rarr; <strong>Image Element</strong> (inline void tag; never write <code class="inline-code">&lt;/img&gt;</code>).</li>
+                            <li><code class="inline-code">src</code> &rarr; <strong>Source Attribute</strong>; <code class="inline-code">"images/sunset.jpg"</code> tells the browser the exact file path or URL.</li>
+                            <li><code class="inline-code">alt</code> &rarr; <strong>Alternative Text Attribute</strong>; read aloud by screen readers for visually impaired users, indexed by Google Image SEO, and shown if the image fails to load.</li>
+                            <li><code class="inline-code">title</code> &rarr; <strong>Optional Tooltip Attribute</strong> shown when hovering a mouse cursor over the image.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Normal Image vs Broken Image Fallback</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="demo-img-grid">
+                                <div class="demo-img-card">
+                                    <span class="demo-box-tag">Valid src="sunset.svg"</span>
+                                    <svg class="svg-photo-mock" viewBox="0 0 240 130" width="220" height="119" role="img" aria-label="Orange sunset over ocean">
+                                        <defs>
+                                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#1e3a8a"/>
+                                                <stop offset="60%" stop-color="#f97316"/>
+                                                <stop offset="100%" stop-color="#fbbf24"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="240" height="130" fill="url(#skyGrad)"/>
+                                        <circle cx="120" cy="72" r="24" fill="#fef08a"/>
+                                        <rect y="85" width="240" height="45" fill="#0f172a" opacity="0.72"/>
+                                        <path d="M0 95 Q60 85 120 95 T240 95 L240 130 L0 130 Z" fill="#1d4ed8" opacity="0.6"/>
+                                    </svg>
+                                </div>
+                                <div class="demo-img-card">
+                                    <span class="demo-box-tag">Broken src + alt Text</span>
+                                    <div style="padding: 28px 8px;">
+                                        <div class="broken-img-sim">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#dc2626" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+                                            <span>Orange sunset over ocean</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Image Size: width, height &amp; Aspect Ratio</span>
+                    </h2>
+                    <p>You can control image dimensions using HTML <code class="inline-code">width</code> / <code class="inline-code">height</code> attributes or CSS properties. Setting intrinsic dimensions helps the browser reserve exact space <em>before</em> the image finishes downloading, preventing page layout jumps (<strong>CLS</strong>).</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">WIDTH &amp; HEIGHT EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. HTML Attributes (value in pixels without "px") --&gt;
+&lt;img src="card.jpg" alt="Course Thumbnail" width="320" height="180"&gt;
+
+&lt;!-- 2. CSS Style (keep height: auto to prevent stretching!) --&gt;
+&lt;img src="card.jpg" alt="Course Thumbnail" style="width: 240px; height: auto;"&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">width="320" height="180"</code> &rarr; In HTML attributes, write plain numbers without <code class="inline-code">px</code>; browsers treat them as pixels.</li>
+                            <li><code class="inline-code">style="width: 240px; height: auto;"</code> &rarr; In CSS, units like <code class="inline-code">px</code> or <code class="inline-code">%</code> are required. Setting <code class="inline-code">height: auto;</code> calculates height proportionally so the image never looks squashed!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Proportional vs Distorted</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="demo-img-grid">
+                                <div class="demo-img-card">
+                                    <span class="demo-box-tag">width: 180px; height: auto</span>
+                                    <svg class="svg-photo-mock" viewBox="0 0 200 120" width="180" height="108" role="img" aria-label="Proportional landscape image">
+                                        <rect width="200" height="120" fill="#dbeafe"/>
+                                        <polygon points="20,105 75,35 130,105" fill="#2563eb"/>
+                                        <polygon points="85,105 135,45 185,105" fill="#1d4ed8"/>
+                                        <circle cx="155" cy="30" r="14" fill="#f97316"/>
+                                    </svg>
+                                </div>
+                                <div class="demo-img-card">
+                                    <span class="demo-box-tag" style="background:#fee2e2;color:#b91c1c;">Forced 200x48 (Squashed)</span>
+                                    <svg class="svg-photo-mock" viewBox="0 0 200 120" preserveAspectRatio="none" style="width:200px;height:48px;" role="img" aria-label="Distorted image example">
+                                        <rect width="200" height="120" fill="#fee2e2"/>
+                                        <polygon points="20,105 75,35 130,105" fill="#ef4444"/>
+                                        <polygon points="85,105 135,45 185,105" fill="#dc2626"/>
+                                        <circle cx="155" cy="30" r="14" fill="#f97316"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">Responsive Images &amp; Performance (loading="lazy")</span>
+                    </h2>
+                    <p>A 1200px-wide image will overflow sideways on a 375px smartphone screen unless you make it <strong>responsive</strong>! Responsive images shrink smoothly to fit smaller screens without ever exceeding their original quality.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">RESPONSIVE + LAZY LOADING CSS &amp; HTML</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;style&gt;
+  .responsive-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;img src="banner.jpg" alt="Hero Banner" class="responsive-img" loading="lazy"&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">max-width: 100%;</code> &rarr; Shrinks the image when the screen is narrower than the image, but stops it from stretching bigger than its original resolution (unlike <code class="inline-code">width: 100%</code>).</li>
+                            <li><code class="inline-code">height: auto;</code> &rarr; Keeps original aspect ratio locked while resizing.</li>
+                            <li><code class="inline-code">loading="lazy"</code> &rarr; Defers downloading below-the-fold images until the user scrolls near them, making initial page load much faster!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Image Alignment &amp; Centering Images</span>
+                    </h2>
+                    <p>In HTML5, the old <code class="inline-code">align="center"</code> attribute is obsolete. Modern websites center and align images cleanly using <strong>CSS</strong>:</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">CENTERING &amp; ALIGNMENT EXAMPLES</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- Method 1: Center a single image with display: block + margin: auto --&gt;
+&lt;img src="photo.jpg" alt="Profile" style="display: block; margin: 0 auto; width: 140px;"&gt;
+
+&lt;!-- Method 2: Center using Flexbox container (Most Flexible) --&gt;
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="photo.jpg" alt="Centered" width="140"&gt;
+&lt;/div&gt;
+
+&lt;!-- Method 3: Align Left or Right with float --&gt;
+&lt;img src="avatar.jpg" alt="Avatar" style="float: right; width: 90px; margin-left: 12px;"&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li>Why <code class="inline-code">display: block;</code> is needed for <code class="inline-code">margin: 0 auto;</code>: By default <code class="inline-code">&lt;img&gt;</code> is inline, so <code class="inline-code">margin: auto</code> only centers block-level elements horizontally.</li>
+                            <li><code class="inline-code">display: flex; justify-content: center;</code> &rarr; Centers any image horizontally inside its parent wrapper with zero margin tricks.</li>
+                            <li><code class="inline-code">float: left / right;</code> &rarr; Lets paragraph text wrap neatly beside an image (useful in articles and blog bios).</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Centered vs Floated Image</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="align-demo-box">
+                                <span class="demo-box-tag">Centered Image (Flexbox / margin: auto)</span>
+                                <div class="align-flex-center">
+                                    <svg viewBox="0 0 100 60" width="110" height="66" style="border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,0.1);" role="img" aria-label="Centered image demo">
+                                        <rect width="100" height="60" fill="#4f46e5"/>
+                                        <circle cx="50" cy="30" r="16" fill="#38bdf8"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="align-demo-box" style="overflow:hidden;">
+                                <span class="demo-box-tag">Right Aligned (float: right)</span>
+                                <svg viewBox="0 0 80 60" width="80" height="60" style="float:right;margin-left:12px;border-radius:8px;" role="img" aria-label="Right aligned image demo">
+                                    <rect width="80" height="60" fill="#f97316"/>
+                                    <rect x="20" y="16" width="40" height="28" rx="6" fill="#ffffff" opacity="0.9"/>
+                                </svg>
+                                <p style="margin:0;font-size:13.5px;">Text wraps cleanly on the left side when the image uses <code class="inline-code">float: right;</code> inside a container.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">CSS Background Images</span>
+                    </h2>
+                    <p>When you want text, buttons, or hero headlines layered <em>on top</em> of a decorative image, use CSS <code class="inline-code">background-image</code> on a container (like <code class="inline-code">&lt;section&gt;</code> or <code class="inline-code">&lt;div&gt;</code>) instead of an <code class="inline-code">&lt;img&gt;</code> tag.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">HERO BACKGROUND IMAGE CSS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;style&gt;
+  .hero-banner {
+    background-image: url("hero-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    padding: 40px 24px;
+  }
+&lt;/style&gt;
+
+&lt;section class="hero-banner"&gt;
+  &lt;h2&gt;Welcome to CodeCloner&lt;/h2&gt;
+  &lt;p&gt;Build modern websites step by step.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; BACKGROUND PROPERTIES</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">background-image: url("hero-bg.jpg");</code> &rarr; Sets the file behind the container&rsquo;s content.</li>
+                            <li><code class="inline-code">background-size: cover;</code> &rarr; Scales image smoothly to fill the entire box with zero empty gaps (use <code class="inline-code">contain</code> if no cropping is allowed).</li>
+                            <li><code class="inline-code">background-repeat: no-repeat;</code> &rarr; Stops small images from tiling repeatedly across the box.</li>
+                            <li><strong>&lt;img&gt; vs background-image:</strong> Use <code class="inline-code">&lt;img&gt;</code> when the picture is real content (product photo, diagram, avatar) that needs <code class="inline-code">alt</code> text and SEO; use <code class="inline-code">background-image</code> for decorative banners or patterns.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Hero Banner with Text Over Background</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="bg-banner-demo">
+                                <h4>Welcome to CodeCloner</h4>
+                                <p>Text rendered crisply over a styled <code class="inline-code" style="color:#0f172a;">background-size: cover</code> container.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">HTML &lt;figure&gt; &amp; &lt;figcaption&gt; Elements</span>
+                    </h2>
+                    <p>Whenever an image has a visible caption beneath or above it, wrap both inside semantic <code class="inline-code">&lt;figure&gt;</code> and <code class="inline-code">&lt;figcaption&gt;</code> tags so browsers and search engines know they belong together.</p>
+
+                    <!-- Figure 8.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_8/figure_and_figcaption-8.2.png" alt="Semantic figure and figcaption Diagram" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 8.2: Grouping a visual diagram with its caption inside &lt;figure&gt; and &lt;figcaption&gt;.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">FIGURE &amp; FIGCAPTION EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;figure&gt;
+  &lt;img src="architecture.png" alt="Web Architecture Diagram"&gt;
+  &lt;figcaption&gt;Figure 1: Client-Server Request Flow&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;figure&gt;</code> &rarr; Block-level semantic container for self-contained illustrations, diagrams, photos, or code snippets.</li>
+                            <li><code class="inline-code">&lt;figcaption&gt;</code> &rarr; Visible caption attached specifically to that figure (placed as the first or last child inside <code class="inline-code">&lt;figure&gt;</code>).</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Semantic Figure</span>
+                        </div>
+                        <div class="browser-body">
+                            <figure class="demo-figure">
+                                <svg class="svg-photo-mock" viewBox="0 0 260 110" width="260" height="110" role="img" aria-label="Web Architecture Diagram">
+                                    <rect width="260" height="110" fill="#eff6ff" rx="8"/>
+                                    <rect x="20" y="34" width="70" height="42" rx="8" fill="#2563eb"/>
+                                    <text x="55" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Browser</text>
+                                    <line x1="94" y1="55" x2="162" y2="55" stroke="#f97316" stroke-width="3" stroke-dasharray="5,3"/>
+                                    <rect x="166" y="34" width="74" height="42" rx="8" fill="#0f172a"/>
+                                    <text x="203" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Server</text>
+                                </svg>
+                                <figcaption>Figure 1: Client-Server Request Flow</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">The &lt;picture&gt; Element (Art Direction &amp; Formats)</span>
+                    </h2>
+                    <p><strong>Definition:</strong> The HTML5 <code class="inline-code">&lt;picture&gt;</code> element lets the browser pick the <em>best</em> image file depending on screen width or modern format support (like WebP/AVIF) &mdash; saving mobile data and speeding up load time!</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">RESPONSIVE &lt;PICTURE&gt; EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;picture&gt;
+  &lt;!-- Laptop / Desktop wide image --&gt;
+  &lt;source media="(min-width: 1024px)" srcset="banner-wide.webp" type="image/webp"&gt;
+
+  &lt;!-- Tablet square crop --&gt;
+  &lt;source media="(min-width: 768px)" srcset="banner-tablet.jpg"&gt;
+
+  &lt;!-- Default fallback (REQUIRED for older browsers &amp; mobile) --&gt;
+  &lt;img src="banner-mobile.jpg" alt="Responsive CodeCloner Banner" class="responsive-img"&gt;
+&lt;/picture&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;source&gt;</code> &rarr; Lists candidate image files top-to-bottom. The browser picks the <strong>first matching rule</strong> and skips the rest.</li>
+                            <li><code class="inline-code">media="(min-width: 1024px)"</code> &rarr; CSS media query specifying screen width condition.</li>
+                            <li><code class="inline-code">&lt;img ...&gt;</code> &rarr; <strong>Mandatory final fallback!</strong> Without an <code class="inline-code">&lt;img&gt;</code> tag inside <code class="inline-code">&lt;picture&gt;</code>, nothing renders at all because <code class="inline-code">&lt;source&gt;</code> only supplies options to <code class="inline-code">&lt;img&gt;</code>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">HTML Image Map: Clickable Areas (&lt;map&gt; &amp; &lt;area&gt;)</span>
+                    </h2>
+                    <p><strong>Definition:</strong> An <strong>HTML Image Map</strong> turns different shapes/regions inside a <em>single</em> image into separate clickable links! For example, clicking a laptop, coffee mug, or phone inside one desk photo can open three different pages.</p>
+
+                    <!-- Figure 8.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_8/html_image_map_hotspots-8.3.png" alt="HTML Image Map Hotspots Diagram" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 8.3: Coordinate hotspots (rect, circle, poly) mapped onto one image via usemap and &lt;area&gt;.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">CLICKABLE IMAGE MAP EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. Connect image to map using #name --&gt;
+&lt;img src="desk.jpg" alt="Developer Desk" usemap="#deskmap" width="400" height="200"&gt;
+
+&lt;!-- 2. Define clickable regions inside &lt;map&gt; --&gt;
+&lt;map name="deskmap"&gt;
+  &lt;!-- Rectangle: x1, y1, x2, y2 --&gt;
+  &lt;area shape="rect" coords="20,20,170,150" href="laptop.html" alt="Laptop"&gt;
+
+  &lt;!-- Circle: centerX, centerY, radius --&gt;
+  &lt;area shape="circle" coords="280,100,45" href="coffee.html" alt="Coffee Cup"&gt;
+
+  &lt;!-- Polygon: x1,y1, x2,y2, x3,y3... --&gt;
+  &lt;area shape="poly" coords="330,40,390,90,350,160" href="notes.html" alt="Notebook"&gt;
+&lt;/map&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; IMAGE MAP EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">usemap="#deskmap"</code> &rarr; Links the <code class="inline-code">&lt;img&gt;</code> to <code class="inline-code">&lt;map name="deskmap"&gt;</code> using a <code class="inline-code">#</code> prefix.</li>
+                            <li><code class="inline-code">shape="rect|circle|poly"</code> &rarr; Defines hotspot geometry: 4 corners for <code class="inline-code">rect</code>, center + radius for <code class="inline-code">circle</code>, or multi-point polygon for <code class="inline-code">poly</code>.</li>
+                            <li><code class="inline-code">href</code> &amp; <code class="inline-code">alt</code> on <code class="inline-code">&lt;area&gt;</code> &rarr; Each clickable region works like an individual link with required accessibility text!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Interactive Demo &bull; Click Any Hotspot Below!</span>
+                        </div>
+                        <div class="browser-body hotspot-map-wrap">
+                            <svg class="hotspot-svg" viewBox="0 0 360 150" width="340" height="142" role="img" aria-label="Interactive hotspot regions">
+                                <rect width="360" height="150" fill="#f1f5f9"/>
+                                <g class="hotspot-area" data-spot="Rect Region (20,20,140,125) &rarr; Opened Laptop Page!">
+                                    <rect x="20" y="20" width="120" height="105" rx="10" fill="#2563eb"/>
+                                    <text x="80" y="70" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">RECT</text>
+                                    <text x="80" y="88" text-anchor="middle" fill="#dbeafe" font-size="10">Click Laptop</text>
+                                </g>
+                                <g class="hotspot-area" data-spot="Circle Region (215,75,40) &rarr; Opened Coffee Cup Page!">
+                                    <circle cx="215" cy="75" r="40" fill="#f97316"/>
+                                    <text x="215" y="74" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">CIRCLE</text>
+                                    <text x="215" y="90" text-anchor="middle" fill="#ffedd5" font-size="10">Click Cup</text>
+                                </g>
+                                <g class="hotspot-area" data-spot="Polygon Region &rarr; Opened Notes Page!">
+                                    <polygon points="278,30 342,60 325,125 268,105" fill="#7c3aed"/>
+                                    <text x="305" y="78" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">POLY</text>
+                                    <text x="305" y="94" text-anchor="middle" fill="#ede9fe" font-size="10">Click Notes</text>
+                                </g>
+                            </svg>
+                            <div>
+                                <span class="hotspot-status" id="hotspotStatus">Tap RECT, CIRCLE, or POLY inside the diagram above!</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 10: Interactive Image Studio Lab -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-accent">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Interactive HTML Image Studio Lab</span>
+                    </h2>
+                    <p>Toggle alignment, rounded corners, size, and <code class="inline-code">&lt;figcaption&gt;</code> below to inspect live preview behavior and generated HTML/CSS:</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">LIVE STUDIO</span>
+                                <strong>Customize Image Layout!</strong>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls" id="imgAlignBtns">
+                            <button type="button" class="pg-toggle active" data-align="center"><span class="pg-dot"></span>Center</button>
+                            <button type="button" class="pg-toggle" data-align="flex-start"><span class="pg-dot"></span>Left</button>
+                            <button type="button" class="pg-toggle" data-align="flex-end"><span class="pg-dot"></span>Right</button>
+                        </div>
+
+                        <div class="pg-controls" id="imgShapeBtns">
+                            <button type="button" class="pg-toggle active" data-radius="12px">Rounded (12px)</button>
+                            <button type="button" class="pg-toggle" data-radius="0px">Sharp (0px)</button>
+                            <button type="button" class="pg-toggle" data-radius="999px">Circle Avatar (50%)</button>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle active" id="optCaptionBtn" aria-pressed="true"><span class="pg-dot"></span>Include &lt;figure&gt; + &lt;figcaption&gt;</button>
+                            <button type="button" class="pg-toggle" id="optLazyBtn" aria-pressed="false"><span class="pg-dot"></span>loading="lazy"</button>
+                        </div>
+
+                        <div class="pg-stage" id="imgLabStage" style="justify-content:center;">
+                            <figure class="lab-img-figure" id="labFigure">
+                                <svg class="lab-img-card" id="labImgCard" viewBox="0 0 180 120" width="180" height="120" style="border-radius:12px;" role="img" aria-label="Developer Workspace Illustration">
+                                    <defs>
+                                        <linearGradient id="labGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#2563eb"/>
+                                            <stop offset="100%" stop-color="#7c3aed"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="180" height="120" fill="url(#labGrad)"/>
+                                    <circle cx="90" cy="48" r="22" fill="#f97316"/>
+                                    <rect x="42" y="80" width="96" height="14" rx="7" fill="#ffffff" opacity="0.9"/>
+                                </svg>
+                                <figcaption class="lab-img-caption" id="labCaptionEl">Figure 1: Styled &amp; Centered HTML Image</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="imgLabCode"></code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11: Hierarchy Tree -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">HTML Images Hierarchy Tree</span>
+                    </h2>
+                    <div class="info-box">
+                        <h3>HTML IMAGE ELEMENTS &amp; CONTAINERS</h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Images Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">HTML Image System</span>
+                                    <span class="tree-role">Visual Content &amp; Media</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-blue">&lt;img&gt;</span>
+                                            <span class="tree-role">Void Tag (src, alt, width, height, loading, usemap)</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;figure&gt;</span>
+                                            <span class="tree-role">Semantic Container</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-orange">&lt;img&gt; + &lt;figcaption&gt;</span>
+                                                    <span class="tree-role">Image paired with caption</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-teal">&lt;picture&gt;</span>
+                                            <span class="tree-role">Responsive / Art Direction Container</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-dark">&lt;source&gt; + &lt;img&gt;</span>
+                                                    <span class="tree-role">Media/format sources + required fallback</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">&lt;map&gt; &rarr; &lt;area&gt;</span>
+                                            <span class="tree-role">Clickable shapes (rect, circle, poly)</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Common Mistakes -->
+                <section class="card reveal warning-card" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Omitting the <code class="inline-code">alt</code> attribute:</strong> Always provide clear <code class="inline-code">alt</code> text for content images (or <code class="inline-code">alt=""</code> strictly for purely decorative icons).</li>
+                        <li><strong>Writing a closing <code class="inline-code">&lt;/img&gt;</code> tag:</strong> <code class="inline-code">&lt;img&gt;</code> is a void element and never takes a closing tag.</li>
+                        <li><strong>Using local PC paths like <code class="inline-code">C:\Users\Desktop\pic.jpg</code>:</strong> Local drive paths break immediately when uploaded to a live server! Always use relative folder paths like <code class="inline-code">images/pic.jpg</code> or HTTPS URLs.</li>
+                        <li><strong>Forgetting <code class="inline-code">&lt;img&gt;</code> inside <code class="inline-code">&lt;picture&gt;</code>:</strong> Without the fallback <code class="inline-code">&lt;img&gt;</code> child, nothing displays on screen.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13: Best Practices -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Use modern compressed image formats like <strong>WebP</strong> or <strong>AVIF</strong> for photos and <strong>SVG</strong> for sharp logos/icons.</li>
+                        <li>Apply <code class="inline-code">max-width: 100%; height: auto;</code> so images adapt automatically across mobile phones and laptops without distortion.</li>
+                        <li>Add <code class="inline-code">loading="lazy"</code> on below-the-fold images to boost page loading speed, while keeping hero images above the fold eager.</li>
+                        <li>Use <code class="inline-code">&lt;figure&gt;</code> + <code class="inline-code">&lt;figcaption&gt;</code> whenever an image has a caption, and center elements cleanly with Flexbox or <code class="inline-code">margin: 0 auto;</code>.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Common Interview Questions -->
+                <section class="card reveal" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">Why is the alt attribute so important on &lt;img&gt;?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">It provides accessibility for screen readers, displays meaningful fallback text if the image fails to load, and helps search engines understand image content for SEO.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">What is the difference between &lt;img&gt; and CSS background-image?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">&lt;img&gt;</code> is an HTML content element that supports <code class="inline-code">alt</code> text and SEO indexing (use for meaningful photos/diagrams). CSS <code class="inline-code">background-image</code> is purely decorative and ideal for layering text or buttons over a container.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">How do you make an image responsive without stretching it?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Use CSS <code class="inline-code">max-width: 100%; height: auto;</code> so it scales down cleanly on small viewports while locking its original aspect ratio.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">Why does &lt;picture&gt; require an &lt;img&gt; child inside it?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The <code class="inline-code">&lt;source&gt;</code> tags only give candidate URLs; the <code class="inline-code">&lt;img&gt;</code> element actually renders the selected image on screen, supplies <code class="inline-code">alt</code> text, and acts as the fallback.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">What are the three shapes supported in an HTML Image Map &lt;area&gt;?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">rect</code> (rectangle with 4 coordinates), <code class="inline-code">circle</code> (center X, center Y, radius), and <code class="inline-code">poly</code> (multi-point custom polygon).</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15: Practice Exercises -->
+                <section class="card reveal exercises-section" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+
+                    <div class="ex-progress-track" aria-hidden="true">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">TASK 1 &bull; BEGINNER</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Centered Responsive Profile Card</h3>
+                            <ul class="ex-tasks">
+                                <li>Display an image using <code class="inline-code">src</code> and meaningful <code class="inline-code">alt</code> text.</li>
+                                <li>Center it horizontally with <code class="inline-code">display: block; margin: 0 auto;</code> and wrap it inside <code class="inline-code">&lt;figure&gt;</code> with a <code class="inline-code">&lt;figcaption&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Set <code class="inline-code">max-width: 100%; height: auto; display: block; margin: 0 auto;</code> on the <code class="inline-code">&lt;img&gt;</code> inside <code class="inline-code">&lt;figure&gt;</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">TASK 2 &bull; INTERMEDIATE</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Hero Banner with Background Image</h3>
+                            <ul class="ex-tasks">
+                                <li>Create a <code class="inline-code">&lt;section&gt;</code> with <code class="inline-code">background-image: url(...)</code> and <code class="inline-code">background-size: cover;</code>.</li>
+                                <li>Place centered heading text and a call-to-action link on top.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Add <code class="inline-code">background-position: center; background-repeat: no-repeat;</code> so the image aligns cleanly.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">TASK 3 &bull; ART DIRECTION</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Adaptive &lt;picture&gt; Switcher</h3>
+                            <ul class="ex-tasks">
+                                <li>Use <code class="inline-code">&lt;picture&gt;</code> with a <code class="inline-code">min-width: 768px</code> <code class="inline-code">&lt;source&gt;</code> for desktop and a smaller image in <code class="inline-code">&lt;img&gt;</code> for mobile.</li>
+                                <li>Add <code class="inline-code">loading="lazy"</code> on the fallback <code class="inline-code">&lt;img&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Put the widest <code class="inline-code">&lt;source media="(min-width: 768px)" srcset="..."&gt;</code> first, then the fallback <code class="inline-code">&lt;img&gt;</code> last.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">TASK 4 &bull; CHALLENGE</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Interactive Clickable Image Map</h3>
+                            <ul class="ex-tasks">
+                                <li>Attach <code class="inline-code">usemap="#campus"</code> to an image with <code class="inline-code">width="400" height="250"</code>.</li>
+                                <li>Create a <code class="inline-code">&lt;map name="campus"&gt;</code> with one <code class="inline-code">rect</code> and one <code class="inline-code">circle</code> clickable <code class="inline-code">&lt;area&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Ensure <code class="inline-code">usemap="#campus"</code> matches <code class="inline-code">name="campus"</code> identically and every <code class="inline-code">&lt;area&gt;</code> has <code class="inline-code">href</code> and <code class="inline-code">alt</code>.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 16: Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-amber">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                    </div>
+
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;img src="..." alt="..."&gt;</strong> is a void tag</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>max-width: 100%; height: auto;</strong> keeps ratio</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>block + margin: 0 auto</strong> centers images</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>background-size: cover</strong> fills containers</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;figure&gt; + &lt;figcaption&gt;</strong> groups captions</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;picture&gt; &amp; &lt;map&gt;</strong> adapt &amp; add hotspots</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 08: HTML Images</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
+        </footer>
+
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Topics Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Image Map Clickable Hotspot Demo (Section 09)
+            const hotspotStatus = document.getElementById('hotspotStatus');
+            document.querySelectorAll('.hotspot-area[data-spot]').forEach((spot) => {
+                spot.addEventListener('click', () => {
+                    if (hotspotStatus) {
+                        hotspotStatus.textContent = spot.dataset.spot || '';
+                    }
+                });
+            });
+
+            // 6. Interactive HTML Image Studio Lab (Section 10)
+            const imgState = { align: 'center', radius: '12px', figure: true, lazy: false };
+            const imgAlignBtns = Array.from(document.querySelectorAll('#imgAlignBtns .pg-toggle'));
+            const imgShapeBtns = Array.from(document.querySelectorAll('#imgShapeBtns .pg-toggle'));
+            const optCaptionBtn = document.getElementById('optCaptionBtn');
+            const optLazyBtn = document.getElementById('optLazyBtn');
+            const imgLabStage = document.getElementById('imgLabStage');
+            const labImgCard = document.getElementById('labImgCard');
+            const labCaptionEl = document.getElementById('labCaptionEl');
+            const imgLabCode = document.getElementById('imgLabCode');
+
+            function renderImageLab() {
+                if (!imgLabStage || !labImgCard || !imgLabCode) return;
+
+                imgLabStage.style.justifyContent = imgState.align;
+                labImgCard.style.borderRadius = imgState.radius;
+                labImgCard.style.width = imgState.radius === '999px' ? '120px' : '180px';
+                labImgCard.style.height = imgState.radius === '999px' ? '120px' : '120px';
+
+                if (labCaptionEl) {
+                    labCaptionEl.style.display = imgState.figure ? 'block' : 'none';
+                }
+
+                const lt = '\x3C';
+                const gt = '\x3E';
+                const lazyAttr = imgState.lazy ? ' loading="lazy"' : '';
+                const radCss = imgState.radius === '999px' ? '50%' : imgState.radius;
+                const alignCss = imgState.align === 'center'
+                    ? 'display: block; margin: 0 auto;'
+                    : (imgState.align === 'flex-end' ? 'float: right;' : 'float: left;');
+
+                const imgLine = `${lt}img src="photo.jpg" alt="Workspace" style="border-radius: ${radCss}; ${alignCss}"${lazyAttr}${gt}`;
+                if (imgState.figure) {
+                    imgLabCode.textContent = [
+                        `${lt}figure${gt}`,
+                        `  ${imgLine}`,
+                        `  ${lt}figcaption${gt}Figure 1: Styled HTML Image${lt}/figcaption${gt}`,
+                        `${lt}/figure${gt}`
+                    ].join('\n');
+                } else {
+                    imgLabCode.textContent = imgLine;
+                }
+            }
+
+            imgAlignBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    imgState.align = btn.dataset.align || 'center';
+                    imgAlignBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderImageLab();
+                });
+            });
+
+            imgShapeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    imgState.radius = btn.dataset.radius || '12px';
+                    imgShapeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderImageLab();
+                });
+            });
+
+            optCaptionBtn?.addEventListener('click', () => {
+                imgState.figure = !imgState.figure;
+                optCaptionBtn.classList.toggle('active', imgState.figure);
+                optCaptionBtn.setAttribute('aria-pressed', String(imgState.figure));
+                renderImageLab();
+            });
+
+            optLazyBtn?.addEventListener('click', () => {
+                imgState.lazy = !imgState.lazy;
+                optLazyBtn.classList.toggle('active', imgState.lazy);
+                optLazyBtn.setAttribute('aria-pressed', String(imgState.lazy));
+                renderImageLab();
+            });
+            renderImageLab();
+
+            // 7. Interview Q&A Accordion (Section 14)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 8. Practice Exercises Tracking & Hints (Section 15)
+            const EX_STORAGE_KEY = 'codecloner_ch08_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 9. Interactive Quick Revision Checklist (Section 16)
+            const REV_STORAGE_KEY = 'codecloner_ch08_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

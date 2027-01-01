@@ -186,6 +186,10 @@
                         </span>
                         <span class="sec-title-text">What is an HTML Table?</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; THE SCHOOL REGISTER</span>
+                        <p>Imagine reading 50 students&rsquo; names, ages, and marks written inside one long paragraph &mdash; your eyes would get lost in seconds! Put those exact same facts inside a neat grid of <strong>rows and columns</strong>, and your brain spots every answer immediately. That is the superpower of an HTML Table.</p>
+                    </div>
                     <p>An HTML Table is used to display structured data in the form of <strong>rows</strong> and <strong>columns</strong>, similar to a spreadsheet or Excel sheet. Tables are ideal for displaying:</p>
                     <ul class="clean-list icon-list">
                         <li>
@@ -284,6 +288,17 @@
   &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                             </div>
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">&lt;table&gt;</code> &rarr; Outer container that starts and ends the table grid.</li>
+                                    <li><code class="inline-code">&lt;tr&gt;</code> &rarr; <strong>Table Row:</strong> Creates each horizontal row (3 rows in this table).</li>
+                                    <li><code class="inline-code">&lt;th&gt;</code> &rarr; <strong>Table Header:</strong> Renders column titles (Name, Age, City) bold &amp; centered.</li>
+                                    <li><code class="inline-code">&lt;td&gt;</code> &rarr; <strong>Table Data:</strong> Holds normal data cells inside each row.</li>
+                                </ul>
+                            </div>
                         </div>
 
                         <div class="tab-panel" data-panel="preview">
@@ -379,14 +394,9 @@
                     </h2>
                     <p>Every HTML table follows a nested parent-child hierarchy from the outer <code class="inline-code">&lt;table&gt;</code> wrapper down to individual <code class="inline-code">&lt;th&gt;</code> and <code class="inline-code">&lt;td&gt;</code> cells.</p>
 
-                    <!-- Image Placeholder: Figure 4.1 -->
-                    <div class="image-placeholder">
-                        <div class="placeholder-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                        <p class="placeholder-title">Figure 4.1: ANATOMY OF AN HTML TABLE</p>
-                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Anatomy of an HTML Table"&gt;</code></p>
+                    <!-- Figure 4.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_4/html_table_anatomy-4.1.png" alt="Figure 4.1: Anatomy of an HTML Table" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 4.1: Semantic anatomy and hierarchy of an HTML table including caption, thead, tbody, tfoot, tr, th, and td.</p>
 
@@ -617,14 +627,9 @@
                         </div>
                     </div>
 
-                    <!-- Image Placeholder: Figure 4.2 -->
-                    <div class="image-placeholder">
-                        <div class="placeholder-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                        <p class="placeholder-title">Figure 4.2: HTML TABLES: BORDERS &amp; PADDING VISUAL COMPARISON</p>
-                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Borders and Padding Comparison"&gt;</code></p>
+                    <!-- Figure 4.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_4/table_borders_padding-4.2.png" alt="Figure 4.2: HTML Tables Borders and Padding Visual Comparison" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 4.2: Visual comparison of border-collapse (double vs. single border) and cell padding.</p>
 
@@ -740,6 +745,14 @@
   &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                     </div>
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CAPTION EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;caption&gt;Student Details&lt;/caption&gt;</code> &rarr; Must sit directly inside <code class="inline-code">&lt;table&gt;</code> as the <strong>first child</strong>. Screen readers announce this title automatically before reading the table cells.</li>
+                        </ul>
+                    </div>
                 </section>
 
                 <!-- Section 08 -->
@@ -753,14 +766,9 @@
                     </h2>
                     <p>Use <code class="inline-code">colspan</code> to merge multiple columns horizontally and <code class="inline-code">rowspan</code> to merge multiple rows vertically.</p>
 
-                    <!-- Image Placeholder: Figure 4.3 -->
-                    <div class="image-placeholder">
-                        <div class="placeholder-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                        <p class="placeholder-title">Figure 4.3: HTML TABLE ATTRIBUTES: COLSPAN vs. ROWSPAN</p>
-                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Colspan vs Rowspan"&gt;</code></p>
+                    <!-- Figure 4.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_4/colspan_rowspan-4.3.png" alt="Figure 4.3: HTML Table Attributes Colspan vs Rowspan" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 4.3: Visual guide showing how colspan merges columns horizontally and rowspan merges rows vertically.</p>
 
@@ -814,6 +822,16 @@
                                 </table>
                             </div>
                         </div>
+                    </div>
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; MERGE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">rowspan="2"</code> on <code class="inline-code">&lt;th&gt;Name&lt;/th&gt;</code> &rarr; <strong>Vertical Merge:</strong> Stretches the <em>Name</em> header down across 2 rows.</li>
+                            <li><code class="inline-code">colspan="2"</code> on <code class="inline-code">&lt;th&gt;Marks&lt;/th&gt;</code> &rarr; <strong>Horizontal Merge:</strong> Stretches the <em>Marks</em> header across 2 columns (<em>Math</em> + <em>Science</em>).</li>
+                            <li><strong>Rule:</strong> Because row 1 already occupies column 1 via <code class="inline-code">rowspan="2"</code>, row 2 only declares 2 <code class="inline-code">&lt;th&gt;</code> cells!</li>
+                        </ul>
                     </div>
                 </section>
 
@@ -950,14 +968,9 @@
                         </div>
                     </div>
 
-                    <!-- Image Placeholder: Figure 4.4 -->
-                    <div class="image-placeholder">
-                        <div class="placeholder-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                        <p class="placeholder-title">Figure 4.4: Rendered browser output (http://localhost:3000/students.html)</p>
-                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Student Information Table Output"&gt;</code></p>
+                    <!-- Figure 4.4 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_4/students_table_output-4.4.png" alt="Figure 4.4: Rendered Browser Output of Student Information Table" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 4.4: Rendered browser output of the Student Information table showing header, body rows, and colspan footer.</p>
                 </section>

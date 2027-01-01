@@ -186,6 +186,10 @@
                         </span>
                         <span class="sec-title-text">What is the Internet?</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">CONCEPT &bull; THE GLOBAL HIGHWAY</span>
+                        <p>Imagine every phone and laptop is a house in a different country, connected by an invisible system of underground highways, undersea cables, and traffic signals. The <strong>Internet</strong> is that shared road network so a message sent from India can reach a server in California in milliseconds.</p>
+                    </div>
                     <p>The <strong>Internet</strong> (short for <em>Interconnected Network</em>) is a global network of billions of computers, smartphones, servers, and smart devices connected together to share data and communicate instantly across the world.</p>
 
                     <div class="highlight-stack">
@@ -377,6 +381,10 @@
                         </span>
                         <span class="sec-title-text">How the Internet Works (Step-by-Step)</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">HOW IT WORKS &bull; ORDERING A PARCEL</span>
+                        <p>Typing a web address is just like ordering a book by its brand name: first you look up the warehouse's exact street address (<strong>DNS</strong>), open a secure delivery route (<strong>TCP/TLS</strong>), request the item (<strong>HTTP GET</strong>), and receive it packed in small numbered boxes (<strong>Data Packets</strong>).</p>
+                    </div>
                     <p>When you type a website address like <code class="inline-code">https://codecloner.com</code> and press Enter, this 6-step process happens in milliseconds:</p>
 
                     <!-- Image Placeholder: Figure 0.3 -->
@@ -446,6 +454,15 @@
 
 # IPv6 (128-bit, virtually unlimited addresses)
 2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></pre>
+                            </div>
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">192.168.1.1</code> &rarr; <strong>IPv4 Format:</strong> 4 numbers separated by dots (each 0&ndash;255), giving around 4.3 billion total addresses.</li>
+                                    <li><code class="inline-code">2001:0db8:...</code> &rarr; <strong>IPv6 Format:</strong> 8 hexadecimal groups separated by colons (128-bit), built because the world ran low on IPv4 addresses.</li>
+                                </ul>
                             </div>
                         </div>
 
@@ -574,6 +591,17 @@ Content-Type: text/html
 
 &lt;!DOCTYPE html&gt;
 &lt;html&gt;...&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; HTTP MESSAGE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">GET /html/intro.html HTTP/1.1</code> &rarr; <strong>Request Method &amp; Path:</strong> Browser asks to <em>read</em> the file <code class="inline-code">/html/intro.html</code> using HTTP version 1.1.</li>
+                            <li><code class="inline-code">Host: codecloner.com</code> &rarr; <strong>Target Domain Header:</strong> Tells the server which website is being requested.</li>
+                            <li><code class="inline-code">HTTP/1.1 200 OK</code> &rarr; <strong>Status Code:</strong> Server confirms the page was found and delivered successfully (<code class="inline-code">404</code> means Not Found).</li>
+                            <li><code class="inline-code">Content-Type: text/html</code> &rarr; <strong>MIME Type Header:</strong> Tells the browser to render the response body as an HTML webpage.</li>
+                        </ul>
                     </div>
                 </section>
 

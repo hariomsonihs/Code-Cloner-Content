@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 06: HTML Links</title>
+    <link rel="stylesheet" href="chapter_6.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 06 &bull; HTML Links</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 06</span>
+                <h3>HTML Links &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What is an HTML Link?</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Anchor Tag (&lt;a&gt;) &amp; href</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Types of HTML Links (7 Types)</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> External, Internal &amp; Relative URLs</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Email, Phone &amp; Download Links</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Button Links &amp; Image Links</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> The target Attribute (_self, _blank...)</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Link States (LVHA Rule)</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Navigation Menu Using Links</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Interactive Link Lab</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Links Hierarchy Tree</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">16 Interactive Sections</span>
+            </div>
+            <div class="chapter-meta">CHAPTER 06 &bull; WEB DEVELOPMENT FUNDAMENTALS</div>
+            <h1>HTML Links</h1>
+            <p class="subtitle">Complete Interactive Guide &mdash; Anchor Element, href, External/Internal/Relative Links, Email/Phone/Download, Button Links, target Values, Link States, Navigation Menu &amp; Interview Q&amp;A</p>
+
+            <!-- Quick Stats Strip -->
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>7 Link Types</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Live Link Lab</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>4 Exercises</span>
+                </div>
+                <div class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>6 Interview Q&amp;As</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Scroll Chips (Mobile & Tablet App Navigation) -->
+        <nav class="quick-nav-strip" aria-label="Quick topic jump">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 Anchor</a>
+            <a href="#sec-03" class="q-chip">03 Types</a>
+            <a href="#sec-04" class="q-chip">04 URLs</a>
+            <a href="#sec-05" class="q-chip">05 Mail/Tel</a>
+            <a href="#sec-06" class="q-chip">06 Buttons</a>
+            <a href="#sec-07" class="q-chip">07 Target</a>
+            <a href="#sec-08" class="q-chip">08 States</a>
+            <a href="#sec-09" class="q-chip">09 Navbar</a>
+            <a href="#sec-10" class="q-chip">10 Link Lab</a>
+            <a href="#sec-11" class="q-chip">11 Tree</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Best Practices</a>
+            <a href="#sec-14" class="q-chip">14 Interview</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
+        </nav>
+
+        <!-- Responsive Workspace Grid -->
+        <div class="workspace-shell">
+
+            <!-- Desktop Sticky Sidebar TOC -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Roadmap</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar">
+                            <div class="sp-fill" id="sidebarExFill"></div>
+                        </div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What is an HTML Link?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Anchor Tag &amp; href</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Types of Links (7 Types)</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> External, Internal &amp; Relative</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Email, Phone &amp; Download</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Button &amp; Image Links</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> The target Attribute</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Link States (LVHA)</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Navigation Menu (&lt;nav&gt;)</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Interactive Link Lab</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Links Hierarchy Tree</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Q&amp;A</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What is an HTML Link? (The Bridge of the Web)</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; BRIDGES OF THE WEB</span>
+                        <p>Imagine visiting a huge library where every book has zero page numbers, no index, and no way to jump between topics. You would be stuck reading one isolated page at a time! Now imagine magical glowing doors inside every page that instantly teleport you to another book, a specific chapter, or even an email box. On the internet, those magical doors are <strong>HTML Links (Hyperlinks)</strong>!</p>
+                    </div>
+
+                    <p><strong>Definition:</strong> An <strong>HTML Link</strong> (or <strong>Hyperlink</strong>) is a clickable word, phrase, button, or image that connects one webpage to another webpage, another section on the same page, a downloadable file, an email address, or a phone number.</p>
+
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
+                            <span><strong>Hand Pointer:</strong> When you move your mouse over a link, the cursor automatically turns into a little hand icon.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                            </span>
+                            <span><strong>Why "HyperText"?</strong> The word <em>HyperText</em> in HTML literally means text connected by links across the World Wide Web.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Figure 6.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_6/how_hyperlinks_connect_web-6.1.png" alt="How HTML Hyperlinks Connect Pages Across the Web" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 6.1: How anchor links turn separate HTML documents into an interconnected web.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">The Anchor Element (&lt;a&gt;) &amp; href Attribute</span>
+                    </h2>
+                    <p>In HTML, every link is created using the <strong>Anchor element (<code class="inline-code">&lt;a&gt;</code>)</strong>. Just like a ship's anchor drops onto a spot, the <code class="inline-code">&lt;a&gt;</code> tag anchors a clickable word to a destination address using its most important attribute: <code class="inline-code">href</code> (<strong>Hypertext Reference</strong>).</p>
+
+                    <h3 class="sub-heading">General Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">ANCHOR TAG SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;a href="destination_url"&gt;
+  Clickable Link Text
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <!-- Visual Link Anatomy Bar -->
+                    <div class="element-anatomy-visual" aria-label="Anchor element anatomy">
+                        <div class="eav-part eav-open">
+                            <small>Opening Tag</small>
+                            <code>&lt;a</code>
+                        </div>
+                        <div class="eav-part eav-total">
+                            <small>Attribute + Value</small>
+                            <code>href="https://google.com"</code>
+                        </div>
+                        <div class="eav-part eav-open">
+                            <small>Close Bracket</small>
+                            <code>&gt;</code>
+                        </div>
+                        <div class="eav-part eav-content">
+                            <small>Link Text</small>
+                            <span>Visit Google</span>
+                        </div>
+                        <div class="eav-part eav-close">
+                            <small>Closing Tag</small>
+                            <code>&lt;/a&gt;</code>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Example</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">BASIC LINK EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;a href="https://google.com"&gt;
+  Visit Google
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;a&gt; ... &lt;/a&gt;</code> &rarr; <strong>Anchor Element</strong> (paired tag that creates the hyperlink).</li>
+                            <li><code class="inline-code">href</code> &rarr; <strong>Attribute Name</strong> (stands for Hypertext Reference; tells the browser <em>where</em> to go).</li>
+                            <li><code class="inline-code">"https://google.com"</code> &rarr; <strong>Attribute Value</strong> (the exact web address inside quotes).</li>
+                            <li><code class="inline-code">Visit Google</code> &rarr; <strong>Link Text</strong> (the visible clickable text shown to the user; without it, the link is invisible!).</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview</span>
+                        </div>
+                        <div class="browser-body">
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline; font-weight: 700;">Visit Google</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Types of HTML Links (7 Essential Types)</span>
+                    </h2>
+                    <p>One humble <code class="inline-code">&lt;a&gt;</code> tag can perform seven different jobs just by changing what you put inside <code class="inline-code">href</code> or styling it:</p>
+
+                    <!-- Figure 6.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_6/types_of_html_links-6.2.png" alt="7 Types of HTML Links Diagram" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 6.2: Quick visual map of all seven HTML link types and their href patterns.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Link Type</th>
+                                    <th>href / Attribute Pattern</th>
+                                    <th>What Happens on Click</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">1. External Link</span></td>
+                                    <td><code class="inline-code">href="https://github.com"</code></td>
+                                    <td>Takes user to another website on the Internet</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">2. Internal (Bookmark)</span></td>
+                                    <td><code class="inline-code">href="#sec-01"</code></td>
+                                    <td>Scrolls smoothly to a section with <code class="inline-code">id="sec-01"</code> on the same page</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">3. Relative Link</span></td>
+                                    <td><code class="inline-code">href="about.html"</code></td>
+                                    <td>Opens another HTML file inside your own website folder</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">4. Email Link</span></td>
+                                    <td><code class="inline-code">href="mailto:hi@site.com"</code></td>
+                                    <td>Opens the user's default email app to compose a message</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-blue">5. Phone Link</span></td>
+                                    <td><code class="inline-code">href="tel:+919876543210"</code></td>
+                                    <td>Opens phone dialer on mobile / call prompt on laptop</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">6. Download Link</span></td>
+                                    <td><code class="inline-code">href="notes.pdf" download</code></td>
+                                    <td>Downloads the linked file instead of just opening it</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">7. Button / Image Link</span></td>
+                                    <td>Styled <code class="inline-code">&lt;a&gt;</code> or <code class="inline-code">&lt;a&gt;&lt;img&gt;&lt;/a&gt;</code></td>
+                                    <td>Turns a visual button or picture into a clickable link</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">External, Internal (#id) &amp; Relative Links</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">KEY IDEA &bull; MAIL, PHONE &amp; PARCEL</span>
+                        <p>Think of URLs like giving directions: an <strong>External (Absolute) Link</strong> is like giving a full GPS address with country, city, and house number. A <strong>Relative Link</strong> is like saying <em>"go to the room next door."</em> And an <strong>Internal Bookmark Link</strong> is like saying <em>"jump to paragraph 5 on this exact same page!"</em></p>
+                    </div>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">EXTERNAL, RELATIVE &amp; INTERNAL LINKS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. External Link (Full URL with https://) --&gt;
+&lt;a href="https://github.com"&gt;Visit GitHub&lt;/a&gt;
+
+&lt;!-- 2. Relative Link (Files in your own project folder) --&gt;
+&lt;a href="chapter_2.html"&gt;Same Folder File&lt;/a&gt;
+&lt;a href="pages/about.html"&gt;Inside Subfolder&lt;/a&gt;
+&lt;a href="../index.html"&gt;One Folder Up&lt;/a&gt;
+
+&lt;!-- 3. Internal Bookmark Link (Same page jump via #id) --&gt;
+&lt;a href="#contact-section"&gt;Jump to Contact&lt;/a&gt;
+...
+&lt;section id="contact-section"&gt;
+  &lt;h2&gt;Contact Us&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">https://github.com</code> &rarr; <strong>Absolute URL</strong>; includes protocol (<code class="inline-code">https://</code>) + domain name for external sites.</li>
+                            <li><code class="inline-code">pages/about.html</code> &amp; <code class="inline-code">../index.html</code> &rarr; <strong>Relative Paths</strong>; <code class="inline-code">../</code> moves one folder up in your directory.</li>
+                            <li><code class="inline-code">href="#contact-section"</code> &rarr; The hash (<code class="inline-code">#</code>) tells the browser to scroll straight to the element having <code class="inline-code">id="contact-section"</code>!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Email, Phone &amp; Download Links</span>
+                    </h2>
+                    <p>HTML links aren't limited to web pages &mdash; using special URL schemes (<code class="inline-code">mailto:</code>, <code class="inline-code">tel:</code>) and the <code class="inline-code">download</code> attribute, links can trigger emails, phone calls, and file downloads:</p>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">EMAIL, PHONE &amp; DOWNLOAD LINKS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. Email Link --&gt;
+&lt;a href="mailto:support@codecloner.com?subject=HTML%20Help"&gt;
+  Send Email
+&lt;/a&gt;
+
+&lt;!-- 2. Phone Link --&gt;
+&lt;a href="tel:+919876543210"&gt;
+  Call Support
+&lt;/a&gt;
+
+&lt;!-- 3. Download Link --&gt;
+&lt;a href="html-notes.pdf" download="CodeCloner-Notes.pdf"&gt;
+  Download PDF Notes
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">mailto:support@codecloner.com</code> &rarr; Opens the user's email app pre-filled with recipient address (and optional <code class="inline-code">?subject=...</code>).</li>
+                            <li><code class="inline-code">tel:+919876543210</code> &rarr; Always include country code (<code class="inline-code">+91</code>) without spaces so mobile phones dial reliably.</li>
+                            <li><code class="inline-code">download="CodeCloner-Notes.pdf"</code> &rarr; <strong>Download Attribute</strong> tells the browser to save the file onto the device with that custom filename instead of opening it in a tab.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Action Links Output</span>
+                        </div>
+                        <div class="browser-body action-links-preview">
+                            <a href="mailto:support@codecloner.com" class="demo-chip-link">&#9993; Send Email</a>
+                            <a href="tel:+919876543210" class="demo-chip-link">&#9742; Call Support</a>
+                            <a href="#sec-05" class="demo-chip-link">&#11015; Download PDF Notes</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="4"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">Button Links &amp; Image Links</span>
+                    </h2>
+                    <p>You don't always want plain blue underlined text! In modern apps, links are often styled as clickable <strong>Buttons</strong> or wrapped around <strong>Images</strong>:</p>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">BUTTON LINK &amp; IMAGE LINK</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. Recommended: Style &lt;a&gt; as a Button --&gt;
+&lt;a href="chapter_1.html"
+   style="display: inline-block; background: #2563eb; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold;"&gt;
+  Start Learning &amp;rarr;
+&lt;/a&gt;
+
+&lt;!-- 2. Image Link (Clickable Image) --&gt;
+&lt;a href="https://codecloner.com"&gt;
+  &lt;img src="logo.png" alt="Go to CodeCloner Home"&gt;
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">text-decoration: none;</code> &rarr; Removes the default underline from the <code class="inline-code">&lt;a&gt;</code> tag so it looks like a clean button.</li>
+                            <li><code class="inline-code">display: inline-block;</code> &rarr; Allows <code class="inline-code">padding</code> to work cleanly around an inline <code class="inline-code">&lt;a&gt;</code> link.</li>
+                            <li><code class="inline-code">&lt;a&gt;&lt;img&gt;&lt;/a&gt;</code> &rarr; Nesting <code class="inline-code">&lt;img&gt;</code> inside <code class="inline-code">&lt;a&gt;</code> makes the entire image clickable (great for website logos!).</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Button Link Output</span>
+                        </div>
+                        <div class="browser-body">
+                            <a href="#sec-06" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px;">Start Learning &rarr;</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">Opening Links &amp; The target Attribute</span>
+                    </h2>
+                    <p>By default, clicking a link replaces your current page. Using the <code class="inline-code">target</code> attribute lets you control <strong>where</strong> the linked document opens &mdash; for example, opening external links in a <strong>brand new tab</strong>!</p>
+
+                    <!-- Figure 6.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_6/target_attribute_values-6.3.png" alt="HTML Target Attribute Values Comparison" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 6.3: Visual comparison of _self, _blank, _parent, and _top window/frame targets.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>target Value</th>
+                                    <th>Where Page Opens</th>
+                                    <th>When to Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">_self</code></td>
+                                    <td>Opens in the <strong>same tab / frame</strong> (Default)</td>
+                                    <td>Internal navigation between your own pages</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">_blank</code></td>
+                                    <td>Opens in a <strong>new browser tab</strong> (or window)</td>
+                                    <td>External sites, PDFs, or reference docs so users don't leave your site</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">_parent</code></td>
+                                    <td>Opens inside the <strong>immediate parent frame</strong></td>
+                                    <td>When a link is inside a nested <code class="inline-code">&lt;iframe&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">_top</code></td>
+                                    <td>Breaks out of all frames &amp; opens in <strong>full top window</strong></td>
+                                    <td>When exiting embedded <code class="inline-code">&lt;iframe&gt;</code> containers completely</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">OPEN IN NEW TAB SAFELY</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;a href="https://developer.mozilla.org"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+  Read MDN Docs
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">target="_blank"</code> &rarr; Opens the link in a fresh browser tab while keeping your site open in the old tab.</li>
+                            <li><code class="inline-code">rel="noopener noreferrer"</code> &rarr; Security attribute that prevents the newly opened external tab from accessing your page via <code class="inline-code">window.opener</code>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">HTML Link States (The LVHA Rule)</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">KEY IDEA &bull; OPENING DOORS &amp; TABS</span>
+                        <p>Just like traffic signals change color to tell drivers what's happening, links change appearance based on user interaction! By default, browsers show unvisited links in <strong>blue</strong>, visited links in <strong>purple</strong>, and active (being clicked) links in <strong>red</strong>. With CSS, you can customize all four states.</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>State Selector</th>
+                                    <th>When It Triggers</th>
+                                    <th>Default Browser Color</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">a:link</code></td>
+                                    <td>Normal, unvisited link</td>
+                                    <td><span class="badge-blue">Blue &amp; Underlined</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">a:visited</code></td>
+                                    <td>Link the user has already clicked before</td>
+                                    <td><span class="badge-purple">Purple &amp; Underlined</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">a:hover</code></td>
+                                    <td>When the mouse cursor rests over the link</td>
+                                    <td>Hand pointer appears</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">a:active</code></td>
+                                    <td>The exact moment the link is being clicked</td>
+                                    <td><span class="badge-orange">Red (Flash)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">CSS LINK STATES (LVHA ORDER)</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>/* Remember "LoVe HAte" (L-V-H-A) order! */
+a:link {
+  color: #2563eb;
+}
+a:visited {
+  color: #7c3aed;
+}
+a:hover {
+  color: #f97316;
+  text-decoration: underline;
+}
+a:active {
+  color: #dc2626;
+}</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><strong>LVHA Order:</strong> Always write <code class="inline-code">:hover</code> <em>after</em> <code class="inline-code">:link</code> and <code class="inline-code">:visited</code>, and <code class="inline-code">:active</code> <em>after</em> <code class="inline-code">:hover</code>, so styles never override each other wrongly!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Try Hovering &amp; Clicking Below!</span>
+                        </div>
+                        <div class="browser-body">
+                            <a href="#sec-08" class="demo-state-link">Hover or Press Me to Test Link States!</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Building a Navigation Menu Using Links</span>
+                    </h2>
+                    <p>Every website's top navbar is simply an unordered list (<code class="inline-code">&lt;ul&gt;</code>) of <code class="inline-code">&lt;a&gt;</code> links wrapped inside a semantic <code class="inline-code">&lt;nav&gt;</code> tag and styled horizontally with CSS!</p>
+
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">NAVBAR.HTML &bull; SEMANTIC NAVIGATION MENU</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;style&gt;
+  .navbar {
+    background: #0f172a;
+    padding: 12px 16px;
+  }
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .navbar a:hover {
+    color: #f97316;
+  }
+&lt;/style&gt;
+
+&lt;nav class="navbar"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="courses.html"&gt;Courses&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;nav class="navbar"&gt;</code> &rarr; Semantic container telling browsers &amp; screen readers this is the primary navigation bar.</li>
+                            <li><code class="inline-code">list-style: none; display: flex;</code> &rarr; Removes bullet points and arranges list items side-by-side horizontally!</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Navigation Menu Output</span>
+                        </div>
+                        <div class="browser-body" style="padding: 0;">
+                            <div class="demo-navbar">
+                                <a href="#sec-09">Home</a>
+                                <a href="#sec-09">Courses</a>
+                                <a href="#sec-09">About</a>
+                                <a href="#sec-09">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 10: Interactive Link Builder Lab -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Interactive HTML Link Builder Lab</span>
+                    </h2>
+                    <p>Pick a link type and options below to see the live clickable link and exact HTML code generated in real time:</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">INTERACTIVE LAB</span>
+                                <strong>Build &amp; Test Any HTML Link!</strong>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls" id="linkTypeBtns">
+                            <button type="button" class="pg-toggle active" data-ltype="external">External URL</button>
+                            <button type="button" class="pg-toggle" data-ltype="internal">Internal (#id)</button>
+                            <button type="button" class="pg-toggle" data-ltype="email">Email (mailto:)</button>
+                            <button type="button" class="pg-toggle" data-ltype="phone">Phone (tel:)</button>
+                            <button type="button" class="pg-toggle" data-ltype="download">Download PDF</button>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle" id="optBlankBtn" aria-pressed="false">
+                                <span class="pg-dot"></span> target="_blank"
+                            </button>
+                            <button type="button" class="pg-toggle" id="optButtonBtn" aria-pressed="false">
+                                <span class="pg-dot"></span> Style as Button
+                            </button>
+                        </div>
+
+                        <div class="pg-stage">
+                            <a href="https://google.com" id="liveLabLink" class="lab-preview-link" onclick="return false;">Visit Google</a>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="linkLabCode">&lt;a href="https://google.com"&gt;Visit Google&lt;/a&gt;</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">HTML Links Hierarchy Tree</span>
+                    </h2>
+                    <div class="info-box">
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            ANCHOR LINK ARCHITECTURE
+                        </h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Links Tree">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">&lt;a href="..."&gt;</span>
+                                    <span class="tree-role">Anchor Link Element</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-blue">Navigation Targets</span>
+                                            <span class="tree-role">External (https://), Relative (.html), Internal (#id)</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-teal">Action Schemes</span>
+                                            <span class="tree-role">Email (mailto:), Phone (tel:), File (download)</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">target Attribute</span>
+                                            <span class="tree-role">_self &bull; _blank &bull; _parent &bull; _top</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">CSS Link States</span>
+                                            <span class="tree-role">:link &rarr; :visited &rarr; :hover &rarr; :active</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12 -->
+                <section class="card reveal warning-card" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li>Forgetting <code class="inline-code">https://</code> in external links (e.g., <code class="inline-code">href="google.com"</code> searches for a local file named google.com and fails!).</li>
+                        <li>Writing vague link text like <em>"Click here"</em> instead of meaningful descriptive text.</li>
+                        <li>Using <code class="inline-code">target="_blank"</code> without adding <code class="inline-code">rel="noopener noreferrer"</code>.</li>
+                        <li>Writing <code class="inline-code">:hover</code> before <code class="inline-code">:visited</code> in CSS, breaking hover colors (always follow LVHA order!).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13 -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Write clear, descriptive link text (e.g., <strong>"Read Chapter 05 Notes"</strong> instead of <em>"Click here"</em>) for better SEO and screen readers.</li>
+                        <li>Use relative paths (<code class="inline-code">about.html</code>) for internal pages and full <code class="inline-code">https://</code> URLs for external websites.</li>
+                        <li>Always include <code class="inline-code">rel="noopener noreferrer"</code> whenever you open external links with <code class="inline-code">target="_blank"</code>.</li>
+                        <li>Build navigation menus semantically using <code class="inline-code">&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a&gt;</code>, and style <code class="inline-code">&lt;a&gt;</code> as a button rather than nesting <code class="inline-code">&lt;button&gt;</code> inside <code class="inline-code">&lt;a&gt;</code>.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Interactive Interview Q&A Accordion -->
+                <section class="card reveal" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-orange">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+                    <p>Tap any question card below to reveal or hide the answer:</p>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">What is the &lt;a&gt; tag and what does href stand for?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">&lt;a&gt;</code> is the <strong>Anchor tag</strong> used to create hyperlinks. <code class="inline-code">href</code> stands for <strong>Hypertext Reference</strong> and specifies the destination URL or resource.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">Difference between Absolute (External) and Relative URLs?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">An <strong>Absolute URL</strong> includes the full web address with protocol and domain (<code class="inline-code">https://google.com</code>), while a <strong>Relative URL</strong> points to a file relative to the current folder (<code class="inline-code">about.html</code> or <code class="inline-code">../index.html</code>).</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">Explain the 4 values of the target attribute.</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">_self</code> opens in the same tab (default), <code class="inline-code">_blank</code> opens in a new tab/window, <code class="inline-code">_parent</code> opens in the parent frame, and <code class="inline-code">_top</code> opens in the full top-level browser window.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">How do you create Email, Phone, Bookmark &amp; Download links?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Use <code class="inline-code">mailto:user@mail.com</code> for email, <code class="inline-code">tel:+91...</code> for phone, <code class="inline-code">#section-id</code> for same-page bookmark jump, and add the <code class="inline-code">download</code> attribute for file downloads.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">What are the 4 HTML link states and their CSS order?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The four states must be written in <strong>LVHA</strong> order: <code class="inline-code">:link</code> &rarr; <code class="inline-code">:visited</code> &rarr; <code class="inline-code">:hover</code> &rarr; <code class="inline-code">:active</code>.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q6</span>
+                                <span class="qa-question">Why should we add rel="noopener noreferrer" with target="_blank"?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">It improves security and privacy by preventing the new external tab from accessing or redirecting your original tab via <code class="inline-code">window.opener</code>.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15: Practice Exercises (Hands-On Lab) -->
+                <section class="card reveal exercises-section" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+                    <p>Build these real-world link pages in your code editor. Tap <strong>Mark Done</strong> after testing each exercise in your browser!</p>
+
+                    <div class="ex-progress-track">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">LEVEL 1 &bull; MULTI-PAGE SITE</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 1: 3-Page Connected Website</h3>
+                            <ul class="ex-tasks">
+                                <li>Create <code class="inline-code">home.html</code>, <code class="inline-code">about.html</code>, and <code class="inline-code">contact.html</code> in one folder.</li>
+                                <li>Connect all three pages using relative links (<code class="inline-code">href="about.html"</code>) plus one external GitHub link opening with <code class="inline-code">target="_blank"</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Put the same 3 relative links at the top of every page so you can click smoothly back and forth between Home, About, and Contact!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">LEVEL 2 &bull; BOOKMARK JUMP</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 2: Long Page with Internal Bookmarks</h3>
+                            <ul class="ex-tasks">
+                                <li>Create 3 tall sections with <code class="inline-code">id="part1"</code>, <code class="inline-code">id="part2"</code>, and <code class="inline-code">id="part3"</code>.</li>
+                                <li>Add jump links at the top (<code class="inline-code">href="#part3"</code>) and a <strong>Back to Top</strong> link at the bottom!</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Add <code class="inline-code">html { scroll-behavior: smooth; }</code> in CSS to make bookmark jumps animate smoothly!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">LEVEL 3 &bull; SPECIAL LINKS</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 3: Interactive Contact &amp; Download Card</h3>
+                            <ul class="ex-tasks">
+                                <li>Add an email link (<code class="inline-code">mailto:</code>), a phone link (<code class="inline-code">tel:</code>), and a file <code class="inline-code">download</code> link.</li>
+                                <li>Style one <code class="inline-code">&lt;a&gt;</code> tag as a bright colored Button Link.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Use <code class="inline-code">display: inline-block; padding: 10px 18px; text-decoration: none;</code> on your button link!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">LEVEL 4 &bull; NAVBAR + LVHA</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Exercise 4: Styled Navigation Bar with Link States</h3>
+                            <ul class="ex-tasks">
+                                <li>Build a horizontal navigation menu using <code class="inline-code">&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a&gt;</code>.</li>
+                                <li>Apply custom colors for all 4 link states (<code class="inline-code">:link</code>, <code class="inline-code">:visited</code>, <code class="inline-code">:hover</code>, <code class="inline-code">:active</code>) in LVHA order.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                Put <code class="inline-code">display: flex; list-style: none; gap: 16px;</code> on <code class="inline-code">nav ul</code> to turn the vertical list into a sleek horizontal navbar!
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 16: Interactive Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-accent">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 9 Revised</span>
+                    </div>
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;a&gt; &amp; href</strong> = anchor tag + link destination</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>External Link</strong> = full https:// URL</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Relative Link</strong> = local file path (about.html)</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Internal (#id)</strong> = jump within same page</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>mailto: / tel:</strong> = email &amp; phone call links</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>download</strong> = saves file directly to device</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r7">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>target="_blank"</strong> = new tab (+ rel="noopener")</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r8">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>LVHA States</strong> = :link :visited :hover :active</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r9">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Navbar</strong> = &lt;nav&gt; + &lt;ul&gt; + &lt;li&gt; + &lt;a&gt;</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 06: HTML Links</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
+        </footer>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Drawer Toggle
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Interactive HTML Link Builder Lab (Section 10)
+            const linkPresets = {
+                external: { href: 'https://google.com', label: 'Visit Google', extra: '' },
+                internal: { href: '#sec-01', label: 'Jump to Section 01', extra: '' },
+                email: { href: 'mailto:support@codecloner.com', label: 'Send Email', extra: '' },
+                phone: { href: 'tel:+919876543210', label: 'Call Support', extra: '' },
+                download: { href: 'html-notes.pdf', label: 'Download PDF Notes', extra: 'download' }
+            };
+            const labState = { type: 'external', blank: false, button: false };
+            const linkTypeBtns = Array.from(document.querySelectorAll('#linkTypeBtns .pg-toggle'));
+            const optBlankBtn = document.getElementById('optBlankBtn');
+            const optButtonBtn = document.getElementById('optButtonBtn');
+            const liveLabLink = document.getElementById('liveLabLink');
+            const linkLabCode = document.getElementById('linkLabCode');
+
+            function renderLinkLab() {
+                if (!liveLabLink || !linkLabCode) return;
+                const preset = linkPresets[labState.type] || linkPresets.external;
+                liveLabLink.textContent = preset.label;
+                liveLabLink.classList.toggle('is-btn-style', labState.button);
+
+                const attrs = [`href="${preset.href}"`];
+                if (preset.extra) attrs.push(preset.extra);
+                if (labState.blank) {
+                    attrs.push('target="_blank"');
+                    attrs.push('rel="noopener noreferrer"');
+                }
+                if (labState.button) {
+                    attrs.push('class="btn-link"');
+                }
+                const lt = '\x3C';
+                const gt = '\x3E';
+                linkLabCode.textContent = `${lt}a ${attrs.join(' ')}${gt}${preset.label}${lt}/a${gt}`;
+            }
+
+            linkTypeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    labState.type = btn.dataset.ltype || 'external';
+                    linkTypeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderLinkLab();
+                });
+            });
+
+            optBlankBtn?.addEventListener('click', () => {
+                labState.blank = !labState.blank;
+                optBlankBtn.classList.toggle('active', labState.blank);
+                optBlankBtn.setAttribute('aria-pressed', String(labState.blank));
+                renderLinkLab();
+            });
+
+            optButtonBtn?.addEventListener('click', () => {
+                labState.button = !labState.button;
+                optButtonBtn.classList.toggle('active', labState.button);
+                optButtonBtn.setAttribute('aria-pressed', String(labState.button));
+                renderLinkLab();
+            });
+            renderLinkLab();
+
+            // 6. Interview Q&A Accordion (Section 14)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 7. Practice Exercises Tracking & Hints (Section 15)
+            const EX_STORAGE_KEY = 'codecloner_ch06_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 8. Interactive Quick Revision Checklist (Section 16)
+            const REV_STORAGE_KEY = 'codecloner_ch06_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

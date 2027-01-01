@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 09: HTML Audio</title>
+    <link rel="stylesheet" href="chapter_9.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 09 &bull; HTML Audio</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 09</span>
+                <h3>HTML Audio &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> What is HTML Audio &amp; Use Cases</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Syntax &amp; First Basic Example</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Interactive Audio Player Demo</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Audio Attributes (controls, loop...)</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Supported Audio Formats</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Audio File Paths (./, ../, URL)</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Multiple Sources &amp; Fallback</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> HTML Audio &amp; CSS Styling</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> HTML Audio Using JavaScript</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Interactive Attribute Lab</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> HTML Audio Hierarchy Tree</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 09</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 09</p>
+            <h1>HTML Audio</h1>
+            <p class="subtitle">Complete Interactive Guide &mdash; &lt;audio&gt; Syntax, Use Cases, Controls, Autoplay, Loop, Muted, Preload, Crossorigin, Supported Formats, File Paths, Multiple Sources + Fallback, Styling Audio Players with CSS, JavaScript Audio Control &amp; Interview Q&amp;A</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    16 Detailed Sections
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Interactive Sound + Lab
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Tasks + Revision
+                </span>
+            </div>
+        </header>
+
+        <!-- Quick Sticky Nav Strip (Mobile & Tablet) -->
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 Syntax</a>
+            <a href="#sec-03" class="q-chip">03 Live Player</a>
+            <a href="#sec-04" class="q-chip">04 Attributes</a>
+            <a href="#sec-05" class="q-chip">05 Formats</a>
+            <a href="#sec-06" class="q-chip">06 File Paths</a>
+            <a href="#sec-07" class="q-chip">07 Sources &amp; Fallback</a>
+            <a href="#sec-08" class="q-chip">08 CSS &amp; Audio</a>
+            <a href="#sec-09" class="q-chip">09 JS Control</a>
+            <a href="#sec-10" class="q-chip">10 Live Lab</a>
+            <a href="#sec-11" class="q-chip">11 Tree</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Practices</a>
+            <a href="#sec-14" class="q-chip">14 Q&amp;A</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
+        </nav>
+
+        <div class="workspace-shell">
+
+            <!-- Sticky Sidebar (Laptop / Desktop Only) -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Contents</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> What is HTML Audio?</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Syntax &amp; First Example</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Interactive Audio Player</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Audio Attributes Guide</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Supported Audio Formats</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Audio File Paths</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Multiple Sources &amp; Fallback</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> HTML Audio &amp; CSS Styling</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> HTML Audio Using JS</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Interactive Attribute Lab</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Audio Hierarchy Tree</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Questions</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Reading Content -->
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">What is HTML Audio &amp; Use Cases?</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; BUILT-IN SOUND PLAYER</span>
+                        <p>Before HTML5, websites needed third-party plugins like Adobe Flash just to play a single song! Today, HTML5 gives browsers a native <code class="inline-code">&lt;audio&gt;</code> element &mdash; meaning any mobile phone or laptop browser can play music, podcasts, and sound effects directly without external plugins.</p>
+                    </div>
+
+                    <p><strong>Definition:</strong> The HTML <code class="inline-code">&lt;audio&gt;</code> element embeds sound content directly into a webpage. It is a paired tag (<code class="inline-code">&lt;audio&gt;...&lt;/audio&gt;</code>) that can render built-in browser playback buttons (Play/Pause, timeline scrubber, volume slider, download) or be driven invisibly via JavaScript.</p>
+
+                    <h3 class="sub-heading">Real-World Use Cases of HTML Audio</h3>
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                            </span>
+                            <span><strong>Music Streaming &amp; Podcasts:</strong> Playing songs, audiobooks, radio streams, or podcast episodes directly in browsers.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            </span>
+                            <span><strong>E-Learning &amp; Voice Notes:</strong> Language pronunciation clips, quiz feedback chimes, and audio lecture summaries.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-green" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </span>
+                            <span><strong>Games &amp; App Alerts:</strong> Notification dings, button click sounds, or background music effects in browser games.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Figure 9.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_9/html5_audio_controls-9.1.png" alt="Figure 9.1: HTML5 Audio Native Player Controls and Architecture" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 9.1: Components of the native HTML5 &lt;audio&gt; player (Play/Pause, timeline, timer, volume).</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio Syntax &amp; First Basic Example</span>
+                    </h2>
+                    <p>You can embed an audio file in two simple ways: using a direct <code class="inline-code">src</code> attribute on <code class="inline-code">&lt;audio&gt;</code>, or nesting a <code class="inline-code">&lt;source&gt;</code> tag inside <code class="inline-code">&lt;audio&gt;</code>.</p>
+
+                    <h3 class="sub-heading">General Syntax</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">HTML AUDIO SYNTAX</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- Method A: Direct src attribute --&gt;
+&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;
+
+&lt;!-- Method B: Standard &lt;source&gt; child pattern --&gt;
+&lt;audio controls&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  Your browser does not support HTML audio.
+&lt;/audio&gt;</code></pre>
+                    </div>
+
+                    <div class="element-anatomy-visual" aria-label="Audio tag anatomy">
+                        <div class="eav-part eav-open">
+                            <small>Audio Tag</small>
+                            <code>&lt;audio</code>
+                        </div>
+                        <div class="eav-part eav-total">
+                            <small>Shows Player UI</small>
+                            <code>controls</code>
+                        </div>
+                        <div class="eav-part eav-content">
+                            <small>File + MIME</small>
+                            <code>&lt;source src="song.mp3" type="audio/mpeg"&gt;</code>
+                        </div>
+                        <div class="eav-part eav-close">
+                            <small>Closing Tag</small>
+                            <code>&lt;/audio&gt;</code>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">First Working Webpage Example</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">INDEX.HTML &bull; FIRST AUDIO PLAYER</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;h3&gt;Listen to Chapter Intro&lt;/h3&gt;
+&lt;audio controls&gt;
+  &lt;source src="intro-track.mp3" type="audio/mpeg"&gt;
+  Sorry, your browser cannot play this audio file.
+&lt;/audio&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;audio&gt; ... &lt;/audio&gt;</code> &rarr; Creates the audio container element.</li>
+                            <li><code class="inline-code">controls</code> &rarr; Boolean attribute that displays Play/Pause, timeline scrubber, timer, and volume slider. Without <code class="inline-code">controls</code>, the player stays completely hidden!</li>
+                            <li><code class="inline-code">&lt;source src="intro-track.mp3" type="audio/mpeg"&gt;</code> &rarr; Points to the audio file and tells the browser its MIME format so it checks compatibility instantly.</li>
+                            <li>Fallback text (<code class="inline-code">Sorry, your browser...</code>) &rarr; Shown only if an ancient browser does not understand <code class="inline-code">&lt;audio&gt;</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Output Preview &bull; Native &lt;audio controls&gt; UI</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="audio-widget-shell">
+                                <button type="button" class="audio-play-btn" id="basicPlayBtn" aria-label="Play sample chime">&#9654;</button>
+                                <div class="audio-track-bar"><div class="audio-track-fill" id="basicTrackFill" style="width:0%;"></div></div>
+                                <span class="audio-time" id="basicTimeLabel">0:00 / 0:04</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">Interactive Audio Example (Real Browser Sound)</span>
+                    </h2>
+                    <p>Tap <strong>Play Sound</strong> below to test real interactive audio controls in your browser (Play/Pause, Mute, Volume Slider, and Loop toggle powered by the browser&rsquo;s Web Audio engine):</p>
+
+                    <div class="interactive-audio-panel">
+                        <div class="audio-meta-row">
+                            <strong>Demo Track: Synthesized Learning Chime</strong>
+                            <span class="audio-status-chip" id="demoAudioStatus">Ready &bull; Tap Play</span>
+                        </div>
+                        <div class="audio-widget-shell styled-card" style="max-width:100%;margin:0;">
+                            <button type="button" class="audio-play-btn" id="interactivePlayBtn" aria-label="Play interactive demo">&#9654;</button>
+                            <div class="audio-track-bar"><div class="audio-track-fill" id="interactiveFill" style="width:0%;"></div></div>
+                            <span class="audio-time" id="interactiveTime">0:00 / 0:06</span>
+                        </div>
+                        <div class="audio-controls-row">
+                            <button type="button" class="audio-ctrl-pill" id="demoMuteBtn" aria-pressed="false">Mute: OFF</button>
+                            <button type="button" class="audio-ctrl-pill" id="demoLoopBtn" aria-pressed="false">Loop: OFF</button>
+                            <label class="audio-vol-label">
+                                Volume:
+                                <input type="range" id="demoVolumeRange" min="0" max="100" value="70">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio Attributes (controls, autoplay, loop, muted, preload, src, crossorigin)</span>
+                    </h2>
+                    <p>You can customize playback behavior directly through HTML attributes on the <code class="inline-code">&lt;audio&gt;</code> opening tag:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Type / Values</th>
+                                    <th>Purpose &amp; Browser Behavior</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">controls</code></td>
+                                    <td>Boolean (no value needed)</td>
+                                    <td>Displays Play/Pause, timeline progress bar, volume, and menu</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">autoplay</code></td>
+                                    <td>Boolean</td>
+                                    <td>Starts playing as soon as ready (Chrome/Safari block unmuted autoplay until user interacts!)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">loop</code></td>
+                                    <td>Boolean</td>
+                                    <td>Automatically restarts the track from 0:00 whenever it finishes</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">muted</code></td>
+                                    <td>Boolean</td>
+                                    <td>Loads the audio with volume silenced initially (needed alongside <code class="inline-code">autoplay</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">preload</code></td>
+                                    <td><code class="inline-code">none</code> | <code class="inline-code">metadata</code> | <code class="inline-code">auto</code></td>
+                                    <td><code class="inline-code">none</code> = save mobile data; <code class="inline-code">metadata</code> = load duration/info only; <code class="inline-code">auto</code> = preload audio file</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">src</code></td>
+                                    <td>File path / URL</td>
+                                    <td>Sets a single audio URL directly on <code class="inline-code">&lt;audio&gt;</code> instead of <code class="inline-code">&lt;source&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">crossorigin</code></td>
+                                    <td><code class="inline-code">anonymous</code> | <code class="inline-code">use-credentials</code></td>
+                                    <td>Enables CORS requests when loading audio files from another domain (needed for JS Web Audio analysis)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">COMBINED ATTRIBUTES EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;audio controls autoplay muted loop preload="metadata" crossorigin="anonymous" src="https://cdn.example.com/ambient.mp3"&gt;
+&lt;/audio&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; ATTRIBUTE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">autoplay muted</code> &rarr; Modern browsers block noisy auto-playing sites; pairing <code class="inline-code">muted</code> allows muted autoplay legally.</li>
+                            <li><code class="inline-code">preload="metadata"</code> &rarr; Downloads only track duration &amp; metadata on page load, saving bandwidth until the user presses Play.</li>
+                            <li><code class="inline-code">crossorigin="anonymous"</code> &rarr; Requests audio from <code class="inline-code">cdn.example.com</code> cleanly without sending cookies.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Supported HTML Audio Formats &amp; MIME Types</span>
+                    </h2>
+                    <p>Browsers support different compressed and uncompressed sound formats. Always specify the exact <strong>MIME type</strong> inside <code class="inline-code">&lt;source type="..."&gt;</code>:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Format</th>
+                                    <th>Extension</th>
+                                    <th>MIME type Value</th>
+                                    <th>Browser Support &amp; Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-green">MP3</span></td>
+                                    <td><code class="inline-code">.mp3</code></td>
+                                    <td><code class="inline-code">audio/mpeg</code></td>
+                                    <td>100% supported across Chrome, Safari, Edge, Firefox, Android &amp; iOS (best default)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-blue">OGG (Vorbis)</span></td>
+                                    <td><code class="inline-code">.ogg</code></td>
+                                    <td><code class="inline-code">audio/ogg</code></td>
+                                    <td>Open-source &amp; small; Chrome/Firefox/Edge (limited on Safari/iOS)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">WAV</span></td>
+                                    <td><code class="inline-code">.wav</code></td>
+                                    <td><code class="inline-code">audio/wav</code></td>
+                                    <td>Uncompressed studio quality, large file size; great for short sound effects</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">AAC / M4A</span></td>
+                                    <td><code class="inline-code">.m4a</code> / <code class="inline-code">.aac</code></td>
+                                    <td><code class="inline-code">audio/mp4</code></td>
+                                    <td>Better quality than MP3 at the same bitrate; widely supported on Apple &amp; modern browsers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">Audio File Paths (Same, Subfolder, Parent &amp; External)</span>
+                    </h2>
+                    <p>If your audio player shows <code class="inline-code">0:00 / 0:00</code> and refuses to play, 90% of the time the <code class="inline-code">src</code> path is wrong! Here are all four file path patterns:</p>
+
+                    <!-- Figure 9.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_9/audio_file_paths-9.2.png" alt="Figure 9.2: Audio File Paths — Same Folder, Subfolder, Parent (../) and External URL" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 9.2: Visual directory map showing relative and external audio file paths.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">ALL 4 AUDIO FILE PATH EXAMPLES</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. Same folder as index.html --&gt;
+&lt;audio controls src="beat.mp3"&gt;&lt;/audio&gt;
+
+&lt;!-- 2. Inside a subfolder (audio/ folder) --&gt;
+&lt;audio controls src="audio/beat.mp3"&gt;&lt;/audio&gt;
+
+&lt;!-- 3. One folder UP (parent folder via ../) --&gt;
+&lt;audio controls src="../sounds/beat.mp3"&gt;&lt;/audio&gt;
+
+&lt;!-- 4. External CDN / website URL --&gt;
+&lt;audio controls src="https://example.com/media/beat.mp3"&gt;&lt;/audio&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; PATH EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">beat.mp3</code> &rarr; Looks directly beside your current <code class="inline-code">.html</code> file.</li>
+                            <li><code class="inline-code">audio/beat.mp3</code> &rarr; Goes <em>into</em> the <code class="inline-code">audio</code> folder and loads <code class="inline-code">beat.mp3</code>.</li>
+                            <li><code class="inline-code">../sounds/beat.mp3</code> &rarr; <code class="inline-code">../</code> steps <strong>one directory level up</strong> to the parent folder, then enters <code class="inline-code">sounds/</code>.</li>
+                            <li><code class="inline-code">https://example.com/media/beat.mp3</code> &rarr; Streams an audio track hosted on an external server or CDN.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio with Multiple Sources &amp; Fallback</span>
+                    </h2>
+                    <p>To ensure 100% playback reliability across different devices and older browsers, list multiple <code class="inline-code">&lt;source&gt;</code> files inside <code class="inline-code">&lt;audio&gt;</code> along with a friendly fallback message and download link.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">MULTIPLE SOURCES + FALLBACK EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;audio controls&gt;
+  &lt;source src="podcast.ogg" type="audio/ogg"&gt;
+  &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+  &lt;source src="podcast.wav" type="audio/wav"&gt;
+  &lt;p&gt;
+    Your browser does not support HTML5 audio.
+    &lt;a href="podcast.mp3" download&gt;Download MP3 Episode&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/audio&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; HOW BROWSER CHOOSES</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li>The browser reads <code class="inline-code">&lt;source&gt;</code> tags <strong>top-to-bottom</strong> and picks the <em>first format it supports</em> (for example, Firefox uses <code class="inline-code">.ogg</code>, Safari skips <code class="inline-code">.ogg</code> and picks <code class="inline-code">.mp3</code>).</li>
+                            <li>Everything after the <code class="inline-code">&lt;source&gt;</code> tags (such as the <code class="inline-code">&lt;a href="podcast.mp3" download&gt;</code> link) acts as fallback content if <code class="inline-code">&lt;audio&gt;</code> is completely unsupported.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio &amp; CSS (Styling vs Adding Audio)</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">IMPORTANT CLARIFICATION &bull; CAN CSS ADD AUDIO?</span>
+                        <p>Unlike images (<code class="inline-code">background-image: url(...)</code>), <strong>CSS alone cannot load or play audio files</strong> &mdash; CSS is strictly for visual styling! Instead, we add audio using HTML (<code class="inline-code">&lt;audio&gt;</code>) or JavaScript, and then use <strong>CSS</strong> to size, center, color, and design the player card.</p>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">STYLING AUDIO CONTAINER WITH CSS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;style&gt;
+  .podcast-card {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px;
+    border-radius: 14px;
+    max-width: 420px;
+  }
+  .podcast-card audio {
+    width: 100%;
+    border-radius: 99px;
+    margin-top: 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="podcast-card"&gt;
+  &lt;strong&gt;Episode 01: HTML Audio Guide&lt;/strong&gt;
+  &lt;audio controls src="episode1.mp3"&gt;&lt;/audio&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CSS STYLING EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">width: 100%;</code> on <code class="inline-code">audio</code> &rarr; Makes the player span the card cleanly on both mobile phones and laptops.</li>
+                            <li><code class="inline-code">filter: invert(1);</code> (optional trick) &rarr; Turns the light default Chrome audio bar dark-themed when placed on dark cards, or build your own buttons + JavaScript!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio Using JavaScript (Custom Players &amp; SFX)</span>
+                    </h2>
+                    <p>With JavaScript, you can trigger sound effects on button clicks using <code class="inline-code">new Audio()</code>, or control an existing <code class="inline-code">&lt;audio id="player"&gt;</code> element dynamically via <code class="inline-code">.play()</code>, <code class="inline-code">.pause()</code>, <code class="inline-code">.volume</code>, and <code class="inline-code">.playbackRate</code>.</p>
+
+                    <!-- Figure 9.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_9/javascript_audio_api-9.3.png" alt="Figure 9.3: JavaScript Audio API — Play, Pause, Volume and currentTime" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 9.3: Controlling HTML audio playback states and events through the DOM Audio API.</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">CONTROLLING AUDIO WITH JAVASCRIPT</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;audio id="mySong" src="track.mp3"&gt;&lt;/audio&gt;
+&lt;button onclick="playSong()"&gt;Play&lt;/button&gt;
+&lt;button onclick="pauseSong()"&gt;Pause&lt;/button&gt;
+
+&lt;script&gt;
+  const song = document.getElementById("mySong");
+  function playSong() {
+    song.volume = 0.8;        // 80% volume (0.0 to 1.0)
+    song.play();              // Starts playback
+  }
+  function pauseSong() {
+    song.pause();             // Pauses playback
+  }
+&lt;/script&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; JAVASCRIPT AUDIO EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">song.play()</code> &amp; <code class="inline-code">song.pause()</code> &rarr; Start and pause audio cleanly in response to user clicks.</li>
+                            <li><code class="inline-code">song.volume = 0.8</code> &rarr; Accepts values between <code class="inline-code">0.0</code> (silent) and <code class="inline-code">1.0</code> (100% loud).</li>
+                            <li><code class="inline-code">new Audio("click.mp3").play()</code> &rarr; Quick one-liner in JS to play a sound effect without writing an <code class="inline-code">&lt;audio&gt;</code> tag in HTML!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 10: Interactive Audio Attribute Lab -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-accent">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">Interactive &lt;audio&gt; Attribute Builder Lab</span>
+                    </h2>
+                    <p>Toggle <code class="inline-code">controls</code>, <code class="inline-code">autoplay</code>, <code class="inline-code">muted</code>, <code class="inline-code">loop</code>, and <code class="inline-code">preload</code> below to see how the HTML tag and player visibility change:</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">LIVE LAB</span>
+                                <strong>Build Your &lt;audio&gt; Tag!</strong>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle active" id="optControlsBtn" aria-pressed="true"><span class="pg-dot"></span>controls</button>
+                            <button type="button" class="pg-toggle" id="optAutoplayBtn" aria-pressed="false"><span class="pg-dot"></span>autoplay</button>
+                            <button type="button" class="pg-toggle" id="optMutedBtn" aria-pressed="false"><span class="pg-dot"></span>muted</button>
+                            <button type="button" class="pg-toggle" id="optLoopBtn" aria-pressed="false"><span class="pg-dot"></span>loop</button>
+                        </div>
+
+                        <div class="pg-controls" id="preloadBtns">
+                            <button type="button" class="pg-toggle active" data-preload="metadata">preload="metadata"</button>
+                            <button type="button" class="pg-toggle" data-preload="none">preload="none"</button>
+                            <button type="button" class="pg-toggle" data-preload="auto">preload="auto"</button>
+                        </div>
+
+                        <div class="pg-stage" id="audioLabStage">
+                            <div class="audio-widget-shell" id="labPlayerBar">
+                                <button type="button" class="audio-play-btn" aria-label="Sample player icon">&#9654;</button>
+                                <div class="audio-track-bar"><div class="audio-track-fill"></div></div>
+                                <span class="audio-time">0:42 / 2:15</span>
+                            </div>
+                            <p id="labHiddenNote" style="display:none;margin:0;color:#b91c1c;font-weight:700;font-size:13.5px;">Audio player UI is hidden because the <code>controls</code> attribute is OFF!</p>
+                            <div class="lab-badge-strip" id="labStatePills"></div>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="audioLabCode"></code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 11: Hierarchy Tree -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">HTML Audio Hierarchy Tree</span>
+                    </h2>
+                    <div class="info-box">
+                        <h3>HTML AUDIO STRUCTURE &amp; FALLBACK TREE</h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Audio Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">&lt;audio&gt;</span>
+                                    <span class="tree-role">Attributes: controls, autoplay, loop, muted, preload, src, crossorigin</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-blue">&lt;source&gt; (Primary)</span>
+                                            <span class="tree-role">src="track.ogg" type="audio/ogg"</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;source&gt; (Backup)</span>
+                                            <span class="tree-role">src="track.mp3" type="audio/mpeg"</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">Fallback Content</span>
+                                            <span class="tree-role">Text + Download Link if HTML5 audio unsupported</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Common Mistakes -->
+                <section class="card reveal warning-card" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Forgetting the <code class="inline-code">controls</code> attribute:</strong> Without <code class="inline-code">controls</code>, users see a completely blank space and cannot play or pause!</li>
+                        <li><strong>Expecting unmuted <code class="inline-code">autoplay</code> to work everywhere:</strong> Modern browsers block sound from auto-playing on page load unless <code class="inline-code">muted</code> is added or the user clicks first.</li>
+                        <li><strong>Using <code class="inline-code">type="audio/mp3"</code> instead of <code class="inline-code">type="audio/mpeg"</code>:</strong> The official MIME type for MP3 files is <code class="inline-code">audio/mpeg</code>.</li>
+                        <li><strong>Forgetting to close <code class="inline-code">&lt;/audio&gt;</code>:</strong> Unlike <code class="inline-code">&lt;img&gt;</code>, <code class="inline-code">&lt;audio&gt;</code> is a paired tag and always requires a closing <code class="inline-code">&lt;/audio&gt;</code> tag.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13: Best Practices -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always include an <code class="inline-code">.mp3</code> (<code class="inline-code">audio/mpeg</code>) source for universal mobile &amp; desktop browser support.</li>
+                        <li>Set <code class="inline-code">preload="metadata"</code> or <code class="inline-code">preload="none"</code> on pages with multiple podcasts so users don&rsquo;t waste mobile data.</li>
+                        <li>Provide clean fallback text and a download link inside <code class="inline-code">&lt;audio&gt;...&lt;/audio&gt;</code>.</li>
+                        <li>Pair <code class="inline-code">autoplay</code> with <code class="inline-code">muted</code> or let users start sound cleanly via a visible Play button.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Common Interview Questions -->
+                <section class="card reveal" id="sec-14">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>14</span>
+                            </span>
+                            <span class="sec-title-text">Common Interview Questions</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">Why does &lt;audio&gt; support multiple &lt;source&gt; tags inside it?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Different browsers support different audio codecs. Providing multiple <code class="inline-code">&lt;source&gt;</code> options (e.g., OGG and MP3) lets the browser pick the first format it can play reliably.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">Why doesn't &lt;audio autoplay&gt; play sound automatically in Chrome?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Modern browser autoplay policies block unmuted sound on page load to protect user experience. Adding <code class="inline-code">muted</code> or triggering <code class="inline-code">.play()</code> from a user click resolves this.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">What are the three values of the preload attribute?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">none</code> (downloads nothing until Play is clicked), <code class="inline-code">metadata</code> (downloads track duration/info only), and <code class="inline-code">auto</code> (lets the browser buffer the whole file immediately).</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">What is the difference between ../audio/song.mp3 and audio/song.mp3?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">audio/song.mp3</code> looks inside a subfolder named <code class="inline-code">audio</code> inside the current folder, whereas <code class="inline-code">../audio/song.mp3</code> steps one level up to the parent directory first.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">Can CSS add sound directly to a webpage?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">No. CSS styles the layout and appearance of the <code class="inline-code">&lt;audio&gt;</code> player or custom controls, while HTML (<code class="inline-code">&lt;audio&gt;</code>) or JavaScript (<code class="inline-code">new Audio()</code>) actually loads and plays the sound.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 15: Practice Exercises -->
+                <section class="card reveal exercises-section" id="sec-15">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>15</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+
+                    <div class="ex-progress-track" aria-hidden="true">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">TASK 1 &bull; BEGINNER</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Multi-Format Podcast Player</h3>
+                            <ul class="ex-tasks">
+                                <li>Create an <code class="inline-code">&lt;audio&gt;</code> element with <code class="inline-code">controls</code> and <code class="inline-code">preload="metadata"</code>.</li>
+                                <li>Add both <code class="inline-code">.ogg</code> and <code class="inline-code">.mp3</code> <code class="inline-code">&lt;source&gt;</code> tags plus a fallback download link.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Use <code class="inline-code">type="audio/ogg"</code> for OGG and <code class="inline-code">type="audio/mpeg"</code> for MP3 inside <code class="inline-code">&lt;audio&gt;</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">TASK 2 &bull; PATHS &amp; ATTRIBUTES</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Background Loop Track</h3>
+                            <ul class="ex-tasks">
+                                <li>Load <code class="inline-code">../media/ambient.mp3</code> from the parent folder.</li>
+                                <li>Add <code class="inline-code">controls</code>, <code class="inline-code">loop</code>, and <code class="inline-code">muted</code> attributes.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Write <code class="inline-code">&lt;audio controls loop muted src="../media/ambient.mp3"&gt;&lt;/audio&gt;</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">TASK 3 &bull; CSS DESIGN</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Styled Podcast Card</h3>
+                            <ul class="ex-tasks">
+                                <li>Wrap your <code class="inline-code">&lt;audio&gt;</code> tag inside a styled <code class="inline-code">&lt;div&gt;</code> card with padding and rounded corners.</li>
+                                <li>Set <code class="inline-code">width: 100%;</code> on the <code class="inline-code">&lt;audio&gt;</code> element so it fits mobile screens smoothly.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Apply <code class="inline-code">audio { width: 100%; border-radius: 99px; }</code> inside your card stylesheet.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">TASK 4 &bull; JAVASCRIPT</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Custom Play / Pause JS Buttons</h3>
+                            <ul class="ex-tasks">
+                                <li>Create an <code class="inline-code">&lt;audio id="sfx"&gt;</code> element and two HTML buttons: Play and Pause.</li>
+                                <li>Use JS <code class="inline-code">.play()</code>, <code class="inline-code">.pause()</code>, and set <code class="inline-code">.volume = 0.5</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Show Hint</span>
+                            </button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Select via <code class="inline-code">document.getElementById('sfx')</code> then call <code class="inline-code">el.volume = 0.5; el.play();</code>.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 16: Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-amber">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                    </div>
+
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>controls</strong> displays the browser audio UI</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>autoplay + muted</strong> avoids browser blocks</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>audio/mpeg (.mp3)</strong> works everywhere</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>../</strong> accesses parent folder audio files</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>CSS styles</strong> players; JS calls <strong>.play()</strong></span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>Multiple &lt;source&gt;</strong> + fallback ensures support</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 09: HTML Audio</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
+        </footer>
+
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Topics Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Web Audio Synth Helpers (Zero external MP3 dependency)
+            function playToneSequence(notes, volLevel) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const master = ctx.createGain();
+                master.gain.value = volLevel;
+                master.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const env = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    const t = now + idx * 0.22;
+                    env.gain.setValueAtTime(0.001, t);
+                    env.gain.exponentialRampToValueAtTime(0.35, t + 0.04);
+                    env.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+                    osc.connect(env);
+                    env.connect(master);
+                    osc.start(t);
+                    osc.stop(t + 0.22);
+                });
+            }
+
+            // Section 02 mini player demo
+            const basicPlayBtn = document.getElementById('basicPlayBtn');
+            const basicTrackFill = document.getElementById('basicTrackFill');
+            const basicTimeLabel = document.getElementById('basicTimeLabel');
+            let basicTimer = null;
+
+            basicPlayBtn?.addEventListener('click', () => {
+                if (basicTimer) return;
+                playToneSequence([523.25, 659.25, 783.99, 1046.5], 0.45);
+                let sec = 0;
+                if (basicPlayBtn) basicPlayBtn.textContent = '||';
+                basicTimer = setInterval(() => {
+                    sec++;
+                    if (basicTrackFill) basicTrackFill.style.width = (sec * 25) + '%';
+                    if (basicTimeLabel) basicTimeLabel.textContent = `0:0${sec} / 0:04`;
+                    if (sec >= 4) {
+                        clearInterval(basicTimer);
+                        basicTimer = null;
+                        if (basicPlayBtn) basicPlayBtn.innerHTML = '&#9654;';
+                        if (basicTrackFill) basicTrackFill.style.width = '0%';
+                        if (basicTimeLabel) basicTimeLabel.textContent = '0:00 / 0:04';
+                    }
+                }, 700);
+            });
+
+            // Section 03 Interactive Audio Player Demo
+            const interactivePlayBtn = document.getElementById('interactivePlayBtn');
+            const interactiveFill = document.getElementById('interactiveFill');
+            const interactiveTime = document.getElementById('interactiveTime');
+            const demoAudioStatus = document.getElementById('demoAudioStatus');
+            const demoMuteBtn = document.getElementById('demoMuteBtn');
+            const demoLoopBtn = document.getElementById('demoLoopBtn');
+            const demoVolumeRange = document.getElementById('demoVolumeRange');
+
+            const playerDemo = { playing: false, muted: false, loop: false, vol: 0.7, step: 0, timer: null };
+
+            function stopInteractiveDemo(resetStep) {
+                if (playerDemo.timer) {
+                    clearInterval(playerDemo.timer);
+                    playerDemo.timer = null;
+                }
+                playerDemo.playing = false;
+                if (resetStep) {
+                    playerDemo.step = 0;
+                    if (interactiveFill) interactiveFill.style.width = '0%';
+                    if (interactiveTime) interactiveTime.textContent = '0:00 / 0:06';
+                }
+                if (interactivePlayBtn) interactivePlayBtn.innerHTML = '&#9654;';
+                if (demoAudioStatus) demoAudioStatus.textContent = 'Paused';
+            }
+
+            interactivePlayBtn?.addEventListener('click', () => {
+                if (playerDemo.playing) {
+                    stopInteractiveDemo(false);
+                    return;
+                }
+                playerDemo.playing = true;
+                if (interactivePlayBtn) interactivePlayBtn.textContent = '||';
+                if (demoAudioStatus) demoAudioStatus.textContent = playerDemo.muted ? 'Playing (Muted)' : 'Playing Audio...';
+                if (!playerDemo.muted) {
+                    playToneSequence([440, 554.37, 659.25, 880, 659.25, 880], playerDemo.vol);
+                }
+                playerDemo.timer = setInterval(() => {
+                    playerDemo.step++;
+                    if (playerDemo.step > 6) {
+                        if (playerDemo.loop) {
+                            playerDemo.step = 1;
+                            if (!playerDemo.muted) {
+                                playToneSequence([440, 554.37, 659.25, 880], playerDemo.vol);
+                            }
+                        } else {
+                            stopInteractiveDemo(true);
+                            if (demoAudioStatus) demoAudioStatus.textContent = 'Finished &bull; Ready';
+                            return;
+                        }
+                    }
+                    if (interactiveFill) interactiveFill.style.width = Math.round((playerDemo.step / 6) * 100) + '%';
+                    if (interactiveTime) interactiveTime.textContent = `0:0${playerDemo.step} / 0:06`;
+                }, 900);
+            });
+
+            demoMuteBtn?.addEventListener('click', () => {
+                playerDemo.muted = !playerDemo.muted;
+                demoMuteBtn.classList.toggle('is-on', playerDemo.muted);
+                demoMuteBtn.setAttribute('aria-pressed', String(playerDemo.muted));
+                demoMuteBtn.textContent = playerDemo.muted ? 'Mute: ON' : 'Mute: OFF';
+                if (playerDemo.playing && demoAudioStatus) {
+                    demoAudioStatus.textContent = playerDemo.muted ? 'Playing (Muted)' : 'Playing Audio...';
+                }
+            });
+
+            demoLoopBtn?.addEventListener('click', () => {
+                playerDemo.loop = !playerDemo.loop;
+                demoLoopBtn.classList.toggle('is-on', playerDemo.loop);
+                demoLoopBtn.setAttribute('aria-pressed', String(playerDemo.loop));
+                demoLoopBtn.textContent = playerDemo.loop ? 'Loop: ON' : 'Loop: OFF';
+            });
+
+            demoVolumeRange?.addEventListener('input', () => {
+                playerDemo.vol = Number(demoVolumeRange.value) / 100;
+            });
+
+            // 6. Interactive Audio Attribute Builder Lab (Section 10)
+            const labAudio = { controls: true, autoplay: false, muted: false, loop: false, preload: 'metadata' };
+            const optControlsBtn = document.getElementById('optControlsBtn');
+            const optAutoplayBtn = document.getElementById('optAutoplayBtn');
+            const optMutedBtn = document.getElementById('optMutedBtn');
+            const optLoopBtn = document.getElementById('optLoopBtn');
+            const preloadBtns = Array.from(document.querySelectorAll('#preloadBtns .pg-toggle'));
+            const labPlayerBar = document.getElementById('labPlayerBar');
+            const labHiddenNote = document.getElementById('labHiddenNote');
+            const labStatePills = document.getElementById('labStatePills');
+            const audioLabCode = document.getElementById('audioLabCode');
+
+            function renderAudioLab() {
+                if (!labPlayerBar || !labHiddenNote || !labStatePills || !audioLabCode) return;
+
+                labPlayerBar.style.display = labAudio.controls ? 'flex' : 'none';
+                labHiddenNote.style.display = labAudio.controls ? 'none' : 'block';
+
+                labStatePills.textContent = '';
+                const badges = [];
+                if (labAudio.controls) badges.push('Controls Visible');
+                if (labAudio.autoplay) badges.push(labAudio.muted ? 'Autoplay Allowed (Muted)' : 'Autoplay Blocked Unmuted');
+                if (labAudio.muted) badges.push('Initially Muted');
+                if (labAudio.loop) badges.push('Loop Enabled');
+                badges.push(`preload="${labAudio.preload}"`);
+
+                badges.forEach((txt) => {
+                    const pill = document.createElement('span');
+                    pill.className = 'lab-state-pill';
+                    pill.textContent = txt;
+                    labStatePills.appendChild(pill);
+                });
+
+                const attrs = [];
+                if (labAudio.controls) attrs.push('controls');
+                if (labAudio.autoplay) attrs.push('autoplay');
+                if (labAudio.muted) attrs.push('muted');
+                if (labAudio.loop) attrs.push('loop');
+                attrs.push(`preload="${labAudio.preload}"`);
+
+                const lt = '\x3C';
+                const gt = '\x3E';
+                const attrStr = attrs.length ? ' ' + attrs.join(' ') : '';
+                audioLabCode.textContent = [
+                    `${lt}audio${attrStr}${gt}`,
+                    `  ${lt}source src="track.mp3" type="audio/mpeg"${gt}`,
+                    `  Your browser does not support HTML audio.`,
+                    `${lt}/audio${gt}`
+                ].join('\n');
+            }
+
+            [
+                [optControlsBtn, 'controls'],
+                [optAutoplayBtn, 'autoplay'],
+                [optMutedBtn, 'muted'],
+                [optLoopBtn, 'loop']
+            ].forEach(([btn, key]) => {
+                btn?.addEventListener('click', () => {
+                    labAudio[key] = !labAudio[key];
+                    btn.classList.toggle('active', labAudio[key]);
+                    btn.setAttribute('aria-pressed', String(labAudio[key]));
+                    renderAudioLab();
+                });
+            });
+
+            preloadBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    labAudio.preload = btn.dataset.preload || 'metadata';
+                    preloadBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderAudioLab();
+                });
+            });
+            renderAudioLab();
+
+            // 7. Interview Q&A Accordion (Section 14)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 8. Practice Exercises Tracking & Hints (Section 15)
+            const EX_STORAGE_KEY = 'codecloner_ch09_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 9. Interactive Quick Revision Checklist (Section 16)
+            const REV_STORAGE_KEY = 'codecloner_ch09_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

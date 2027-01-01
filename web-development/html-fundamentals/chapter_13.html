@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 13: HTML Input Attributes &amp; Validation</title>
+    <link rel="stylesheet" href="chapter_13.css">
+</head>
+<body>
+
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 13 &bull; Input Attributes &amp; Validation</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 13</span>
+                <h3>Attributes &amp; Validation</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> Intro &amp; Quick Reference</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Basic Attributes (disabled/readonly)</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> Required &amp; Optional Fields</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Length (maxlength, minlength, size)</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Numeric (min, max, step)</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Pattern &amp; Regex Lab</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> File Attributes (accept, capture)</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Radio &amp; Checkbox Attributes</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Submission Override Attributes</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> list (&lt;datalist&gt;), dirname, image</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Intro to Validation (Client vs Server)</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> HTML5 Native Validation</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Constraint Validation API</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Custom Validation with JS</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Form Validation Events</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Controlling Validation (novalidate)</a>
+            <a href="#sec-17" class="drawer-link"><span class="dl-num">17</span> Accessible Errors (aria-invalid)</a>
+            <a href="#sec-18" class="drawer-link"><span class="dl-num">18</span> Live Validation Projects Runner</a>
+            <a href="#sec-19" class="drawer-link"><span class="dl-num">19</span> Mistakes &amp; Best Practices</a>
+            <a href="#sec-20" class="drawer-link"><span class="dl-num">20</span> Q&amp;A, MCQs, Tasks &amp; Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 13</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 13</p>
+            <h1>HTML Input Attributes &amp; Validation</h1>
+            <p class="subtitle">Complete Interactive Guide &amp; Practical Labs &mdash; Global vs Input Attributes, Boolean Rules, disabled vs readonly, Length &amp; Numeric Constraints, Regex Pattern Lab, File Capture, Submission Overrides, Constraint Validation API (11 ValidityState Properties), Custom JS Validation, Events, Accessibility (ARIA) &amp; Interview Prep</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+                    20 Deep Sections
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Regex + ValidityState Labs
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Live Code Runner + MCQs
+                </span>
+            </div>
+        </header>
+
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Reference</a>
+            <a href="#sec-02" class="q-chip">02 Basic Attrs</a>
+            <a href="#sec-03" class="q-chip">03 Required</a>
+            <a href="#sec-04" class="q-chip">04 Length</a>
+            <a href="#sec-05" class="q-chip">05 Min/Max/Step</a>
+            <a href="#sec-06" class="q-chip">06 Regex Lab</a>
+            <a href="#sec-07" class="q-chip">07 File</a>
+            <a href="#sec-08" class="q-chip">08 Radio/Check</a>
+            <a href="#sec-09" class="q-chip">09 Form Override</a>
+            <a href="#sec-10" class="q-chip">10 Datalist</a>
+            <a href="#sec-11" class="q-chip">11 Client vs Server</a>
+            <a href="#sec-12" class="q-chip">12 Native</a>
+            <a href="#sec-13" class="q-chip">13 Validity API</a>
+            <a href="#sec-14" class="q-chip">14 Custom JS</a>
+            <a href="#sec-15" class="q-chip">15 Events</a>
+            <a href="#sec-16" class="q-chip">16 novalidate</a>
+            <a href="#sec-17" class="q-chip">17 ARIA Errors</a>
+            <a href="#sec-18" class="q-chip">18 Live Runner</a>
+            <a href="#sec-19" class="q-chip">19 Mistakes</a>
+            <a href="#sec-20" class="q-chip">20 Q&amp;A + Tasks</a>
+        </nav>
+
+        <div class="workspace-shell">
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head"><span class="sidebar-dot"></span><span>Chapter Contents</span></div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row"><span>Exercises Done</span><strong id="sidebarExCount">0 / 4</strong></div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> Quick Attribute Reference</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Basic Attributes</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> Required vs Optional</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Length Restrictions</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Numeric (min, max, step)</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Pattern &amp; Regex Lab</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> File Input Attributes</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Radio &amp; Checkbox Attrs</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Submission Overrides</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> list, dirname &amp; Image</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Validation Intro</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> HTML5 Native Validation</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Constraint Validation API</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Custom JS Validation</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Form Validation Events</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Controlling Validation</a></li>
+                        <li><a href="#sec-17" class="s-link"><span class="s-num">17</span> Accessible ARIA Errors</a></li>
+                        <li><a href="#sec-18" class="s-link"><span class="s-num">18</span> Live Validation Projects</a></li>
+                        <li><a href="#sec-19" class="s-link"><span class="s-num">19</span> Mistakes &amp; Best Practices</a></li>
+                        <li><a href="#sec-20" class="s-link"><span class="s-num">20</span> Q&amp;A, MCQs &amp; Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title"><span class="sec-badge tone-blue"><span>01</span></span><span class="sec-title-text">Introduction to Input Attributes &amp; Quick Reference</span></h2>
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; GLOBAL vs. INPUT-SPECIFIC &amp; BOOLEAN</span>
+                        <p><strong>HTML Input Attributes</strong> configure how an <code class="inline-code">&lt;input&gt;</code> behaves, validates, and displays. <strong>Global Attributes</strong> (<code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code>) work on any HTML tag, while <strong>Input-Specific Attributes</strong> (<code class="inline-code">required</code>, <code class="inline-code">minlength</code>, <code class="inline-code">pattern</code>) control form rules. <strong>Boolean Attributes</strong> (<code class="inline-code">required</code>, <code class="inline-code">disabled</code>, <code class="inline-code">readonly</code>, <code class="inline-code">checked</code>, <code class="inline-code">multiple</code>, <code class="inline-code">autofocus</code>) take NO value &mdash; their mere presence sets them to <em>true</em>!</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Attribute</th><th>Purpose</th></tr></thead>
+                            <tbody>
+                                <tr><td><code class="inline-code">required</code></td><td>Makes a field mandatory before form submission</td></tr>
+                                <tr><td><code class="inline-code">placeholder</code></td><td>Shows a faint input hint inside empty fields</td></tr>
+                                <tr><td><code class="inline-code">value</code></td><td>Sets the default or initial submitted value</td></tr>
+                                <tr><td><code class="inline-code">minlength</code> / <code class="inline-code">maxlength</code></td><td>Minimum / Maximum allowed character length</td></tr>
+                                <tr><td><code class="inline-code">min</code> / <code class="inline-code">max</code> / <code class="inline-code">step</code></td><td>Minimum, maximum, and interval step for numeric/date inputs</td></tr>
+                                <tr><td><code class="inline-code">pattern</code></td><td>Defines a Regular Expression (Regex) matching pattern</td></tr>
+                                <tr><td><code class="inline-code">disabled</code></td><td>Grays out input, blocks editing AND prevents submission</td></tr>
+                                <tr><td><code class="inline-code">readonly</code></td><td>Prevents editing while still allowing focus and submission</td></tr>
+                                <tr><td><code class="inline-code">checked</code></td><td>Pre-selects a radio button or checkbox by default</td></tr>
+                                <tr><td><code class="inline-code">multiple</code></td><td>Allows multiple file or email selections</td></tr>
+                                <tr><td><code class="inline-code">accept</code></td><td>Hints which file extensions/MIME types the picker accepts</td></tr>
+                                <tr><td><code class="inline-code">autocomplete</code> / <code class="inline-code">autofocus</code></td><td>Controls browser autofill suggestions / auto-focuses input on page load</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Figure 13.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_13/input_attributes_validation_map-13.1.png" alt="Figure 13.1: HTML Input Attributes and Native Validation Architecture" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 13.1: Overview of attribute categories controlling input values, constraints, and submission.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title"><span class="sec-badge tone-indigo"><span>02</span></span><span class="sec-title-text">Basic Attributes &amp; disabled vs readonly</span></h2>
+                    <p><code class="inline-code">type</code> chooses the control mode, <code class="inline-code">name</code> names the submission key, <code class="inline-code">value</code> sets initial text, <code class="inline-code">id</code> binds labels/JS, <code class="inline-code">class</code> styles groups, <code class="inline-code">placeholder</code> shows temporary hints, <code class="inline-code">title</code> adds hover tooltips, and <code class="inline-code">autofocus</code> places the typing cursor on one key input when the page loads.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Feature</th><th><code class="inline-code">readonly</code></th><th><code class="inline-code">disabled</code></th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>User Can Edit?</strong></td><td>No</td><td>No</td></tr>
+                                <tr><td><strong>Visual Style</strong></td><td>Normal crisp input</td><td>Grayed-out / faded UI</td></tr>
+                                <tr><td><strong>Focus &amp; Copy Text?</strong></td><td>Yes (Tab key works)</td><td>No (skipped by Tab key)</td></tr>
+                                <tr><td><strong>Submitted with Form?</strong></td><td><span class="badge-green">YES (Value is sent!)</span></td><td><span class="badge-red">NO (Skipped on submit!)</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Try-Out &bull; Compare readonly vs disabled</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="roBox">readonly (Clickable, Submits REF-2027)</label>
+                                    <input type="text" id="roBox" value="REF-2027" readonly>
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="disBox">disabled (Blocked, Not Submitted)</label>
+                                    <input type="text" id="disBox" value="LOCKED-ID" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title"><span class="sec-badge tone-purple"><span>03</span></span><span class="sec-title-text">Required vs Optional Fields (required Attribute)</span></h2>
+                    <p>Adding the boolean <code class="inline-code">required</code> attribute prevents submission until the user provides a non-empty value. It works across text, email, password, number, date, file, <code class="inline-code">&lt;select&gt;</code>, <code class="inline-code">&lt;textarea&gt;</code>, radio groups, and checkboxes (like <em>Accept Terms</em>). Always mark mandatory fields visibly with an asterisk (<span style="color:#dc2626;font-weight:800;">*</span>) inside their <code class="inline-code">&lt;label&gt;</code>!</p>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title"><span class="sec-badge tone-teal"><span>04</span></span><span class="sec-title-text">Input Length Restrictions: maxlength, minlength &amp; size</span></h2>
+                    <p><code class="inline-code">maxlength</code> caps the maximum number of typed characters (browser blocks typing extra characters!). <code class="inline-code">minlength</code> blocks submission if fewer characters are entered. <code class="inline-code">size</code> only changes the <em>visible character width</em> on screen &mdash; it never limits how many characters the user can type!</p>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Try-Out &bull; minlength="4" maxlength="10"</span></div>
+                        <div class="browser-body">
+                            <div class="live-control-card" style="max-width:340px;margin:0 auto;">
+                                <label for="lenInput">Username (4 to 10 chars):</label>
+                                <input type="text" id="lenInput" minlength="4" maxlength="10" placeholder="Type 4-10 characters...">
+                                <span class="val-readout" id="lenReadout">Length: 0 / 10 (Min 4 required)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title"><span class="sec-badge tone-orange"><span>05</span></span><span class="sec-title-text">Numeric &amp; Date/Time Restrictions: min, max &amp; step</span></h2>
+                    <p><code class="inline-code">min</code> and <code class="inline-code">max</code> enforce lowest and highest allowed numbers OR dates (e.g., <code class="inline-code">&lt;input type="date" min="2000-01-01" max="2027-12-31"&gt;</code>). <code class="inline-code">step</code> controls valid increments (e.g., <code class="inline-code">step="5"</code> accepts 0, 5, 10; <code class="inline-code">step="any"</code> allows decimals like <code class="inline-code">3.1415</code> without step errors!).</p>
+                    <div class="code-window compact">
+                        <div class="code-header"><span class="file-label">MIN, MAX &amp; STEP EXAMPLES</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                        <pre><code>&lt;!-- Age 18 to 60 in steps of 1 --&gt;
+&lt;input type="number" name="age" min="18" max="60" step="1" required&gt;
+
+&lt;!-- Allow any decimal price using step="any" --&gt;
+&lt;input type="number" name="price" min="1" step="any"&gt;
+
+&lt;!-- Restrict calendar dates --&gt;
+&lt;input type="date" name="joinDate" min="2027-01-01" max="2027-12-31"&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title"><span class="sec-badge tone-amber"><span>06</span></span><span class="sec-title-text">Pattern Attribute &amp; Regular Expressions (Interactive Lab!)</span></h2>
+                    <p>The <code class="inline-code">pattern</code> attribute enforces a <strong>Regular Expression (Regex)</strong> rule on text, search, url, tel, email, or password inputs (automatically anchored to match the <em>entire</em> value). <strong>Tip:</strong> Always combine <code class="inline-code">pattern</code> with a helpful <code class="inline-code">title</code> explaining the expected format!</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td><code class="inline-code">^</code> / <code class="inline-code">$</code></td><td>Start of string / End of string</td><td><code class="inline-code">^[0-9]{6}$</code></td></tr>
+                                <tr><td><code class="inline-code">[ ]</code>, <code class="inline-code">[0-9]</code>, <code class="inline-code">[A-Z]</code>, <code class="inline-code">[a-z]</code></td><td>Character sets (digits, uppercase, lowercase)</td><td><code class="inline-code">[A-Za-z0-9]</code> (Alphanumeric)</td></tr>
+                                <tr><td><code class="inline-code">{n}</code> / <code class="inline-code">{n,m}</code></td><td>Exact count / Repetition range</td><td><code class="inline-code">\d{6}</code> (PIN), <code class="inline-code">\w{4,12}</code> (Username)</td></tr>
+                                <tr><td><code class="inline-code">+</code> / <code class="inline-code">*</code> / <code class="inline-code">?</code></td><td>1 or more / 0 or more / Optional (0 or 1)</td><td><code class="inline-code">[A-Z]+</code>, <code class="inline-code">colou?r</code></td></tr>
+                                <tr><td><code class="inline-code">\d</code> / <code class="inline-code">\w</code></td><td>Any digit (0&ndash;9) / Word char (letter, digit, <code class="inline-code">_</code>)</td><td><code class="inline-code">^[6-9]\d{9}$</code> (Indian Mobile)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Interactive Regex Pattern Tester -->
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title"><span class="pg-badge">LIVE REGEX LAB</span><strong>Test Patterns &amp; Custom Regex Right Here!</strong></div>
+                        </div>
+                        <div class="pg-controls" id="regexPresetBtns">
+                            <button type="button" class="pg-toggle active" data-rx="^[0-9]{6}$" data-sample="800001">6-Digit PIN</button>
+                            <button type="button" class="pg-toggle" data-rx="^[a-zA-Z0-9_]{4,12}$" data-sample="hariom_01">Username (4-12)</button>
+                            <button type="button" class="pg-toggle" data-rx="^[6-9]\d{9}$" data-sample="9876543210">10-Digit Mobile</button>
+                            <button type="button" class="pg-toggle" data-rx="^[A-Za-z0-9]+$" data-sample="Code123">Alphanumeric Only</button>
+                        </div>
+                        <div class="pg-stage">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="rxPatternInput">Regex pattern="...":</label>
+                                    <input type="text" id="rxPatternInput" value="^[0-9]{6}$">
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="rxTestInput">Test Input Value:</label>
+                                    <input type="text" id="rxTestInput" value="800001">
+                                </div>
+                            </div>
+                            <div id="rxResultBadge" style="margin-top:10px;font-weight:800;font-size:13px;padding:8px 12px;border-radius:8px;background:#d1fae5;color:#065f46;">MATCHED! Valid input (patternMismatch: false)</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title"><span class="sec-badge tone-green"><span>07</span></span><span class="sec-title-text">File Input Attributes: accept, multiple &amp; capture</span></h2>
+                    <p><code class="inline-code">accept=".pdf,.docx"</code> or <code class="inline-code">accept="image/*"</code> guides the OS file picker. <code class="inline-code">multiple</code> allows picking multiple files at once. On mobile smartphones, <code class="inline-code">capture="user"</code> (selfie camera) or <code class="inline-code">capture="environment"</code> (back camera) opens the camera or microphone directly! <strong>Warning:</strong> <code class="inline-code">accept</code> is only a UI filter &mdash; users can pick &ldquo;All Files&rdquo; and upload anything, so <strong>server-side file extension, MIME, and file-size validation is mandatory!</strong></p>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title"><span class="sec-badge tone-blue"><span>08</span></span><span class="sec-title-text">Radio Button &amp; Checkbox Attributes</span></h2>
+                    <p>Putting <code class="inline-code">required</code> on <em>any one</em> radio button in a same-<code class="inline-code">name</code> group makes choosing one option mandatory. Putting <code class="inline-code">required</code> on a single checkbox forces the user to tick it (e.g., Terms &amp; Conditions). Note: <code class="inline-code">readonly</code> has <strong>no effect</strong> on checkboxes/radios because readonly only blocks typing values &mdash; use <code class="inline-code">disabled</code> to lock a checkbox or radio!</p>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title"><span class="sec-badge tone-indigo"><span>09</span></span><span class="sec-title-text">Form Submission Override Attributes</span></h2>
+                    <p>HTML5 lets a specific button or remote input override the parent <code class="inline-code">&lt;form&gt;</code> settings:</p>
+                    <div class="code-window compact">
+                        <div class="code-header"><span class="file-label">SUBMIT OVERRIDE ATTRIBUTES</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                        <pre><code>&lt;form id="mainForm" action="/publish" method="POST"&gt;
+  &lt;input type="text" name="title" required&gt;
+
+  &lt;!-- Normal Submit --&gt;
+  &lt;button type="submit"&gt;Publish Now&lt;/button&gt;
+
+  &lt;!-- Overrides action, method, and skips validation --&gt;
+  &lt;button type="submit" formaction="/save-draft" formmethod="POST" formnovalidate&gt;
+    Save Draft
+  &lt;/button&gt;
+
+  &lt;!-- Open preview in new tab --&gt;
+  &lt;button type="submit" formaction="/preview" formtarget="_blank"&gt;Preview&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Input OUTSIDE &lt;form&gt; linked via form="mainForm" --&gt;
+&lt;input type="text" name="tags" form="mainForm" placeholder="Add tags..."&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title"><span class="sec-badge tone-purple"><span>10</span></span><span class="sec-title-text">list (&lt;datalist&gt;), dirname &amp; Image Input Attributes</span></h2>
+                    <p>Connect <code class="inline-code">list="cityList"</code> on an <code class="inline-code">&lt;input&gt;</code> to <code class="inline-code">&lt;datalist id="cityList"&gt;</code> for instant autocomplete suggestions while still allowing free text! Add <code class="inline-code">dirname="comment.dir"</code> to submit whether the user typed left-to-right (<code class="inline-code">ltr</code>) or right-to-left (<code class="inline-code">rtl</code>). For <code class="inline-code">type="image"</code> buttons, provide <code class="inline-code">src</code>, <code class="inline-code">alt</code>, <code class="inline-code">width</code>, and <code class="inline-code">height</code>.</p>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Try-Out &bull; &lt;input list="cities"&gt; Autocomplete</span></div>
+                        <div class="browser-body">
+                            <div class="live-control-card" style="max-width:340px;margin:0 auto;">
+                                <label for="cityInput">Choose or Type City (&lt;datalist&gt;):</label>
+                                <input list="citiesList" id="cityInput" placeholder="Start typing Delhi, Mumbai...">
+                                <datalist id="citiesList">
+                                    <option value="Delhi"></option>
+                                    <option value="Mumbai"></option>
+                                    <option value="Patna"></option>
+                                    <option value="Bengaluru"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Figure 13.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_13/datalist_and_form_overrides-13.2.png" alt="Figure 13.2: Datalist Autocomplete and Form Submission Overrides" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 13.2: Linking external inputs via form="", overriding actions via formaction, and &lt;datalist&gt; suggestions.</p>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title"><span class="sec-badge tone-teal"><span>11</span></span><span class="sec-title-text">Introduction to Form Validation (Client-Side vs Server-Side)</span></h2>
+                    <p><strong>Form Validation</strong> checks whether user-entered data is complete, properly formatted, and safe <em>before</em> storing it in a database. You need <strong>both</strong> client-side validation (for instant friendly user feedback) and server-side validation (for security, because attackers can easily bypass browser HTML/JS checks!).</p>
+                </section>
+
+                <!-- Section 12 -->
+                <section class="card reveal" id="sec-12">
+                    <h2 class="section-title"><span class="sec-badge tone-orange"><span>12</span></span><span class="sec-title-text">HTML5 Built-in Native Form Validation</span></h2>
+                    <p>When a user clicks Submit, the browser automatically runs built-in checks for <code class="inline-code">required</code>, <code class="inline-code">type="email"</code>, <code class="inline-code">type="url"</code>, <code class="inline-code">type="number"</code>, <code class="inline-code">min</code>/<code class="inline-code">max</code>, <code class="inline-code">minlength</code>/<code class="inline-code">maxlength</code>, <code class="inline-code">pattern</code>, and <code class="inline-code">step</code> &mdash; showing localized browser tooltip balloons with zero JavaScript required!</p>
+                </section>
+
+                <!-- Section 13 -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title"><span class="sec-badge tone-accent"><span>13</span></span><span class="sec-title-text">Constraint Validation API &amp; Live ValidityState Inspector</span></h2>
+                    <p>JavaScript can inspect every validation rule programmatically using the <strong>Constraint Validation API</strong>: <code class="inline-code">el.validity</code> returns a <code class="inline-code">ValidityState</code> object with <strong>11 boolean flags</strong>, alongside <code class="inline-code">el.willValidate</code>, <code class="inline-code">el.validationMessage</code>, <code class="inline-code">el.checkValidity()</code>, <code class="inline-code">el.reportValidity()</code>, and <code class="inline-code">el.setCustomValidity("msg")</code>!</p>
+
+                    <!-- Live ValidityState Inspector -->
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title"><span class="pg-badge">LIVE VALIDITY API</span><strong>Inspect All 11 ValidityState Properties Live!</strong></div>
+                        </div>
+                        <div class="pg-stage">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="apiEmailInput">Email (<code class="inline-code">required type="email" minlength="8"</code>):</label>
+                                    <input type="email" id="apiEmailInput" required minlength="8" value="hi@x" placeholder="Try empty, abc, hi@x, user@site.com">
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="apiNumInput">Even Score (<code class="inline-code">min="10" max="50" step="2"</code>):</label>
+                                    <input type="number" id="apiNumInput" min="10" max="50" step="2" value="15">
+                                </div>
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                                <button type="button" class="demo-btn btn-primary" id="btnCheckVal">Run checkValidity()</button>
+                                <button type="button" class="demo-btn btn-orange" id="btnReportVal">Run reportValidity()</button>
+                                <button type="button" class="demo-btn btn-dark" id="btnSetCustom">Toggle setCustomValidity()</button>
+                            </div>
+                            <div class="val-readout" id="apiMsgReadout" style="margin-top:8px;">validationMessage: ""</div>
+                            <div class="validity-grid" id="validityGrid"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 14 -->
+                <section class="card reveal" id="sec-14">
+                    <h2 class="section-title"><span class="sec-badge tone-green"><span>14</span></span><span class="sec-title-text">Custom Form Validation with JavaScript</span></h2>
+                    <p>Native HTML attributes cannot compare two separate fields (like <em>Password === Confirm Password</em>) or show custom styled inline error boxes. With JS, intercept <code class="inline-code">submit</code> via <code class="inline-code">e.preventDefault()</code>, run <code class="inline-code">if-else</code> rules, and display clear inline feedback:</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header"><span class="file-label">CONFIRM PASSWORD + PIN VALIDATION IN JS</span><button type="button" class="copy-btn"><span>Copy</span></button></div>
+                        <pre><code>form.addEventListener("submit", (e) =&gt; {
+  const pass = document.getElementById("pwd").value;
+  const confirm = document.getElementById("cpwd").value;
+  const errEl = document.getElementById("pwdErr");
+
+  if (pass.length &lt; 8) {
+    e.preventDefault();
+    errEl.textContent = "Password must be at least 8 characters.";
+  } else if (pass !== confirm) {
+    e.preventDefault();
+    errEl.textContent = "Passwords do not match!";
+  } else {
+    errEl.textContent = "";
+  }
+});</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 15 -->
+                <section class="card reveal" id="sec-15">
+                    <h2 class="section-title"><span class="sec-badge tone-blue"><span>15</span></span><span class="sec-title-text">Form Validation Events (input, change, blur, focus, invalid, submit, reset)</span></h2>
+                    <p><code class="inline-code">input</code> fires on <strong>every single keystroke</strong> (ideal for real-time password strength), while <code class="inline-code">change</code> only fires once you finish editing and leave the field (or select a dropdown option). <code class="inline-code">focus</code> runs on entry, <code class="inline-code">blur</code> validates on field exit, and <code class="inline-code">invalid</code> fires when native validation fails!</p>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Event Stream &bull; Type, Tab Out (Blur), and Watch Events!</span></div>
+                        <div class="browser-body">
+                            <div class="live-control-card" style="max-width:400px;margin:0 auto;">
+                                <label for="eventTestInput">Interactive Event Sensor:</label>
+                                <input type="text" id="eventTestInput" placeholder="Click, type, then click outside...">
+                                <div class="event-stream-box" id="eventStreamBox">[Ready] Focus or type into the input above to trace live events!</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 16 -->
+                <section class="card reveal" id="sec-16">
+                    <h2 class="section-title"><span class="sec-badge tone-indigo"><span>16</span></span><span class="sec-title-text">Controlling Validation: novalidate, disabled &amp; Optional Fields</span></h2>
+                    <p>Add <code class="inline-code">novalidate</code> on <code class="inline-code">&lt;form&gt;</code> (or <code class="inline-code">formnovalidate</code> on a <em>Save Draft</em> button) when you handle all errors through custom JavaScript. Remember: <code class="inline-code">disabled</code> and <code class="inline-code">readonly</code> inputs are <strong>excluded from constraint validation</strong> (<code class="inline-code">willValidate === false</code>), and optional fields with <code class="inline-code">type="email"</code> or <code class="inline-code">pattern</code> still validate their format <em>if</em> the user types something inside them!</p>
+                </section>
+
+                <!-- Section 17 -->
+                <section class="card reveal" id="sec-17">
+                    <h2 class="section-title"><span class="sec-badge tone-purple"><span>17</span></span><span class="sec-title-text">Accessible Validation &amp; Error Feedback (ARIA)</span></h2>
+                    <p>Instead of generic red text hidden at the top of a page, set <code class="inline-code">aria-invalid="true"</code> on invalid inputs and link the nearby error paragraph using <code class="inline-code">aria-describedby="errorId"</code> (with <code class="inline-code">role="alert"</code> or <code class="inline-code">aria-live="polite"</code>) so screen readers read the exact error aloud immediately!</p>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url-box">Live Practical Demo &bull; Accessible Confirm Password + ARIA</span></div>
+                        <div class="browser-body">
+                            <div class="live-demo-grid">
+                                <div class="live-control-card">
+                                    <label for="demoPass1">Password (min 8 chars):</label>
+                                    <input type="password" id="demoPass1" placeholder="Enter 8+ chars">
+                                </div>
+                                <div class="live-control-card">
+                                    <label for="demoPass2">Confirm Password:</label>
+                                    <input type="password" id="demoPass2" aria-describedby="demoPassErr" placeholder="Re-enter password">
+                                    <div id="demoPassErr" class="error-msg-live" role="alert"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Figure 13.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_13/accessible_validation_aria-13.3.png" alt="Figure 13.3: Accessible Validation — aria-invalid, aria-describedby and Focus Handling" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 13.3: Connecting invalid controls to screen-reader error descriptions via ARIA.</p>
+                </section>
+
+                <!-- Section 18: Practical Form Validation Code Runner -->
+                <section class="card reveal" id="sec-18">
+                    <h2 class="section-title"><span class="sec-badge tone-accent"><span>18</span></span><span class="sec-title-text">Practical Validation Projects (Interactive Code Runner)</span></h2>
+                    <p>Switch among real validation projects below OR write your own HTML validation attributes inside the editor, tap <strong>Run Output</strong>, and test native validation tooltips &amp; submission directly inside this chapter!</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title"><span class="pg-badge">LIVE VALIDATION LAB</span><strong>Test Real Validation Projects!</strong></div>
+                            <button type="button" class="demo-btn btn-orange" id="runValBtn">&#9654; Run Output</button>
+                        </div>
+                        <div class="pg-controls" id="valPresetBtns">
+                            <button type="button" class="pg-toggle active" data-vpreset="reg">Student Registration</button>
+                            <button type="button" class="pg-toggle" data-vpreset="mobilePin">Mobile + PIN Regex</button>
+                            <button type="button" class="pg-toggle" data-vpreset="age">Age Range &amp; Email</button>
+                            <button type="button" class="pg-toggle" data-vpreset="fileCheck">File Type &amp; Terms</button>
+                        </div>
+                        <div class="live-editor-wrap">
+                            <textarea class="editor-textarea" id="valCodeEditor" aria-label="Validation HTML editor"></textarea>
+                            <div class="runner-preview-box" id="valRunnerOut"></div>
+                        </div>
+                        <div class="pg-css-readout"><code id="valSubmitLog">Submit your rendered form above to test HTML5 Constraint Validation!</code></div>
+                    </div>
+                </section>
+
+                <!-- Section 19 -->
+                <section class="card reveal warning-card" id="sec-19">
+                    <h2 class="section-title"><span class="sec-badge tone-red"><span>19</span></span><span class="sec-title-text">Common Validation Mistakes, Best Practices &amp; Hierarchy</span></h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Relying ONLY on client-side HTML/JS validation:</strong> Attackers easily bypass DevTools; servers MUST validate every request.</li>
+                        <li><strong>Confusing <code class="inline-code">maxlength</code> (text length) vs <code class="inline-code">max</code> (numeric/date value):</strong> <code class="inline-code">max="10"</code> on <code class="inline-code">type="text"</code> does nothing!</li>
+                        <li><strong>Using <code class="inline-code">readonly</code> when you meant <code class="inline-code">disabled</code> (or forgetting <code class="inline-code">disabled</code> skips submission).</strong></li>
+                    </ul>
+                    <ul class="clean-list check-list" style="margin-top:12px;">
+                        <li>Pair <code class="inline-code">pattern</code> with a clear <code class="inline-code">title</code> hint, keep validation accessible with <code class="inline-code">aria-invalid</code>, and test with real keyboard Tab navigation.</li>
+                    </ul>
+                    <div class="info-box">
+                        <h3>CONSTRAINT VALIDATION ARCHITECTURE</h3>
+                        <div class="dom-tree" role="tree" aria-label="Validation Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row"><span class="tree-node node-dark">&lt;input&gt; Constraints</span><span class="tree-role">required, min/max, minlength/maxlength, step, pattern</span></div>
+                                <ul class="tree-branch">
+                                    <li><div class="tree-row"><span class="tree-node node-blue">ValidityState (11 flags)</span><span class="tree-role">valid, valueMissing, typeMismatch, patternMismatch...</span></div></li>
+                                    <li><div class="tree-row"><span class="tree-node node-orange">JS Methods &amp; Events</span><span class="tree-role">checkValidity(), reportValidity(), setCustomValidity(), input/blur/submit</span></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 20 -->
+                <section class="card reveal" id="sec-20">
+                    <div class="title-with-action">
+                        <h2 class="section-title"><span class="sec-badge tone-blue"><span>20</span></span><span class="sec-title-text">Interview Q&amp;A, MCQs, Exercises &amp; Quick Revision</span></h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true"><span class="qa-q-badge">Q1</span><span class="qa-question">Difference between readonly and disabled?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">readonly</code> allows focus/copy and <strong>submits</strong> the field value; <code class="inline-code">disabled</code> grays out the control, blocks focus, skips validation, and <strong>does NOT submit</strong> its value.</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q2</span><span class="qa-question">Difference between checkValidity() and reportValidity()?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">checkValidity()</code> silently returns <code class="inline-code">true</code>/<code class="inline-code">false</code> without showing UI popups; <code class="inline-code">reportValidity()</code> returns the boolean AND displays the browser&rsquo;s native validation error popup to the user.</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q3</span><span class="qa-question">Difference between input and change events?</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer"><code class="inline-code">input</code> fires immediately on every keystroke or slider drag; <code class="inline-code">change</code> fires only after the user finishes editing and moves focus away (blur) or picks a new select/checkbox option.</div></div>
+                        </div>
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false"><span class="qa-q-badge">Q4</span><span class="qa-question">Write a Regex pattern for a 6-digit Indian PIN code and a 10-digit mobile starting with 6-9.</span><svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                            <div class="qa-panel"><div class="qa-answer">PIN: <code class="inline-code">pattern="^[0-9]{6}$"</code> &nbsp;|&nbsp; Mobile: <code class="inline-code">pattern="^[6-9][0-9]{9}$"</code>.</div></div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Knowledge Check: Interactive MCQs</h3>
+                    <div class="mcq-list" id="mcqList">
+                        <div class="mcq-card" data-ans="b">
+                            <div class="mcq-q">1. Which ValidityState property becomes true when a required field is left empty?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">tooShort</button>
+                                <button type="button" class="mcq-opt" data-opt="b">valueMissing</button>
+                                <button type="button" class="mcq-opt" data-opt="c">typeMismatch</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="c">
+                            <div class="mcq-q">2. Which step value allows any decimal floating-point number on &lt;input type="number"&gt;?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">step="all"</button>
+                                <button type="button" class="mcq-opt" data-opt="b">step="0"</button>
+                                <button type="button" class="mcq-opt" data-opt="c">step="any"</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="a">
+                            <div class="mcq-q">3. Which attribute on a submit button skips native validation for just that button (e.g., Save Draft)?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">formnovalidate</button>
+                                <button type="button" class="mcq-opt" data-opt="b">novalidate</button>
+                                <button type="button" class="mcq-opt" data-opt="c">disabled</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Practice Exercises (Hands-On Tasks)</h3>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="font-size:13px;font-weight:700;color:#6d28d9;">Track Your Progress</span>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+                    <div class="ex-progress-track" aria-hidden="true"><div class="ex-progress-fill" id="exProgressBar"></div></div>
+                    <div class="exercises-grid">
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top"><span class="ex-level level-easy">TASK 1 &bull; REGEX</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">PIN &amp; Mobile Validator</h3>
+                            <ul class="ex-tasks"><li>Test <code class="inline-code">^[0-9]{6}$</code> and <code class="inline-code">^[6-9]\d{9}$</code> in the Section 06 Regex Lab.</li></ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Click presets in Section 06 and enter invalid text to verify red mismatch detection.</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top"><span class="ex-level level-medium">TASK 2 &bull; VALIDITY API</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Inspect ValidityState Booleans</h3>
+                            <ul class="ex-tasks"><li>Trigger <code class="inline-code">valueMissing</code>, <code class="inline-code">typeMismatch</code>, and <code class="inline-code">stepMismatch</code> in Section 13.</li></ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Enter <code class="inline-code">15</code> in the even-step input to trigger <code class="inline-code">stepMismatch</code>!</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top"><span class="ex-level level-pro">TASK 3 &bull; RUNNER</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">Build Student Validation Form</h3>
+                            <ul class="ex-tasks"><li>Edit code in Section 18 combining <code class="inline-code">required</code>, <code class="inline-code">minlength</code>, <code class="inline-code">min</code>/<code class="inline-code">max</code>, and <code class="inline-code">accept=".pdf"</code>.</li></ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> Tap <em>Run Output</em> and click Submit to test native browser validation bubbles.</div>
+                        </article>
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top"><span class="ex-level level-challenge">TASK 4 &bull; ACCESSIBLE JS</span><button type="button" class="ex-done-btn" aria-pressed="false"><span>Mark Done</span></button></div>
+                            <h3 class="ex-title">ARIA Error Feedback</h3>
+                            <ul class="ex-tasks"><li>Practice linking <code class="inline-code">aria-invalid</code> and <code class="inline-code">aria-describedby</code> for Confirm Password checks.</li></ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden><strong>Hint:</strong> See Section 17 live Password &amp; Confirm demo for instant real-time feedback!</div>
+                        </article>
+                    </div>
+
+                    <div class="story-callout" style="margin-top:16px;">
+                        <span class="story-tag">CHAPTER SUMMARY</span>
+                        <p>HTML Input Attributes configure formatting, ranges, lengths, and browser rules declaratively. The <strong>Constraint Validation API</strong> exposes <code class="inline-code">ValidityState</code> + JS methods, while accessible custom JS (<code class="inline-code">aria-invalid</code>) and mandatory <strong>server-side validation</strong> complete production-grade forms.</p>
+                    </div>
+
+                    <div class="revision-card" style="padding:18px;border-radius:14px;margin-top:14px;">
+                        <div class="title-with-action" style="margin-bottom:12px;">
+                            <span style="font-size:16px;font-weight:800;color:#fff;">Quick Revision (Tap to Check Off)</span>
+                            <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                        </div>
+                        <div class="revision-grid" id="revisionGrid">
+                            <button type="button" class="rev-item" data-rev-id="r1"><span class="rev-check">&#10003;</span><span><strong>readonly</strong> submits value; <strong>disabled</strong> does NOT</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r2"><span class="rev-check">&#10003;</span><span><strong>maxlength</strong> caps text; <strong>min/max/step</strong> caps numbers/dates</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r3"><span class="rev-check">&#10003;</span><span><strong>pattern</strong> runs Regex matched to full value</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r4"><span class="rev-check">&#10003;</span><span><strong>ValidityState</strong> exposes 11 boolean flags</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r5"><span class="rev-check">&#10003;</span><span><strong>formaction / formnovalidate</strong> override submit rules</span></button>
+                            <button type="button" class="rev-item" data-rev-id="r6"><span class="rev-check">&#10003;</span><span>Always validate again on the <strong>Server</strong>!</span></button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 13: Input Attributes &amp; Validation</span>
+            <span>Interactive Complete Guide &bull; 20 Sections</span>
+        </footer>
+    </div>
+
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+            const lt = '\x3C';
+            const gt = '\x3E';
+
+            // 1. Mobile Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => { mobileDrawer.classList.add('is-open'); drawerBackdrop.classList.add('is-open'); });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => { if (!mobileDrawer.classList.contains('is-open')) { mobileDrawer.hidden = true; drawerBackdrop.hidden = true; } }, 260);
+                }
+            }
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((l) => l.addEventListener('click', () => setDrawer(false)));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) setDrawer(false); });
+
+            // 2. Scroll Progress & Nav Highlight
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+                if (backToTopBtn) backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                let currentId = sections[0]?.id || '';
+                for (const sec of sections) if (sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+                [quickChips, sidebarLinks, drawerLinks].forEach((list) => {
+                    list.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            quickStrip.scrollTo({ left: Math.max(0, a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2)), behavior: 'smooth' });
+                        }
+                    });
+                });
+            }
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) { requestAnimationFrame(() => { updateScrollUI(); scrollTicking = false; }); scrollTicking = true; }
+            }, { passive: true });
+            updateScrollUI();
+            backToTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // 3. Reveal & Copy Buttons
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    if (el.getBoundingClientRect().top < window.innerHeight + 60) el.classList.add('is-visible');
+                    else obs.observe(el);
+                });
+            } else { revealEls.forEach((el) => el.classList.add('is-visible')); }
+
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    try { await navigator.clipboard.writeText(codeEl.innerText); } catch {}
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => { btn.classList.remove('copied'); if (label) label.textContent = 'Copy'; }, 1800);
+                });
+            });
+
+            // 4. Length Counter (Section 04)
+            const lenInput = document.getElementById('lenInput');
+            const lenReadout = document.getElementById('lenReadout');
+            lenInput?.addEventListener('input', () => {
+                const l = lenInput.value.length;
+                if (lenReadout) lenReadout.textContent = `Length: ${l} / 10 (${l < 4 ? 'Need at least 4 chars' : 'Valid length!'})`;
+            });
+
+            // 5. Live Regex Pattern Tester (Section 06)
+            const rxPatternInput = document.getElementById('rxPatternInput');
+            const rxTestInput = document.getElementById('rxTestInput');
+            const rxResultBadge = document.getElementById('rxResultBadge');
+            const regexPresetBtns = Array.from(document.querySelectorAll('#regexPresetBtns .pg-toggle'));
+
+            function runRegexCheck() {
+                if (!rxPatternInput || !rxTestInput || !rxResultBadge) return;
+                try {
+                    const raw = rxPatternInput.value;
+                    const re = new RegExp(`^(?:${raw})$`);
+                    const ok = re.test(rxTestInput.value);
+                    rxResultBadge.textContent = ok
+                        ? 'MATCHED! Valid input (patternMismatch: false)'
+                        : 'NO MATCH! Invalid format (patternMismatch: true)';
+                    rxResultBadge.style.background = ok ? '#d1fae5' : '#fee2e2';
+                    rxResultBadge.style.color = ok ? '#065f46' : '#991b1b';
+                } catch (err) {
+                    rxResultBadge.textContent = 'Invalid Regex Syntax';
+                    rxResultBadge.style.background = '#fef3c7';
+                    rxResultBadge.style.color = '#92400e';
+                }
+            }
+            rxPatternInput?.addEventListener('input', runRegexCheck);
+            rxTestInput?.addEventListener('input', runRegexCheck);
+            regexPresetBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    regexPresetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    if (rxPatternInput) rxPatternInput.value = btn.dataset.rx || '';
+                    if (rxTestInput) rxTestInput.value = btn.dataset.sample || '';
+                    runRegexCheck();
+                });
+            });
+            runRegexCheck();
+
+            // 6. Live Constraint Validation API Inspector (Section 13)
+            const apiEmailInput = document.getElementById('apiEmailInput');
+            const apiNumInput = document.getElementById('apiNumInput');
+            const apiMsgReadout = document.getElementById('apiMsgReadout');
+            const validityGrid = document.getElementById('validityGrid');
+            let customErrOn = false;
+            let activeApiInput = apiEmailInput;
+
+            const vProps = [
+                'valid', 'valueMissing', 'typeMismatch', 'patternMismatch',
+                'tooShort', 'tooLong', 'rangeUnderflow', 'rangeOverflow',
+                'stepMismatch', 'badInput', 'customError'
+            ];
+
+            function renderValidityInspector() {
+                if (!activeApiInput || !validityGrid || !apiMsgReadout) return;
+                const v = activeApiInput.validity;
+                apiMsgReadout.textContent = `Active (${activeApiInput.id}) | willValidate: ${activeApiInput.willValidate} | validationMessage: "${activeApiInput.validationMessage}"`;
+                validityGrid.textContent = '';
+                vProps.forEach((prop) => {
+                    const val = Boolean(v[prop]);
+                    const chip = document.createElement('div');
+                    chip.className = 'v-chip';
+                    if (prop === 'valid' && val) chip.classList.add('is-valid-true');
+                    else if (prop !== 'valid' && val) chip.classList.add('is-true');
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = prop;
+                    const boolSpan = document.createElement('strong');
+                    boolSpan.textContent = String(val);
+                    chip.appendChild(nameSpan);
+                    chip.appendChild(boolSpan);
+                    validityGrid.appendChild(chip);
+                });
+            }
+
+            [apiEmailInput, apiNumInput].forEach((el) => {
+                el?.addEventListener('focus', () => { activeApiInput = el; renderValidityInspector(); });
+                el?.addEventListener('input', () => { activeApiInput = el; renderValidityInspector(); });
+            });
+            document.getElementById('btnCheckVal')?.addEventListener('click', () => {
+                if (!activeApiInput || !apiMsgReadout) return;
+                const ok = activeApiInput.checkValidity();
+                apiMsgReadout.textContent = `checkValidity() returned -> ${ok}`;
+            });
+            document.getElementById('btnReportVal')?.addEventListener('click', () => {
+                activeApiInput?.reportValidity();
+                renderValidityInspector();
+            });
+            document.getElementById('btnSetCustom')?.addEventListener('click', () => {
+                if (!activeApiInput) return;
+                customErrOn = !customErrOn;
+                activeApiInput.setCustomValidity(customErrOn ? 'Custom JS validation rule triggered!' : '');
+                renderValidityInspector();
+            });
+            renderValidityInspector();
+
+            // 7. Section 15 Live Event Stream
+            const eventTestInput = document.getElementById('eventTestInput');
+            const eventStreamBox = document.getElementById('eventStreamBox');
+            const eventLogArr = [];
+            function pushEventLog(evtName, detail) {
+                if (!eventStreamBox) return;
+                eventLogArr.unshift(`[${evtName}] ${detail}`);
+                if (eventLogArr.length > 3) eventLogArr.pop();
+                eventStreamBox.textContent = eventLogArr.join('  |  ');
+            }
+            eventTestInput?.addEventListener('focus', () => pushEventLog('focus', 'Entered field'));
+            eventTestInput?.addEventListener('input', () => pushEventLog('input', `val="${eventTestInput.value}"`));
+            eventTestInput?.addEventListener('change', () => pushEventLog('change', `committed="${eventTestInput.value}"`));
+            eventTestInput?.addEventListener('blur', () => pushEventLog('blur', 'Exited field'));
+
+            // 8. Section 17 Accessible Confirm Password
+            const demoPass1 = document.getElementById('demoPass1');
+            const demoPass2 = document.getElementById('demoPass2');
+            const demoPassErr = document.getElementById('demoPassErr');
+            function checkPassMatch() {
+                if (!demoPass1 || !demoPass2 || !demoPassErr) return;
+                const p1 = demoPass1.value;
+                const p2 = demoPass2.value;
+                if (!p2) {
+                    demoPass2.removeAttribute('aria-invalid');
+                    demoPassErr.textContent = '';
+                } else if (p1.length < 8) {
+                    demoPass2.setAttribute('aria-invalid', 'true');
+                    demoPassErr.className = 'error-msg-live';
+                    demoPassErr.textContent = 'Password must be at least 8 characters first.';
+                } else if (p1 !== p2) {
+                    demoPass2.setAttribute('aria-invalid', 'true');
+                    demoPassErr.className = 'error-msg-live';
+                    demoPassErr.textContent = 'Passwords do not match (aria-invalid="true")';
+                } else {
+                    demoPass2.setAttribute('aria-invalid', 'false');
+                    demoPassErr.className = 'ok-msg-live';
+                    demoPassErr.textContent = 'Passwords match cleanly!';
+                }
+            }
+            demoPass1?.addEventListener('input', checkPassMatch);
+            demoPass2?.addEventListener('input', checkPassMatch);
+
+            // 9. Section 18 Editable Validation Projects Runner
+            const valCodeEditor = document.getElementById('valCodeEditor');
+            const valRunnerOut = document.getElementById('valRunnerOut');
+            const valSubmitLog = document.getElementById('valSubmitLog');
+            const runValBtn = document.getElementById('runValBtn');
+            const valPresetBtns = Array.from(document.querySelectorAll('#valPresetBtns .pg-toggle'));
+
+            const valPresets = {
+                reg: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="rn"${gt}Student Name * (min 3):${lt}/label${gt}`,
+                    `  ${lt}input type="text" id="rn" name="student" minlength="3" required${gt}`,
+                    `  ${lt}label for="re"${gt}Email *:${lt}/label${gt}`,
+                    `  ${lt}input type="email" id="re" name="email" required${gt}`,
+                    `  ${lt}button type="submit"${gt}Register${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                mobilePin: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="rmob"${gt}Mobile (starts 6-9, 10 digits):${lt}/label${gt}`,
+                    `  ${lt}input type="tel" id="rmob" name="mobile" pattern="^[6-9][0-9]{9}$" title="10 digits starting with 6-9" required${gt}`,
+                    `  ${lt}label for="rpin"${gt}6-Digit PIN:${lt}/label${gt}`,
+                    `  ${lt}input type="text" id="rpin" name="pin" pattern="^[0-9]{6}$" title="6 numeric digits" required${gt}`,
+                    `  ${lt}button type="submit"${gt}Verify PIN &amp; Mobile${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                age: [
+                    `${lt}form${gt}`,
+                    `  ${lt}label for="rage"${gt}Age (18 to 60 only):${lt}/label${gt}`,
+                    `  ${lt}input type="number" id="rage" name="age" min="18" max="60" value="21" required${gt}`,
+                    `  ${lt}label for="rurl"${gt}Portfolio URL:${lt}/label${gt}`,
+                    `  ${lt}input type="url" id="rurl" name="site" placeholder="https://example.com"${gt}`,
+                    `  ${lt}button type="submit"${gt}Check Eligibility${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n'),
+                fileCheck: [
+                    `${lt}form enctype="multipart/form-data"${gt}`,
+                    `  ${lt}label for="rdoc"${gt}Upload PDF Only:${lt}/label${gt}`,
+                    `  ${lt}input type="file" id="rdoc" name="doc" accept=".pdf" required${gt}`,
+                    `  ${lt}label${gt}${lt}input type="checkbox" name="terms" value="yes" required${gt} Accept Terms${lt}/label${gt}`,
+                    `  ${lt}button type="submit"${gt}Submit Application${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n')
+            };
+
+            function runValidationLab() {
+                if (!valCodeEditor || !valRunnerOut) return;
+                valRunnerOut.innerHTML = valCodeEditor.value;
+                const f = valRunnerOut.querySelector('form');
+                if (f) {
+                    f.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (valSubmitLog) {
+                            const fd = new FormData(f);
+                            const out = [];
+                            for (const [k, v] of fd.entries()) {
+                                out.push(`${k}=${v instanceof File ? v.name : String(v)}`);
+                            }
+                            valSubmitLog.textContent = `Passed HTML5 Validation! FormData -> ${out.join(' & ')}`;
+                        }
+                    });
+                }
+            }
+            if (valCodeEditor) { valCodeEditor.value = valPresets.reg; runValidationLab(); }
+            runValBtn?.addEventListener('click', runValidationLab);
+            valPresetBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    valPresetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    const k = btn.dataset.vpreset || 'reg';
+                    if (valCodeEditor && valPresets[k]) { valCodeEditor.value = valPresets[k]; runValidationLab(); }
+                });
+            });
+
+            // 10. MCQs, Accordion, Exercises, Quick Revision
+            document.querySelectorAll('#mcqList .mcq-card').forEach((card) => {
+                const ans = card.dataset.ans;
+                const fb = card.querySelector('.mcq-feedback');
+                const opts = Array.from(card.querySelectorAll('.mcq-opt'));
+                opts.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        opts.forEach((o) => o.classList.remove('is-right', 'is-wrong'));
+                        if (btn.dataset.opt === ans) { btn.classList.add('is-right'); if (fb) fb.textContent = 'Correct!'; }
+                        else { btn.classList.add('is-wrong'); opts.find((o) => o.dataset.opt === ans)?.classList.add('is-right'); if (fb) fb.textContent = 'Check green answer.'; }
+                    });
+                });
+            });
+
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+            function syncQa() { if (toggleAllQaBtn) toggleAllQaBtn.textContent = qaItems.every((i) => i.classList.contains('open')) ? 'Collapse All' : 'Expand All'; }
+            qaItems.forEach((item) => {
+                const tr = item.querySelector('.qa-trigger');
+                tr?.addEventListener('click', () => { const open = item.classList.toggle('open'); tr.setAttribute('aria-expanded', String(open)); syncQa(); });
+            });
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const should = !qaItems.every((i) => i.classList.contains('open'));
+                qaItems.forEach((i) => { i.classList.toggle('open', should); i.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(should)); });
+                syncQa();
+            });
+            syncQa();
+
+            const EX_KEY = 'codecloner_ch13_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exPill = document.getElementById('exProgressPill');
+            const exBar = document.getElementById('exProgressBar');
+            const sExCount = document.getElementById('sidebarExCount');
+            const sExFill = document.getElementById('sidebarExFill');
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_KEY) || '{}'); } catch {}
+            function updateEx() {
+                let done = 0;
+                exCards.forEach((c) => {
+                    const isD = Boolean(savedEx[c.dataset.exId]);
+                    if (isD) done++;
+                    c.classList.toggle('is-completed', isD);
+                    const b = c.querySelector('.ex-done-btn');
+                    if (b) { b.setAttribute('aria-pressed', String(isD)); const sp = b.querySelector('span'); if (sp) sp.textContent = isD ? 'Completed' : 'Mark Done'; }
+                });
+                const pct = exCards.length ? Math.round((done / exCards.length) * 100) : 0;
+                if (exPill) exPill.textContent = `${done} / ${exCards.length} Done`;
+                if (exBar) exBar.style.width = pct + '%';
+                if (sExCount) sExCount.textContent = `${done} / ${exCards.length}`;
+                if (sExFill) sExFill.style.width = pct + '%';
+            }
+            exCards.forEach((c) => {
+                c.querySelector('.ex-done-btn')?.addEventListener('click', () => {
+                    savedEx[c.dataset.exId] = !savedEx[c.dataset.exId];
+                    try { localStorage.setItem(EX_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateEx();
+                });
+                const hb = c.querySelector('.hint-toggle-btn');
+                const hx = c.querySelector('.ex-hint');
+                hb?.addEventListener('click', () => { if (!hx) return; hx.hidden = !hx.hidden; const sp = hb.querySelector('span'); if (sp) sp.textContent = hx.hidden ? 'Show Hint' : 'Hide Hint'; });
+            });
+            updateEx();
+
+            const REV_KEY = 'codecloner_ch13_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_KEY) || '{}'); } catch {}
+            function updateRev() {
+                let cnt = 0;
+                revItems.forEach((b) => { const chk = Boolean(savedRev[b.dataset.revId]); if (chk) cnt++; b.classList.toggle('is-checked', chk); });
+                if (revCounter) revCounter.textContent = `${cnt} / ${revItems.length} Revised`;
+            }
+            revItems.forEach((b) => {
+                b.addEventListener('click', () => { savedRev[b.dataset.revId] = !savedRev[b.dataset.revId]; try { localStorage.setItem(REV_KEY, JSON.stringify(savedRev)); } catch {} updateRev(); });
+            });
+            updateRev();
+        })();
+    </script>
+</body>
+</html>

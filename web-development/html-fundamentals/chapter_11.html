@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>CodeCloner - Chapter 11: HTML Forms (Complete Introduction)</title>
+    <link rel="stylesheet" href="chapter_11.css">
+</head>
+<body>
+
+    <!-- Top Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- Mobile App Top Bar (Sticky, Native App Feel) -->
+    <header class="mobile-topbar">
+        <div class="topbar-left">
+            <span class="topbar-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <line x1="7" y1="9" x2="17" y2="9"></line>
+                    <line x1="7" y1="13" x2="13" y2="13"></line>
+                </svg>
+            </span>
+            <div class="topbar-titles">
+                <span class="topbar-brand">CodeCloner</span>
+                <span class="topbar-sub">Ch 11 &bull; HTML Forms Intro</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="progress-pill" id="scrollPercentBadge">0%</span>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Open chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span>Topics</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-up Topics Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Chapter sections navigation" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <span class="drawer-badge">CHAPTER 11</span>
+                <h3>HTML Forms &bull; Topics</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-links" id="drawerLinks">
+            <a href="#sec-01" class="drawer-link"><span class="dl-num">01</span> Introduction to HTML Forms</a>
+            <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> Understanding &lt;form&gt; Element</a>
+            <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> HTML Form Attributes</a>
+            <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Submission Methods (GET vs POST)</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Form Data &amp; Key-Value Pairs</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Form Submission Lifecycle</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Encoding Types (enctype)</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Autocomplete &amp; Autofill</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Accessibility &amp; Usability</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> HTML Form Security Basics</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Practical Form Examples</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Interactive Form Simulator</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> HTML Forms Hierarchy Tree</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Mistakes to Avoid</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Best Practices &amp; Summary</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Interview Q&amp;A + MCQs</a>
+            <a href="#sec-17" class="drawer-link"><span class="dl-num">17</span> Practice Exercises</a>
+            <a href="#sec-18" class="drawer-link"><span class="dl-num">18</span> Quick Revision</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Hero Header Banner -->
+        <header class="doc-header">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-top-row">
+                <div class="brand-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>CODECLONER</span>
+                </div>
+                <span class="chapter-pill">HTML Fundamentals &bull; Ch 11</span>
+            </div>
+            <p class="chapter-meta">WEB DEVELOPMENT &bull; CHAPTER 11</p>
+            <h1>HTML Forms: Complete Introduction</h1>
+            <p class="subtitle">Master Web Data Collection &mdash; &lt;form&gt; Element, All Form Attributes, GET vs POST Methods, Key-Value Form Data &amp; Query Strings, Submission Lifecycle, enctype (URL-Encoded, Multipart, Plain Text), Autocomplete, Accessibility, Form Security (HTTPS/CSRF/XSS), Practical Examples, MCQs &amp; Live Lab</p>
+
+            <div class="hero-stats">
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/></svg>
+                    18 Complete Sections
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    GET/POST Simulator + Examples
+                </span>
+                <span class="stat-chip">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Interview Q&amp;A + MCQs
+                </span>
+            </div>
+        </header>
+
+        <!-- Quick Sticky Nav Strip (Mobile & Tablet) -->
+        <nav class="quick-nav-strip" aria-label="Quick section jump links">
+            <a href="#sec-01" class="q-chip active">01 Intro</a>
+            <a href="#sec-02" class="q-chip">02 &lt;form&gt;</a>
+            <a href="#sec-03" class="q-chip">03 Attributes</a>
+            <a href="#sec-04" class="q-chip">04 GET vs POST</a>
+            <a href="#sec-05" class="q-chip">05 Form Data</a>
+            <a href="#sec-06" class="q-chip">06 Lifecycle</a>
+            <a href="#sec-07" class="q-chip">07 enctype</a>
+            <a href="#sec-08" class="q-chip">08 Autocomplete</a>
+            <a href="#sec-09" class="q-chip">09 Accessibility</a>
+            <a href="#sec-10" class="q-chip">10 Security</a>
+            <a href="#sec-11" class="q-chip">11 Examples</a>
+            <a href="#sec-12" class="q-chip">12 Simulator</a>
+            <a href="#sec-13" class="q-chip">13 Tree</a>
+            <a href="#sec-14" class="q-chip">14 Mistakes</a>
+            <a href="#sec-15" class="q-chip">15 Practices</a>
+            <a href="#sec-16" class="q-chip">16 Q&amp;A + MCQ</a>
+            <a href="#sec-17" class="q-chip">17 Exercises</a>
+            <a href="#sec-18" class="q-chip">18 Revision</a>
+        </nav>
+
+        <div class="workspace-shell">
+
+            <!-- Sticky Sidebar (Laptop / Desktop Only) -->
+            <aside class="desktop-sidebar" aria-label="Chapter Table of Contents">
+                <div class="sidebar-card">
+                    <div class="sidebar-head">
+                        <span class="sidebar-dot"></span>
+                        <span>Chapter Contents</span>
+                    </div>
+                    <div class="sidebar-progress-box">
+                        <div class="sp-row">
+                            <span>Exercises Done</span>
+                            <strong id="sidebarExCount">0 / 4</strong>
+                        </div>
+                        <div class="sp-bar"><div class="sp-fill" id="sidebarExFill"></div></div>
+                    </div>
+                    <ul class="sidebar-nav" id="sidebarNav">
+                        <li><a href="#sec-01" class="s-link active"><span class="s-num">01</span> Introduction to Forms</a></li>
+                        <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> Understanding &lt;form&gt;</a></li>
+                        <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> HTML Form Attributes</a></li>
+                        <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> GET vs POST Methods</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Form Data &amp; Key-Value</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Submission Lifecycle</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Encoding Types (enctype)</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Autocomplete &amp; Autofill</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Accessibility &amp; Usability</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> HTML Form Security</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Practical Form Examples</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Interactive Form Lab</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Forms Hierarchy Tree</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Common Mistakes</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Best Practices &amp; Summary</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Interview Q&amp;A + MCQs</a></li>
+                        <li><a href="#sec-17" class="s-link"><span class="s-num">17</span> Practice Exercises</a></li>
+                        <li><a href="#sec-18" class="s-link"><span class="s-num">18</span> Quick Revision</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Reading Content -->
+            <main class="content-area">
+
+                <!-- Section 01 -->
+                <section class="card reveal" id="sec-01">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                            <span>01</span>
+                        </span>
+                        <span class="sec-title-text">Introduction to HTML Forms</span>
+                    </h2>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; TWO-WAY WEB COMMUNICATION</span>
+                        <p>Until now, tags like headings, images, tables, and videos only let websites <em>show</em> content to visitors. <strong>HTML Forms</strong> turn a static webpage into a two-way interactive conversation &mdash; letting users type, choose, upload, search, log in, and send information directly back to a web server.</p>
+                    </div>
+
+                    <p><strong>Definition:</strong> An <strong>HTML Form</strong> is an interactive webpage section built with <code class="inline-code">&lt;form&gt;</code> that collects user input (such as text, passwords, choices, or files) and packages it into structured data sent to a server or JavaScript handler for processing.</p>
+
+                    <h3 class="sub-heading">Real-World Applications &amp; 7 Common Form Types</h3>
+                    <div class="usecase-grid">
+                        <div class="usecase-card"><strong>1. Login Form</strong><span>Email/Username + password verification to enter private accounts</span></div>
+                        <div class="usecase-card"><strong>2. Registration Form</strong><span>Collecting profile details to create a brand-new user account</span></div>
+                        <div class="usecase-card"><strong>3. Contact Form</strong><span>Sending inquiries or support messages directly to site owners</span></div>
+                        <div class="usecase-card"><strong>4. Feedback Form</strong><span>Gathering ratings, reviews, and customer satisfaction surveys</span></div>
+                        <div class="usecase-card"><strong>5. Search Form</strong><span>Typing keywords to query Google, YouTube, or e-commerce catalogs</span></div>
+                        <div class="usecase-card"><strong>6. Job Application Form</strong><span>Entering skills, experience, and uploading PDF resumes</span></div>
+                        <div class="usecase-card"><strong>7. Online Payment Form</strong><span>Entering billing address and secure tokenized checkout details</span></div>
+                    </div>
+
+                    <h3 class="sub-heading">How HTML Forms Work (Basic Flow)</h3>
+                    <p>A user opens the page &rarr; fills inputs inside <code class="inline-code">&lt;form&gt;</code> &rarr; clicks <strong>Submit</strong> &rarr; Browser collects <code class="inline-code">name=value</code> pairs &rarr; Sends HTTP request (<code class="inline-code">GET</code> or <code class="inline-code">POST</code>) to the backend <code class="inline-code">action</code> URL &rarr; Server processes data &amp; returns a response page!</p>
+
+                    <!-- Figure 11.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_11/form_client_server_flow-11.1.png" alt="Figure 11.1: How HTML Forms Work — Client Input to Server Response Flow" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 11.1: Basic HTML form submission flow from user inputs in the browser to backend processing.</p>
+                </section>
+
+                <!-- Section 02 -->
+                <section class="card reveal" id="sec-02">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>02</span>
+                        </span>
+                        <span class="sec-title-text">Understanding the &lt;form&gt; Element</span>
+                    </h2>
+                    <p><strong>What is <code class="inline-code">&lt;form&gt;</code>?</strong> The <code class="inline-code">&lt;form&gt;</code> element is a block-level semantic container that wraps input controls (<code class="inline-code">&lt;input&gt;</code>, <code class="inline-code">&lt;textarea&gt;</code>, <code class="inline-code">&lt;select&gt;</code>, <code class="inline-code">&lt;button&gt;</code>) and defines <em>where</em> and <em>how</em> their values are submitted.</p>
+
+                    <h3 class="sub-heading">Basic Syntax &amp; Creating Your First HTML Form</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">FIRST HTML FORM EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;form action="/submit-form" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Student Quick Signup&lt;/legend&gt;
+
+    &lt;label for="uname"&gt;Full Name:&lt;/label&gt;
+    &lt;input type="text" id="uname" name="studentName" required&gt;
+
+    &lt;button type="submit"&gt;Register Now&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;form action="/submit-form" method="POST"&gt;</code> &rarr; Defines the server endpoint URL (<code class="inline-code">action</code>) and HTTP method (<code class="inline-code">POST</code>).</li>
+                            <li><code class="inline-code">&lt;fieldset&gt;</code> &amp; <code class="inline-code">&lt;legend&gt;</code> &rarr; Group related controls into a clean section with a titled caption.</li>
+                            <li><code class="inline-code">name="studentName"</code> &rarr; Crucial key name under which the entered text is sent to the server!</li>
+                            <li><code class="inline-code">&lt;button type="submit"&gt;</code> &rarr; Triggers validation and dispatches the form data.</li>
+                        </ul>
+                    </div>
+
+                    <div class="story-callout">
+                        <span class="story-tag">CRITICAL RULE &bull; NO NESTED FORMS ALLOWED!</span>
+                        <p>HTML strictly forbids nesting one <code class="inline-code">&lt;form&gt;</code> inside another <code class="inline-code">&lt;form&gt;</code>! If you write a <code class="inline-code">&lt;form&gt;</code> inside another, browsers ignore the inner form tag or submit the wrong form. Always keep multiple forms completely separate (sibling elements, never parent-child) or use HTML5 <code class="inline-code">form="id"</code> on external inputs.</p>
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section class="card reveal" id="sec-03">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>03</span>
+                        </span>
+                        <span class="sec-title-text">HTML Form Attributes (Complete Reference)</span>
+                    </h2>
+                    <p>Every major behavior of <code class="inline-code">&lt;form&gt;</code> &mdash; destination URL, HTTP method, encoding, browser autofill, validation, and response tab &mdash; is configured using these attributes:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Default Value</th>
+                                    <th>Allowed Values &amp; Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">action</code></td>
+                                    <td>Current page URL</td>
+                                    <td>Backend URL or route (e.g., <code class="inline-code">/login</code>, <code class="inline-code">https://api.site.com/send</code>) receiving the form</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">method</code></td>
+                                    <td><code class="inline-code">GET</code></td>
+                                    <td>HTTP method: <code class="inline-code">GET</code> (appends data to URL) or <code class="inline-code">POST</code> (sends data in HTTP request body)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">name</code></td>
+                                    <td>None</td>
+                                    <td>Identifies the form in DOM scripts (<code class="inline-code">document.forms["loginForm"]</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">target</code></td>
+                                    <td><code class="inline-code">_self</code></td>
+                                    <td>Where response opens: <code class="inline-code">_self</code>, <code class="inline-code">_blank</code> (new tab), <code class="inline-code">_parent</code>, <code class="inline-code">_top</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">autocomplete</code></td>
+                                    <td><code class="inline-code">on</code></td>
+                                    <td><code class="inline-code">on</code> or <code class="inline-code">off</code> &mdash; allows/prevents browser autofill suggestions</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">enctype</code></td>
+                                    <td><code class="inline-code">application/x-www-form-urlencoded</code></td>
+                                    <td>Data encoding for <code class="inline-code">POST</code>: <code class="inline-code">urlencoded</code>, <code class="inline-code">multipart/form-data</code> (files), or <code class="inline-code">text/plain</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">accept-charset</code></td>
+                                    <td>Page charset (<code class="inline-code">UTF-8</code>)</td>
+                                    <td>Character encoding used for submission (almost always <code class="inline-code">UTF-8</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">novalidate</code></td>
+                                    <td>False (omitted)</td>
+                                    <td>Boolean flag disabling browser&rsquo;s built-in HTML validation popups (useful when testing custom JS validation)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">rel</code></td>
+                                    <td>None</td>
+                                    <td>Relationship between current document and action target (e.g., <code class="inline-code">noopener</code> with <code class="inline-code">target="_blank"</code>)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="sub-heading">Common Form Attribute Combinations</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">POPULAR FORM ATTRIBUTE COMBINATIONS</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- 1. Search Form (GET + default urlencoded) --&gt;
+&lt;form action="/search" method="GET" autocomplete="on"&gt;&lt;/form&gt;
+
+&lt;!-- 2. Secure Upload Form (POST + multipart + UTF-8) --&gt;
+&lt;form action="/upload" method="POST" enctype="multipart/form-data" accept-charset="UTF-8"&gt;&lt;/form&gt;
+
+&lt;!-- 3. External New-Tab Submission (POST + _blank + rel) --&gt;
+&lt;form action="https://partner.example.com/submit" method="POST" target="_blank" rel="noopener"&gt;&lt;/form&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section class="card reveal" id="sec-04">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>04</span>
+                        </span>
+                        <span class="sec-title-text">Form Submission Methods: GET vs POST &amp; HTTP Communication</span>
+                    </h2>
+                    <p>When a user clicks Submit, the browser sends an <strong>HTTP Request</strong> to the server over Client-Server communication and waits for an <strong>HTTP Response</strong>. Choosing between <code class="inline-code">GET</code> and <code class="inline-code">POST</code> decides <em>where</em> your form data travels:</p>
+
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">G</span>
+                            <span><strong>GET Method:</strong> Appends form data directly to the URL as query parameters (<code class="inline-code">?q=html&amp;level=1</code>). Can be bookmarked, cached, and shared! Limited in length (~2048 chars depending on browser/server) and strictly visible in browser history &mdash; use for <strong>search boxes &amp; filters</strong> only.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">P</span>
+                            <span><strong>POST Method:</strong> Packages form data invisibly inside the <strong>HTTP Request Body</strong> instead of the URL. Supports huge payloads &amp; binary file uploads, cannot be bookmarked, and hides data from the address bar &mdash; mandatory for <strong>logins, passwords, signups, payments &amp; database changes</strong>.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Figure 11.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_11/get_vs_post_comparison-11.2.png" alt="Figure 11.2: GET (Data in URL) vs POST (Data in HTTP Request Body)" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 11.2: How GET exposes key-value pairs in the URL while POST hides them in the HTTP request body.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Comparison Point</th>
+                                    <th>GET Method</th>
+                                    <th>POST Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Where Data Goes</strong></td>
+                                    <td>Visible in URL query string</td>
+                                    <td>Hidden inside HTTP Request Body</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Security / Privacy</strong></td>
+                                    <td><span class="badge-red">Unsafe</span> for passwords/tokens (saved in history &amp; logs)</td>
+                                    <td><span class="badge-green">Safer</span> (never appears in URL; encrypted via HTTPS)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Data Size &amp; File Upload</strong></td>
+                                    <td>Text only; URL length limits (~2 KB)</td>
+                                    <td>No strict size cap; supports text + binary file uploads</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bookmark &amp; Cache</strong></td>
+                                    <td>Yes &mdash; results can be bookmarked/shared</td>
+                                    <td>No &mdash; browser warns before re-submitting on refresh</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Best Used For</strong></td>
+                                    <td>Search forms, filters, pagination</td>
+                                    <td>Login, signup, checkout, contact, uploads</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-orange">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Understanding Form Data, Key-Value Pairs &amp; FormData</span>
+                    </h2>
+                    <p><strong>What is Form Data?</strong> When a form is submitted, browsers collect each control&rsquo;s <code class="inline-code">name</code> attribute (the <strong>Key</strong>) and its current input text/selection (the <strong>Value</strong>) as <strong>Key-Value Pairs</strong> (<code class="inline-code">name=value</code>). <em>Important: Any input missing a <code class="inline-code">name</code> attribute is completely skipped during submission!</em></p>
+
+                    <h3 class="sub-heading">Query String &amp; URL-Encoded Structure</h3>
+                    <div class="query-bar" aria-label="Query string breakdown">
+                        <span class="q-base">https://site.com/search</span>
+                        <span class="q-mark">?</span>
+                        <span class="q-key">user</span>=<span class="q-val">Hariom+Kumar</span>
+                        <span class="q-amp">&amp;</span>
+                        <span class="q-key">course</span>=<span class="q-val">HTML</span>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; FORM DATA RULES</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">?</code> starts the Query String; <code class="inline-code">&amp;</code> separates multiple <code class="inline-code">key=value</code> pairs.</li>
+                            <li><strong>URL Encoding:</strong> Spaces become <code class="inline-code">+</code> (or <code class="inline-code">%20</code>) and special characters like <code class="inline-code">@</code> become <code class="inline-code">%40</code> so URLs never break.</li>
+                            <li><strong>Server Processing &amp; JS <code class="inline-code">FormData</code>:</strong> Backend languages (Node.js, Python, PHP) parse those keys directly, and frontend JavaScript can read all pairs instantly via <code class="inline-code">new FormData(formElement)</code>!</li>
+                        </ul>
+                    </div>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">READING FORM DATA IN JAVASCRIPT</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>const form = document.getElementById("signupForm");
+form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  const data = new FormData(form);
+  console.log(data.get("studentName")); // Reads key="studentName"
+});</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-amber">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>06</span>
+                        </span>
+                        <span class="sec-title-text">Form Submission Process &amp; Full Lifecycle</span>
+                    </h2>
+                    <p>Every time a visitor clicks the Submit button (or presses Enter inside a single-line input), the browser executes this 6-step lifecycle:</p>
+
+                    <div class="lifecycle-steps">
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 1</span>
+                            <h4>Trigger Submit</h4>
+                            <p>User clicks <code class="inline-code">&lt;button type="submit"&gt;</code> or presses Enter.</p>
+                        </div>
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 2</span>
+                            <h4>HTML Validation</h4>
+                            <p>Browser checks <code class="inline-code">required</code>, <code class="inline-code">type="email"</code>, <code class="inline-code">minlength</code> (unless <code class="inline-code">novalidate</code> is set).</p>
+                        </div>
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 3</span>
+                            <h4>Collect Data</h4>
+                            <p>Gathers every enabled control with a valid <code class="inline-code">name</code> attribute into key-value pairs.</p>
+                        </div>
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 4</span>
+                            <h4>Encode &amp; Build HTTP</h4>
+                            <p>Applies <code class="inline-code">enctype</code> and places data in URL (<code class="inline-code">GET</code>) or Body (<code class="inline-code">POST</code>).</p>
+                        </div>
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 5</span>
+                            <h4>Send to Server</h4>
+                            <p>Sends HTTP request to the <code class="inline-code">action</code> URL over HTTPS/HTTP.</p>
+                        </div>
+                        <div class="lc-step">
+                            <span class="lc-num">STEP 6</span>
+                            <h4>Response &amp; Navigation</h4>
+                            <p>Browser navigates to server&rsquo;s returned HTML page (or updates inline if handled with JS <code class="inline-code">fetch</code>).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section class="card reveal" id="sec-07">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>07</span>
+                        </span>
+                        <span class="sec-title-text">Form Encoding Types (enctype) &amp; File Uploads</span>
+                    </h2>
+                    <p><strong>What is Form Encoding?</strong> Before sending form data over the network, the browser must format spaces, symbols, and binary files into a transmission-safe structure controlled by <code class="inline-code">enctype</code> (used strictly with <code class="inline-code">method="POST"</code>).</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>enctype Value</th>
+                                    <th>How Data Looks</th>
+                                    <th>When to Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code class="inline-code">application/x-www-form-urlencoded</code> <span class="badge-blue">Default</span></td>
+                                    <td><code class="inline-code">name=Hariom&amp;city=Delhi</code> (special chars converted to <code class="inline-code">%XX</code>)</td>
+                                    <td>Standard text forms (login, signup, contact, survey)</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">multipart/form-data</code></td>
+                                    <td>Splits fields &amp; binary file bytes into multi-part MIME boundaries (no URL encoding)</td>
+                                    <td><strong>Mandatory</strong> whenever the form includes <code class="inline-code">&lt;input type="file"&gt;</code>!</td>
+                                </tr>
+                                <tr>
+                                    <td><code class="inline-code">text/plain</code></td>
+                                    <td>Spaces converted to <code class="inline-code">+</code>, one line per field, unencoded symbols</td>
+                                    <td>Debugging/inspection only &mdash; rarely used in production servers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="sub-heading">File Upload Form Example (POST + multipart/form-data)</h3>
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">FILE UPLOAD FORM</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;form action="/upload-resume" method="POST" enctype="multipart/form-data"&gt;
+  &lt;label for="cv"&gt;Upload Resume (PDF):&lt;/label&gt;
+  &lt;input type="file" id="cv" name="resumeFile" accept=".pdf" required&gt;
+  &lt;button type="submit"&gt;Upload File&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; METHOD + ENCTYPE RELATIONSHIP</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li>File uploads require <strong>both</strong> <code class="inline-code">method="POST"</code> AND <code class="inline-code">enctype="multipart/form-data"</code>. If you forget <code class="inline-code">enctype</code>, the server only receives the filename string instead of the actual file bytes!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-blue">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span>08</span>
+                        </span>
+                        <span class="sec-title-text">Form Auto-Completion &amp; Browser Autofill</span>
+                    </h2>
+                    <p><strong>What is Autocomplete?</strong> Modern browsers remember names, emails, addresses, and saved logins locally so users can fill forms in one tap. You control this with <code class="inline-code">autocomplete="on"</code> (default), <code class="inline-code">autocomplete="off"</code> (disable suggestions on OTPs or sensitive admin codes), or semantic <strong>Autofill Tokens</strong>:</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">AUTOFILL TOKENS EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;form action="/register" method="POST" autocomplete="on"&gt;
+  &lt;input type="text" name="fullName" autocomplete="name" placeholder="Full Name"&gt;
+  &lt;input type="email" name="userEmail" autocomplete="email" placeholder="Email"&gt;
+  &lt;input type="password" name="pass" autocomplete="new-password" placeholder="New Password"&gt;
+  &lt;input type="text" name="otp" autocomplete="off" placeholder="One-Time Code"&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-indigo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                            <span>09</span>
+                        </span>
+                        <span class="sec-title-text">Form Accessibility &amp; Usability Design</span>
+                    </h2>
+                    <p>Accessible forms work smoothly for everyone &mdash; including mobile touch users, keyboard-only navigators (<code class="inline-code">Tab</code> / <code class="inline-code">Enter</code>), and visually impaired users relying on <strong>Screen Readers</strong>:</p>
+
+                    <!-- Figure 11.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_11/accessible_form_design-11.3.png" alt="Figure 11.3: Accessible Form Design — Labels, Tab Order, Focus Ring and Error Feedback" loading="lazy">
+                    </div>
+                    <p class="figure-caption">Figure 11.3: Pairing &lt;label for&gt; with input ids, visible focus rings, and clear inline validation messages.</p>
+
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-blue" aria-hidden="true">1</span>
+                            <span><strong>Explicit <code class="inline-code">&lt;label for="..."&gt;</code>:</strong> Matching <code class="inline-code">for</code> to the input&rsquo;s <code class="inline-code">id</code> enlarges the mobile click target and lets screen readers announce the field title. Never replace labels with <code class="inline-code">placeholder</code> alone!</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">2</span>
+                            <span><strong>Keyboard Navigation &amp; Logical Tab Order:</strong> Follow top-to-bottom natural HTML DOM order so pressing <code class="inline-code">Tab</code> moves sequentially across fields, and never remove CSS <code class="inline-code">:focus</code> outlines!</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-green" aria-hidden="true">3</span>
+                            <span><strong>Clear Instructions &amp; Helpful Errors:</strong> Show helper examples (e.g., <em>&ldquo;Must be at least 8 characters&rdquo;</em>) and friendly red error feedback next to invalid fields.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>10</span>
+                        </span>
+                        <span class="sec-title-text">HTML Form Security (Basic Introduction)</span>
+                    </h2>
+                    <p>HTML forms handle sensitive personal info and passwords &mdash; understanding security fundamentals prevents critical vulnerabilities:</p>
+
+                    <ul class="clean-list icon-list">
+                        <li>
+                            <span class="list-ico tone-orange" aria-hidden="true">!</span>
+                            <span><strong>Client-Side vs Server-Side Validation:</strong> HTML validation (<code class="inline-code">required</code>, <code class="inline-code">maxlength</code>) improves UX, but attackers can bypass it in 2 seconds using DevTools or <code class="inline-code">curl</code>! Servers must <strong>always re-validate</strong> every submitted value.</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-green" aria-hidden="true">S</span>
+                            <span><strong>HTTPS + POST for Sensitive Data:</strong> Never submit passwords via <code class="inline-code">GET</code> (exposes secrets in URLs and server logs). Always serve login/payment pages over <strong>HTTPS</strong> to encrypt request bodies in transit, and hash passwords on the backend!</span>
+                        </li>
+                        <li>
+                            <span class="list-ico tone-purple" aria-hidden="true">X</span>
+                            <span><strong>CSRF &amp; XSS Basics:</strong> <strong>CSRF (Cross-Site Request Forgery)</strong> tricks a logged-in user&rsquo;s browser into submitting a malicious form &mdash; prevented using hidden server-generated <em>CSRF tokens</em>. <strong>XSS (Cross-Site Scripting)</strong> injects harmful scripts into text inputs &mdash; prevented by sanitizing and escaping output on the server.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 11: Practical Form Examples -->
+                <section class="card reveal" id="sec-11">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                            <span>11</span>
+                        </span>
+                        <span class="sec-title-text">Practical Form Examples (Code + Output)</span>
+                    </h2>
+                    <p>Switch tabs below to explore ready-to-use real-world HTML forms across <code class="inline-code">GET</code>, <code class="inline-code">POST</code>, and different <code class="inline-code">enctype</code> patterns:</p>
+
+                    <div class="form-tabs-bar" id="practicalFormTabs">
+                        <button type="button" class="ftab-btn active" data-ftab="login">Login (POST)</button>
+                        <button type="button" class="ftab-btn" data-ftab="search">Search (GET)</button>
+                        <button type="button" class="ftab-btn" data-ftab="register">Registration</button>
+                        <button type="button" class="ftab-btn" data-ftab="contact">Contact &amp; Feedback</button>
+                        <button type="button" class="ftab-btn" data-ftab="enctype">enctype Demo</button>
+                    </div>
+
+                    <div class="ftab-panel active" data-ftab-panel="login">
+                        <div class="code-window compact">
+                            <div class="code-header">
+                                <span class="file-label">SIMPLE LOGIN FORM (POST + HTTPS)</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                            </div>
+                            <pre><code>&lt;form action="/login" method="POST" autocomplete="on"&gt;
+  &lt;label for="loginEmail"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="loginEmail" name="email" autocomplete="email" required&gt;
+
+  &lt;label for="loginPass"&gt;Password:&lt;/label&gt;
+  &lt;input type="password" id="loginPass" name="password" autocomplete="current-password" required&gt;
+
+  &lt;button type="submit"&gt;Sign In&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ftab-panel="search">
+                        <div class="code-window compact">
+                            <div class="code-header">
+                                <span class="file-label">SEARCH FORM USING GET METHOD</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                            </div>
+                            <pre><code>&lt;form action="/search" method="GET"&gt;
+  &lt;label for="searchQ"&gt;Search Courses:&lt;/label&gt;
+  &lt;input type="search" id="searchQ" name="q" placeholder="Try HTML Forms..." required&gt;
+  &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- Submits to: /search?q=HTML+Forms --&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ftab-panel="register">
+                        <div class="code-window compact">
+                            <div class="code-header">
+                                <span class="file-label">STUDENT REGISTRATION FORM (POST)</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                            </div>
+                            <pre><code>&lt;form action="/register" method="POST"&gt;
+  &lt;label for="sName"&gt;Student Name:&lt;/label&gt;
+  &lt;input type="text" id="sName" name="fullName" required&gt;
+
+  &lt;label for="sCourse"&gt;Course:&lt;/label&gt;
+  &lt;select id="sCourse" name="course"&gt;
+    &lt;option value="html"&gt;HTML Fundamentals&lt;/option&gt;
+    &lt;option value="css"&gt;CSS Mastery&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;Create Student Account&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ftab-panel="contact">
+                        <div class="code-window compact">
+                            <div class="code-header">
+                                <span class="file-label">CONTACT &amp; FEEDBACK FORM</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                            </div>
+                            <pre><code>&lt;form action="/feedback" method="POST"&gt;
+  &lt;label for="cEmail"&gt;Your Email:&lt;/label&gt;
+  &lt;input type="email" id="cEmail" name="email" required&gt;
+
+  &lt;label for="cRating"&gt;Rating:&lt;/label&gt;
+  &lt;select id="cRating" name="rating"&gt;
+    &lt;option value="5"&gt;5 Stars - Excellent&lt;/option&gt;
+    &lt;option value="4"&gt;4 Stars - Good&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="cMsg"&gt;Message / Feedback:&lt;/label&gt;
+  &lt;textarea id="cMsg" name="message" rows="3" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send Feedback&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="ftab-panel" data-ftab-panel="enctype">
+                        <div class="code-window compact">
+                            <div class="code-header">
+                                <span class="file-label">DIFFERENT ENCTYPE CONFIGURATIONS</span>
+                                <button type="button" class="copy-btn" aria-label="Copy code"><span>Copy</span></button>
+                            </div>
+                            <pre><code>&lt;!-- 1. Default text submission --&gt;
+&lt;form action="/save" method="POST" enctype="application/x-www-form-urlencoded"&gt;&lt;/form&gt;
+
+&lt;!-- 2. File upload submission --&gt;
+&lt;form action="/upload" method="POST" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="avatar"&gt;
+&lt;/form&gt;
+
+&lt;!-- 3. Plain text (debugging only) --&gt;
+&lt;form action="/debug" method="POST" enctype="text/plain"&gt;&lt;/form&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Live Try-Out Preview &bull; Submit to See Captured Key-Value Pairs!</span>
+                        </div>
+                        <div class="browser-body">
+                            <form class="demo-html-form" id="previewTryForm">
+                                <div>
+                                    <label for="tryName">Full Name (<code class="inline-code">name="student"</code>):</label>
+                                    <input type="text" id="tryName" name="student" value="Hariom Kumar" required>
+                                </div>
+                                <div>
+                                    <label for="tryTopic">Topic (<code class="inline-code">name="topic"</code>):</label>
+                                    <select id="tryTopic" name="topic">
+                                        <option value="HTML Forms">HTML Forms</option>
+                                        <option value="GET vs POST">GET vs POST</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="demo-submit-btn">Test Form Submit</button>
+                                <div class="demo-form-output" id="previewTryOutput"></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12: Interactive Form Submission & GET/POST Lab -->
+                <section class="card reveal" id="sec-12">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-accent">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>12</span>
+                        </span>
+                        <span class="sec-title-text">Interactive GET vs POST &amp; Encoding Simulator Lab</span>
+                    </h2>
+                    <p>Configure form attributes below to watch how the browser generates the <code class="inline-code">&lt;form&gt;</code> tag and formats the outgoing HTTP payload:</p>
+
+                    <div class="playground-box">
+                        <div class="playground-header">
+                            <div class="pg-title">
+                                <span class="pg-badge">LIVE SIMULATOR</span>
+                                <strong>Inspect Form Submission Output!</strong>
+                            </div>
+                        </div>
+
+                        <div class="pg-controls" id="methodLabBtns">
+                            <button type="button" class="pg-toggle active" data-method="GET"><span class="pg-dot"></span>method="GET"</button>
+                            <button type="button" class="pg-toggle" data-method="POST"><span class="pg-dot"></span>method="POST"</button>
+                        </div>
+
+                        <div class="pg-controls" id="enctypeLabBtns">
+                            <button type="button" class="pg-toggle active" data-enc="application/x-www-form-urlencoded">urlencoded</button>
+                            <button type="button" class="pg-toggle" data-enc="multipart/form-data">multipart/form-data</button>
+                            <button type="button" class="pg-toggle" data-enc="text/plain">text/plain</button>
+                        </div>
+
+                        <div class="pg-controls">
+                            <button type="button" class="pg-toggle active" id="optAutoBtn" aria-pressed="true"><span class="pg-dot"></span>autocomplete="on"</button>
+                            <button type="button" class="pg-toggle" id="optNovalBtn" aria-pressed="false"><span class="pg-dot"></span>novalidate</button>
+                        </div>
+
+                        <div class="pg-stage">
+                            <div style="font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px;">SIMULATED HTTP REQUEST DESTINATION &amp; PAYLOAD</div>
+                            <div id="simHttpPreview" style="font-family:ui-monospace,monospace;font-size:12.5px;color:#1d4ed8;background:#eff6ff;padding:10px;border-radius:8px;border:1px solid #bfdbfe;overflow-wrap:anywhere;"></div>
+                        </div>
+
+                        <div class="pg-css-readout">
+                            <code id="formLabCode"></code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 13: Hierarchy Tree -->
+                <section class="card reveal" id="sec-13">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-teal">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>13</span>
+                        </span>
+                        <span class="sec-title-text">HTML Forms Hierarchy Tree</span>
+                    </h2>
+                    <div class="info-box">
+                        <h3>HTML FORM CONTAINER &amp; SUBMISSION FLOW</h3>
+                        <div class="dom-tree" role="tree" aria-label="HTML Forms Hierarchy">
+                            <div class="tree-root">
+                                <div class="tree-row">
+                                    <span class="tree-node node-dark">&lt;form&gt;</span>
+                                    <span class="tree-role">action, method (GET/POST), enctype, autocomplete, target, novalidate</span>
+                                </div>
+                                <ul class="tree-branch">
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-indigo">&lt;fieldset&gt;</span>
+                                            <span class="tree-role">Groups related controls + &lt;legend&gt;</span>
+                                        </div>
+                                        <ul class="tree-branch">
+                                            <li>
+                                                <div class="tree-row">
+                                                    <span class="tree-node node-blue">&lt;label for&gt; + Control</span>
+                                                    <span class="tree-role">&lt;input&gt;, &lt;select&gt;, &lt;textarea&gt; (each MUST have name="")</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="tree-row">
+                                            <span class="tree-node node-orange">&lt;button type="submit"&gt;</span>
+                                            <span class="tree-role">Collects Key-Value FormData &amp; dispatches HTTP request</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 14: Common Mistakes -->
+                <section class="card reveal warning-card" id="sec-14">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-red">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>14</span>
+                        </span>
+                        <span class="sec-title-text">Common Mistakes to Avoid</span>
+                    </h2>
+                    <ul class="clean-list mistake-list">
+                        <li><strong>Missing <code class="inline-code">name</code> attributes on inputs:</strong> Even if an input has an <code class="inline-code">id</code>, without <code class="inline-code">name="..."</code> its data is never submitted to the server.</li>
+                        <li><strong>Using <code class="inline-code">method="GET"</code> for passwords or private info:</strong> Exposes secrets visibly inside URL bars, browser history, and server logs.</li>
+                        <li><strong>Forgetting <code class="inline-code">enctype="multipart/form-data"</code> on file uploads:</strong> Files cannot upload through default <code class="inline-code">x-www-form-urlencoded</code> or <code class="inline-code">GET</code>.</li>
+                        <li><strong>Nesting one <code class="inline-code">&lt;form&gt;</code> inside another <code class="inline-code">&lt;form&gt;</code>:</strong> Invalid HTML that breaks submission behavior across browsers.</li>
+                        <li><strong>Missing <code class="inline-code">action</code> or relying solely on client-side HTML validation:</strong> Always specify valid endpoints and validate again on the server.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 15: Best Practices & Chapter Summary -->
+                <section class="card reveal" id="sec-15">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-green">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>15</span>
+                        </span>
+                        <span class="sec-title-text">Best Practices &amp; Chapter Summary</span>
+                    </h2>
+                    <ul class="clean-list check-list">
+                        <li>Always pair every input with a visible <code class="inline-code">&lt;label for="id"&gt;</code> and meaningful <code class="inline-code">name</code> attribute.</li>
+                        <li>Use <code class="inline-code">GET</code> for searches/filters and <code class="inline-code">POST</code> over <strong>HTTPS</strong> for logins, signups, and mutations.</li>
+                        <li>Add <code class="inline-code">enctype="multipart/form-data"</code> with <code class="inline-code">POST</code> whenever uploading files.</li>
+                        <li>Add semantic autofill tokens (<code class="inline-code">autocomplete="email"</code>) and maintain logical keyboard tab order.</li>
+                    </ul>
+
+                    <div class="story-callout" style="margin-top:12px;">
+                        <span class="story-tag">CHAPTER SUMMARY</span>
+                        <p><strong><code class="inline-code">&lt;form&gt;</code></strong> wraps inputs to collect <strong>Key-Value Pairs</strong> (<code class="inline-code">name=value</code>), formats them via <strong><code class="inline-code">enctype</code></strong>, validates them before sending via <strong><code class="inline-code">GET</code></strong> (URL) or <strong><code class="inline-code">POST</code></strong> (HTTP Body) to the <strong><code class="inline-code">action</code></strong> server route, and always requires server-side validation over HTTPS.</p>
+                    </div>
+                </section>
+
+                <!-- Section 16: Interview Q&A + MCQs -->
+                <section class="card reveal" id="sec-16">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-blue">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <span>16</span>
+                            </span>
+                            <span class="sec-title-text">Interview Questions &amp; Interactive MCQs</span>
+                        </h2>
+                        <button type="button" class="mini-action-btn" id="toggleAllQaBtn">Expand All</button>
+                    </div>
+
+                    <div class="qa-accordion" id="qaAccordion">
+                        <div class="qa-item open">
+                            <button type="button" class="qa-trigger" aria-expanded="true">
+                                <span class="qa-q-badge">Q1</span>
+                                <span class="qa-question">Conceptual: What happens if an input inside &lt;form&gt; has no name attribute?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">The browser skips that control completely when creating the form data payload &mdash; its value is not sent to the server on submit.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q2</span>
+                                <span class="qa-question">GET vs POST: Why should login forms NEVER use method="GET"?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">GET</code> puts the email and password visibly in the URL query string, exposing secrets in browser history, bookmarks, and server access logs. Login forms must use <code class="inline-code">method="POST"</code> over HTTPS.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q3</span>
+                                <span class="qa-question">Form Attributes: Can one &lt;form&gt; be nested inside another &lt;form&gt;?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">No! HTML strictly forbids nested <code class="inline-code">&lt;form&gt;</code> elements. Multiple forms on one page must be separate sibling blocks.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q4</span>
+                                <span class="qa-question">Submission &amp; Encoding: Which method and enctype are mandatory for uploading files?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer"><code class="inline-code">method="POST"</code> and <code class="inline-code">enctype="multipart/form-data"</code>.</div>
+                            </div>
+                        </div>
+
+                        <div class="qa-item">
+                            <button type="button" class="qa-trigger" aria-expanded="false">
+                                <span class="qa-q-badge">Q5</span>
+                                <span class="qa-question">Security: Why is HTML required validation not enough on its own?</span>
+                                <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div class="qa-panel">
+                                <div class="qa-answer">Users can disable HTML attributes using browser DevTools or bypass the webpage entirely using scripts/cURL. Backend servers must always validate, sanitize, and guard against CSRF/XSS.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">Knowledge Check: Interactive MCQs</h3>
+                    <div class="mcq-list" id="mcqList">
+                        <div class="mcq-card" data-ans="b">
+                            <div class="mcq-q">1. What is the default HTTP method of an HTML &lt;form&gt; if you omit the method attribute?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">POST</button>
+                                <button type="button" class="mcq-opt" data-opt="b">GET</button>
+                                <button type="button" class="mcq-opt" data-opt="c">PUT</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="c">
+                            <div class="mcq-q">2. Which enctype value is required to upload an image or PDF file?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">text/plain</button>
+                                <button type="button" class="mcq-opt" data-opt="b">application/x-www-form-urlencoded</button>
+                                <button type="button" class="mcq-opt" data-opt="c">multipart/form-data</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                        <div class="mcq-card" data-ans="a">
+                            <div class="mcq-q">3. Which attribute turns off the browser&rsquo;s built-in validation popups before submitting?</div>
+                            <div class="mcq-options">
+                                <button type="button" class="mcq-opt" data-opt="a">novalidate</button>
+                                <button type="button" class="mcq-opt" data-opt="b">autocomplete="off"</button>
+                                <button type="button" class="mcq-opt" data-opt="c">target="_blank"</button>
+                            </div>
+                            <div class="mcq-feedback"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 17: Practice Exercises -->
+                <section class="card reveal exercises-section" id="sec-17">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-purple">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                <span>17</span>
+                            </span>
+                            <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
+                        </h2>
+                        <span class="ex-status-pill" id="exProgressPill">0 / 4 Done</span>
+                    </div>
+
+                    <div class="ex-progress-track" aria-hidden="true">
+                        <div class="ex-progress-fill" id="exProgressBar"></div>
+                    </div>
+
+                    <div class="exercises-grid">
+                        <!-- Exercise 1 -->
+                        <article class="exercise-card" data-ex-id="ex-1">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-easy">TASK 1 &bull; SEARCH (GET)</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Book Search Bar Using GET</h3>
+                            <ul class="ex-tasks">
+                                <li>Build a <code class="inline-code">&lt;form action="/books" method="GET"&gt;</code>.</li>
+                                <li>Add a labeled search input with <code class="inline-code">name="query"</code> and a submit button.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Submitting <code class="inline-code">HTML</code> should produce <code class="inline-code">/books?query=HTML</code>.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 2 -->
+                        <article class="exercise-card" data-ex-id="ex-2">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-medium">TASK 2 &bull; LOGIN (POST)</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Accessible Login Form</h3>
+                            <ul class="ex-tasks">
+                                <li>Use <code class="inline-code">method="POST"</code> and <code class="inline-code">autocomplete="on"</code>.</li>
+                                <li>Pair <code class="inline-code">&lt;label for&gt;</code> with <code class="inline-code">email</code> &amp; <code class="inline-code">current-password</code> tokens.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Never use <code class="inline-code">GET</code> when sending passwords!
+                            </div>
+                        </article>
+
+                        <!-- Exercise 3 -->
+                        <article class="exercise-card" data-ex-id="ex-3">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-pro">TASK 3 &bull; JOB APPLICATION</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Resume Upload Form</h3>
+                            <ul class="ex-tasks">
+                                <li>Set <code class="inline-code">method="POST"</code> and <code class="inline-code">enctype="multipart/form-data"</code>.</li>
+                                <li>Include candidate name, email, and <code class="inline-code">&lt;input type="file" name="cv"&gt;</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Wrap fields inside <code class="inline-code">&lt;fieldset&gt;</code> with a <code class="inline-code">&lt;legend&gt;</code> title.
+                            </div>
+                        </article>
+
+                        <!-- Exercise 4 -->
+                        <article class="exercise-card" data-ex-id="ex-4">
+                            <div class="ex-card-top">
+                                <span class="ex-level level-challenge">TASK 4 &bull; JAVASCRIPT + FORMDATA</span>
+                                <button type="button" class="ex-done-btn" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mark Done</span>
+                                </button>
+                            </div>
+                            <h3 class="ex-title">Intercept Submit with FormData</h3>
+                            <ul class="ex-tasks">
+                                <li>Attach a <code class="inline-code">submit</code> listener using <code class="inline-code">e.preventDefault()</code>.</li>
+                                <li>Read all submitted key-value pairs via <code class="inline-code">new FormData(form)</code>.</li>
+                            </ul>
+                            <button type="button" class="hint-toggle-btn"><span>Show Hint</span></button>
+                            <div class="ex-hint" hidden>
+                                <strong>Hint:</strong> Loop over <code class="inline-code">for (const [k, v] of data.entries())</code> in JS.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 18: Quick Revision -->
+                <section class="card reveal revision-card" id="sec-18">
+                    <div class="title-with-action">
+                        <h2 class="section-title">
+                            <span class="sec-badge tone-amber">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>18</span>
+                            </span>
+                            <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
+                        </h2>
+                        <span class="rev-counter" id="revCounter">0 / 6 Revised</span>
+                    </div>
+
+                    <div class="revision-grid" id="revisionGrid">
+                        <button type="button" class="rev-item" data-rev-id="r1">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;form&gt;</strong> collects user data; never nest forms</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r2">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>name="key"</strong> is mandatory for every input</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r3">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>GET</strong> uses URL; <strong>POST</strong> uses Request Body</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r4">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>multipart/form-data</strong> uploads binary files</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r5">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>&lt;label for&gt;</strong> improves accessibility &amp; focus</span>
+                        </button>
+                        <button type="button" class="rev-item" data-rev-id="r6">
+                            <span class="rev-check" aria-hidden="true">&#10003;</span>
+                            <span><strong>HTTPS + Server Validation</strong> protect forms</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>CodeCloner &bull; Chapter 11: HTML Forms Intro</span>
+            <span>Interactive Complete Guide &bull; 18 Sections</span>
+        </footer>
+
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobile Topics Drawer
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!mobileDrawer || !drawerBackdrop) return;
+                if (open) {
+                    mobileDrawer.hidden = false;
+                    drawerBackdrop.hidden = false;
+                    requestAnimationFrame(() => {
+                        mobileDrawer.classList.add('is-open');
+                        drawerBackdrop.classList.add('is-open');
+                    });
+                    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileDrawer.classList.remove('is-open');
+                    drawerBackdrop.classList.remove('is-open');
+                    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        if (!mobileDrawer.classList.contains('is-open')) {
+                            mobileDrawer.hidden = true;
+                            drawerBackdrop.hidden = true;
+                        }
+                    }, 260);
+                }
+            }
+
+            openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+            closeDrawerBtn?.addEventListener('click', () => setDrawer(false));
+            drawerBackdrop?.addEventListener('click', () => setDrawer(false));
+            document.querySelectorAll('.drawer-link').forEach((link) => {
+                link.addEventListener('click', () => setDrawer(false));
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) {
+                    setDrawer(false);
+                }
+            });
+
+            // 2. Scroll Progress, Active Section Highlighting & Back to Top
+            const readingProgress = document.getElementById('readingProgress');
+            const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = Array.from(document.querySelectorAll('main .card[id]'));
+            const quickChips = Array.from(document.querySelectorAll('.quick-nav-strip .q-chip'));
+            const sidebarLinks = Array.from(document.querySelectorAll('#sidebarNav .s-link'));
+            const drawerLinks = Array.from(document.querySelectorAll('#drawerLinks .drawer-link'));
+            const quickStrip = document.querySelector('.quick-nav-strip');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+                if (readingProgress) readingProgress.style.width = pct + '%';
+                if (scrollPercentBadge) scrollPercentBadge.textContent = pct + '%';
+
+                if (backToTopBtn) {
+                    backToTopBtn.classList.toggle('visible', scrollTop > 360);
+                }
+
+                let currentId = sections[0]?.id || '';
+                const offset = 140;
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= offset) {
+                        currentId = sec.id;
+                    }
+                }
+
+                const syncLinks = (links) => {
+                    links.forEach((a) => {
+                        const match = a.getAttribute('href') === '#' + currentId;
+                        a.classList.toggle('active', match);
+                        if (match && a.classList.contains('q-chip') && quickStrip) {
+                            const targetLeft = a.offsetLeft - (quickStrip.clientWidth / 2) + (a.clientWidth / 2);
+                            quickStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                        }
+                    });
+                };
+                syncLinks(quickChips);
+                syncLinks(sidebarLinks);
+                syncLinks(drawerLinks);
+            }
+
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        updateScrollUI();
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            backToTopBtn?.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Reveal Animation with IntersectionObserver
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '60px 0px 60px 0px' });
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 4. Copy Code Buttons
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const codeEl = btn.closest('.code-window')?.querySelector('pre code');
+                    if (!codeEl) return;
+                    const text = codeEl.innerText;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    const label = btn.querySelector('span');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'Copy';
+                    }, 1800);
+                });
+            });
+
+            // 5. Practical Form Examples Tabs & Live Submit Preview (Section 11)
+            const ftabBtns = Array.from(document.querySelectorAll('#practicalFormTabs .ftab-btn'));
+            const ftabPanels = Array.from(document.querySelectorAll('.ftab-panel[data-ftab-panel]'));
+            ftabBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.ftab;
+                    ftabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    ftabPanels.forEach((p) => p.classList.toggle('active', p.dataset.ftabPanel === key));
+                });
+            });
+
+            const previewTryForm = document.getElementById('previewTryForm');
+            const previewTryOutput = document.getElementById('previewTryOutput');
+            previewTryForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!previewTryOutput) return;
+                const fd = new FormData(previewTryForm);
+                const pairs = [];
+                for (const [k, v] of fd.entries()) {
+                    pairs.push(`${k}=${encodeURIComponent(String(v))}`);
+                }
+                previewTryOutput.style.display = 'block';
+                previewTryOutput.textContent = `FormData Captured -> ${pairs.join(' & ')}`;
+            });
+
+            // 6. Interactive GET vs POST & Encoding Simulator (Section 12)
+            const simState = { method: 'GET', enc: 'application/x-www-form-urlencoded', auto: true, noval: false };
+            const methodLabBtns = Array.from(document.querySelectorAll('#methodLabBtns .pg-toggle'));
+            const enctypeLabBtns = Array.from(document.querySelectorAll('#enctypeLabBtns .pg-toggle'));
+            const optAutoBtn = document.getElementById('optAutoBtn');
+            const optNovalBtn = document.getElementById('optNovalBtn');
+            const simHttpPreview = document.getElementById('simHttpPreview');
+            const formLabCode = document.getElementById('formLabCode');
+
+            function renderFormSim() {
+                if (!simHttpPreview || !formLabCode) return;
+
+                if (simState.method === 'GET') {
+                    simHttpPreview.textContent = 'GET https://codecloner.com/submit?student=Hariom+Kumar&course=HTML';
+                } else if (simState.enc === 'multipart/form-data') {
+                    simHttpPreview.textContent = 'POST https://codecloner.com/submit | Headers: Content-Type: multipart/form-data; boundary=----WebKitFormBoundary | Body: [fields + binary file bytes]';
+                } else if (simState.enc === 'text/plain') {
+                    simHttpPreview.textContent = 'POST https://codecloner.com/submit | Headers: Content-Type: text/plain | Body: student=Hariom Kumar (line break) course=HTML';
+                } else {
+                    simHttpPreview.textContent = 'POST https://codecloner.com/submit | Headers: Content-Type: application/x-www-form-urlencoded | Body: student=Hariom+Kumar&course=HTML';
+                }
+
+                const attrs = ['action="/submit"', `method="${simState.method}"`];
+                if (simState.method === 'POST') {
+                    attrs.push(`enctype="${simState.enc}"`);
+                }
+                attrs.push(`autocomplete="${simState.auto ? 'on' : 'off'}"`);
+                if (simState.noval) attrs.push('novalidate');
+
+                const lt = '\x3C';
+                const gt = '\x3E';
+                formLabCode.textContent = [
+                    `${lt}form ${attrs.join(' ')}${gt}`,
+                    `  ${lt}input type="text" name="student" required${gt}`,
+                    `  ${lt}button type="submit"${gt}Submit${lt}/button${gt}`,
+                    `${lt}/form${gt}`
+                ].join('\n');
+            }
+
+            methodLabBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    simState.method = btn.dataset.method || 'GET';
+                    methodLabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderFormSim();
+                });
+            });
+
+            enctypeLabBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    simState.enc = btn.dataset.enc || 'application/x-www-form-urlencoded';
+                    enctypeLabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    renderFormSim();
+                });
+            });
+
+            optAutoBtn?.addEventListener('click', () => {
+                simState.auto = !simState.auto;
+                optAutoBtn.classList.toggle('active', simState.auto);
+                optAutoBtn.setAttribute('aria-pressed', String(simState.auto));
+                renderFormSim();
+            });
+
+            optNovalBtn?.addEventListener('click', () => {
+                simState.noval = !simState.noval;
+                optNovalBtn.classList.toggle('active', simState.noval);
+                optNovalBtn.setAttribute('aria-pressed', String(simState.noval));
+                renderFormSim();
+            });
+            renderFormSim();
+
+            // 7. Interactive MCQs (Section 16)
+            document.querySelectorAll('#mcqList .mcq-card').forEach((card) => {
+                const ans = card.dataset.ans;
+                const feedback = card.querySelector('.mcq-feedback');
+                const opts = Array.from(card.querySelectorAll('.mcq-opt'));
+                opts.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const chosen = btn.dataset.opt;
+                        opts.forEach((o) => o.classList.remove('is-right', 'is-wrong'));
+                        if (chosen === ans) {
+                            btn.classList.add('is-right');
+                            if (feedback) feedback.textContent = 'Correct! Great job.';
+                        } else {
+                            btn.classList.add('is-wrong');
+                            const rightBtn = opts.find((o) => o.dataset.opt === ans);
+                            rightBtn?.classList.add('is-right');
+                            if (feedback) feedback.textContent = 'Not quite — check the green highlighted answer above.';
+                        }
+                    });
+                });
+            });
+
+            // 8. Interview Q&A Accordion (Section 16)
+            const qaItems = Array.from(document.querySelectorAll('#qaAccordion .qa-item'));
+            const toggleAllQaBtn = document.getElementById('toggleAllQaBtn');
+
+            function syncExpandAllLabel() {
+                if (!toggleAllQaBtn) return;
+                const allOpen = qaItems.every((item) => item.classList.contains('open'));
+                toggleAllQaBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+            }
+
+            qaItems.forEach((item) => {
+                const trigger = item.querySelector('.qa-trigger');
+                trigger?.addEventListener('click', () => {
+                    const isOpen = item.classList.toggle('open');
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    syncExpandAllLabel();
+                });
+            });
+
+            toggleAllQaBtn?.addEventListener('click', () => {
+                const shouldOpen = !qaItems.every((item) => item.classList.contains('open'));
+                qaItems.forEach((item) => {
+                    item.classList.toggle('open', shouldOpen);
+                    item.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(shouldOpen));
+                });
+                syncExpandAllLabel();
+            });
+            syncExpandAllLabel();
+
+            // 9. Practice Exercises Tracking & Hints (Section 17)
+            const EX_STORAGE_KEY = 'codecloner_ch11_exercises_v1';
+            const exCards = Array.from(document.querySelectorAll('.exercise-card[data-ex-id]'));
+            const exProgressPill = document.getElementById('exProgressPill');
+            const exProgressBar = document.getElementById('exProgressBar');
+            const sidebarExCount = document.getElementById('sidebarExCount');
+            const sidebarExFill = document.getElementById('sidebarExFill');
+
+            let savedEx = {};
+            try { savedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateExerciseProgress() {
+                const total = exCards.length;
+                let done = 0;
+                exCards.forEach((card) => {
+                    const id = card.dataset.exId;
+                    const isDone = Boolean(savedEx[id]);
+                    if (isDone) done++;
+                    card.classList.toggle('is-completed', isDone);
+                    const btn = card.querySelector('.ex-done-btn');
+                    if (btn) {
+                        btn.setAttribute('aria-pressed', String(isDone));
+                        const span = btn.querySelector('span');
+                        if (span) span.textContent = isDone ? 'Completed' : 'Mark Done';
+                    }
+                });
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                if (exProgressPill) exProgressPill.textContent = `${done} / ${total} Done`;
+                if (exProgressBar) exProgressBar.style.width = pct + '%';
+                if (sidebarExCount) sidebarExCount.textContent = `${done} / ${total}`;
+                if (sidebarExFill) sidebarExFill.style.width = pct + '%';
+            }
+
+            exCards.forEach((card) => {
+                const id = card.dataset.exId;
+                const doneBtn = card.querySelector('.ex-done-btn');
+                doneBtn?.addEventListener('click', () => {
+                    savedEx[id] = !savedEx[id];
+                    try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(savedEx)); } catch {}
+                    updateExerciseProgress();
+                });
+
+                const hintBtn = card.querySelector('.hint-toggle-btn');
+                const hintBox = card.querySelector('.ex-hint');
+                hintBtn?.addEventListener('click', () => {
+                    if (!hintBox) return;
+                    const show = hintBox.hidden;
+                    hintBox.hidden = !show;
+                    const span = hintBtn.querySelector('span');
+                    if (span) span.textContent = show ? 'Hide Hint' : 'Show Hint';
+                });
+            });
+            updateExerciseProgress();
+
+            // 10. Interactive Quick Revision Checklist (Section 18)
+            const REV_STORAGE_KEY = 'codecloner_ch11_revision_v1';
+            const revItems = Array.from(document.querySelectorAll('#revisionGrid .rev-item'));
+            const revCounter = document.getElementById('revCounter');
+            let savedRev = {};
+            try { savedRev = JSON.parse(localStorage.getItem(REV_STORAGE_KEY) || '{}'); } catch {}
+
+            function updateRevisionUI() {
+                let count = 0;
+                revItems.forEach((btn) => {
+                    const id = btn.dataset.revId;
+                    const checked = Boolean(savedRev[id]);
+                    if (checked) count++;
+                    btn.classList.toggle('is-checked', checked);
+                });
+                if (revCounter) revCounter.textContent = `${count} / ${revItems.length} Revised`;
+            }
+
+            revItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.revId;
+                    savedRev[id] = !savedRev[id];
+                    try { localStorage.setItem(REV_STORAGE_KEY, JSON.stringify(savedRev)); } catch {}
+                    updateRevisionUI();
+                });
+            });
+            updateRevisionUI();
+        })();
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
-    <title>CodeCloner - Chapter 03: HTML Tags &amp; Elements</title>
+    <title>CodeCloner - Chapter 03: HTML Tags, Elements &amp; Attributes</title>
     <link rel="stylesheet" href="chapter_3.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
             </span>
             <div class="topbar-titles">
                 <span class="topbar-brand">CodeCloner</span>
-                <span class="topbar-sub">Ch 03 &bull; Tags &amp; Elements</span>
+                <span class="topbar-sub">Ch 03 &bull; Tags, Elements &amp; Attributes</span>
             </div>
         </div>
         <div class="topbar-actions">
@@ -47,7 +47,7 @@
         <div class="drawer-header">
             <div class="drawer-title-wrap">
                 <span class="drawer-badge">CHAPTER 03</span>
-                <h3>HTML Tags &amp; Elements &bull; Topics</h3>
+                <h3>Tags, Elements &amp; Attributes</h3>
             </div>
             <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close menu">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -61,17 +61,18 @@
             <a href="#sec-02" class="drawer-link"><span class="dl-num">02</span> What are HTML Tags?</a>
             <a href="#sec-03" class="drawer-link"><span class="dl-num">03</span> What are HTML Elements?</a>
             <a href="#sec-04" class="drawer-link"><span class="dl-num">04</span> Types of HTML Tags</a>
-            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Important HTML Tags</a>
-            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Attributes in HTML</a>
-            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> Block vs Inline Elements</a>
-            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Semantic HTML</a>
-            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Real-Life Mini Webpage</a>
-            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Elements Hierarchy Tree</a>
-            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Common Mistakes to Avoid</a>
-            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Best Practices</a>
-            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Common Interview Questions</a>
-            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Practice Exercises</a>
-            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Quick Revision</a>
+            <a href="#sec-05" class="drawer-link"><span class="dl-num">05</span> Types of Elements &amp; Nesting</a>
+            <a href="#sec-06" class="drawer-link"><span class="dl-num">06</span> Important HTML Tags</a>
+            <a href="#sec-07" class="drawer-link"><span class="dl-num">07</span> HTML Attributes (Global &amp; Tag)</a>
+            <a href="#sec-08" class="drawer-link"><span class="dl-num">08</span> Block vs Inline Elements</a>
+            <a href="#sec-09" class="drawer-link"><span class="dl-num">09</span> Semantic HTML</a>
+            <a href="#sec-10" class="drawer-link"><span class="dl-num">10</span> Real-Life Mini Webpage</a>
+            <a href="#sec-11" class="drawer-link"><span class="dl-num">11</span> Elements Hierarchy Tree</a>
+            <a href="#sec-12" class="drawer-link"><span class="dl-num">12</span> Common Mistakes to Avoid</a>
+            <a href="#sec-13" class="drawer-link"><span class="dl-num">13</span> Best Practices</a>
+            <a href="#sec-14" class="drawer-link"><span class="dl-num">14</span> Common Interview Questions</a>
+            <a href="#sec-15" class="drawer-link"><span class="dl-num">15</span> Practice Exercises</a>
+            <a href="#sec-16" class="drawer-link"><span class="dl-num">16</span> Quick Revision</a>
         </div>
     </nav>
 
@@ -88,21 +89,21 @@
                     </svg>
                     <span>CODECLONER</span>
                 </div>
-                <span class="chapter-pill">15 Interactive Sections</span>
+                <span class="chapter-pill">16 Interactive Sections</span>
             </div>
             <div class="chapter-meta">CHAPTER 03 &bull; WEB DEVELOPMENT FUNDAMENTALS</div>
-            <h1>HTML Tags &amp; Elements</h1>
-            <p class="subtitle">Complete Detailed Guide &mdash; Tags vs Elements, Paired &amp; Void Tags, Core Tags, Attributes, Block vs Inline, Semantic HTML, Exercises &amp; Interview Q&amp;A</p>
+            <h1>HTML Tags, Elements &amp; Attributes</h1>
+            <p class="subtitle">Complete Detailed Guide &mdash; Tag vs Element, Nested, Block &amp; Inline Elements, Global (id, class, style) &amp; Tag-Specific Attributes, Semantic HTML, Exercises &amp; Interview Q&amp;A</p>
 
             <!-- Quick Stats Strip -->
             <div class="hero-stats">
                 <div class="stat-chip">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                    <span>15+ Core Tags</span>
+                    <span>5 Element Types</span>
                 </div>
                 <div class="stat-chip">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    <span>Block vs Inline Lab</span>
+                    <span>Global &amp; Tag Attrs</span>
                 </div>
                 <div class="stat-chip">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -121,17 +122,18 @@
             <a href="#sec-02" class="q-chip">02 Tags</a>
             <a href="#sec-03" class="q-chip">03 Elements</a>
             <a href="#sec-04" class="q-chip">04 Tag Types</a>
-            <a href="#sec-05" class="q-chip">05 Core Tags</a>
-            <a href="#sec-06" class="q-chip">06 Attributes</a>
-            <a href="#sec-07" class="q-chip">07 Block/Inline</a>
-            <a href="#sec-08" class="q-chip">08 Semantic</a>
-            <a href="#sec-09" class="q-chip">09 Mini Page</a>
-            <a href="#sec-10" class="q-chip">10 Hierarchy</a>
-            <a href="#sec-11" class="q-chip">11 Mistakes</a>
-            <a href="#sec-12" class="q-chip">12 Best Practices</a>
-            <a href="#sec-13" class="q-chip">13 Interview</a>
-            <a href="#sec-14" class="q-chip">14 Exercises</a>
-            <a href="#sec-15" class="q-chip">15 Revision</a>
+            <a href="#sec-05" class="q-chip">05 Element Types</a>
+            <a href="#sec-06" class="q-chip">06 Core Tags</a>
+            <a href="#sec-07" class="q-chip">07 Attributes</a>
+            <a href="#sec-08" class="q-chip">08 Block/Inline</a>
+            <a href="#sec-09" class="q-chip">09 Semantic</a>
+            <a href="#sec-10" class="q-chip">10 Mini Page</a>
+            <a href="#sec-11" class="q-chip">11 Hierarchy</a>
+            <a href="#sec-12" class="q-chip">12 Mistakes</a>
+            <a href="#sec-13" class="q-chip">13 Best Practices</a>
+            <a href="#sec-14" class="q-chip">14 Interview</a>
+            <a href="#sec-15" class="q-chip">15 Exercises</a>
+            <a href="#sec-16" class="q-chip">16 Revision</a>
         </nav>
 
         <!-- Responsive Workspace Grid -->
@@ -158,17 +160,18 @@
                         <li><a href="#sec-02" class="s-link"><span class="s-num">02</span> What are HTML Tags?</a></li>
                         <li><a href="#sec-03" class="s-link"><span class="s-num">03</span> What are HTML Elements?</a></li>
                         <li><a href="#sec-04" class="s-link"><span class="s-num">04</span> Types of HTML Tags</a></li>
-                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Important HTML Tags</a></li>
-                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Attributes in HTML</a></li>
-                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Block vs Inline Elements</a></li>
-                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Semantic HTML</a></li>
-                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Real-Life Mini Webpage</a></li>
-                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Hierarchy Tree</a></li>
-                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Common Mistakes</a></li>
-                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Best Practices</a></li>
-                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Interview Q&amp;A</a></li>
-                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Practice Exercises</a></li>
-                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Quick Revision</a></li>
+                        <li><a href="#sec-05" class="s-link"><span class="s-num">05</span> Types of Elements &amp; Nesting</a></li>
+                        <li><a href="#sec-06" class="s-link"><span class="s-num">06</span> Important HTML Tags</a></li>
+                        <li><a href="#sec-07" class="s-link"><span class="s-num">07</span> Attributes (Global &amp; Tag)</a></li>
+                        <li><a href="#sec-08" class="s-link"><span class="s-num">08</span> Block vs Inline Lab</a></li>
+                        <li><a href="#sec-09" class="s-link"><span class="s-num">09</span> Semantic HTML</a></li>
+                        <li><a href="#sec-10" class="s-link"><span class="s-num">10</span> Real-Life Mini Webpage</a></li>
+                        <li><a href="#sec-11" class="s-link"><span class="s-num">11</span> Hierarchy Tree</a></li>
+                        <li><a href="#sec-12" class="s-link"><span class="s-num">12</span> Common Mistakes</a></li>
+                        <li><a href="#sec-13" class="s-link"><span class="s-num">13</span> Best Practices</a></li>
+                        <li><a href="#sec-14" class="s-link"><span class="s-num">14</span> Interview Q&amp;A</a></li>
+                        <li><a href="#sec-15" class="s-link"><span class="s-num">15</span> Practice Exercises</a></li>
+                        <li><a href="#sec-16" class="s-link"><span class="s-num">16</span> Quick Revision</a></li>
                     </ul>
                 </div>
             </aside>
@@ -184,7 +187,11 @@
                         </span>
                         <span class="sec-title-text">What is HTML? (Quick Recap)</span>
                     </h2>
-                    <p>Imagine opening the door to a huge digital workshop where every website is built piece by piece. <strong>HTML (HyperText Markup Language)</strong> is the backbone of every webpage &mdash; it uses tags and elements to define structure, content, and meaning so browsers can render it accurately.</p>
+                    <div class="story-callout">
+                        <span class="story-tag">CORE CONCEPT &bull; STEPPING INTO THE WORKSHOP</span>
+                        <p>Imagine opening the door to a huge digital workshop where every website you&rsquo;ve ever seen was built piece by piece. The very first tool on the workbench is <strong>HTML</strong> &mdash; tags are its <em>words</em>, elements are its <em>sentences</em>, and attributes are the <em>extra details</em> attached to them.</p>
+                    </div>
+                    <p><strong>HTML (HyperText Markup Language)</strong> is the backbone of every webpage &mdash; it uses tags and elements to define structure, content, and meaning so browsers can render it accurately.</p>
 
                     <p>Think of HTML like the skeleton of every website:</p>
                     <ul class="clean-list icon-list">
@@ -218,6 +225,10 @@
                         </span>
                         <span class="sec-title-text">What are HTML Tags?</span>
                     </h2>
+                    <div class="story-callout">
+                        <span class="story-tag">KEY IDEA &bull; LABELED STORAGE BOXES</span>
+                        <p>Think of HTML tags like printed labels on moving boxes: <code class="inline-code">&lt;h1&gt;</code> tells the browser &ldquo;handle as Main Title,&rdquo; while <code class="inline-code">&lt;p&gt;</code> says &ldquo;this is a normal Paragraph.&rdquo; Without labels, the browser would see one messy wall of plain text.</p>
+                    </div>
                     <p><strong>HTML tags</strong> are special keywords enclosed in angle brackets (<code class="inline-code">&lt; &gt;</code>) used to define elements on a webpage. They tell the browser what a piece of text means (for example: <em>"Hey browser, this is a paragraph!"</em>).</p>
 
                     <div class="code-window compact">
@@ -297,14 +308,9 @@
                         </div>
                     </div>
 
-                    <!-- Image Placeholder: Figure 3.1 -->
-                    <div class="image-placeholder">
-                        <div class="placeholder-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                        <p class="placeholder-title">Figure 3.1: TAG vs. ELEMENT ANATOMY DIAGRAM</p>
-                        <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="HTML Tag vs Element Anatomy"&gt;</code></p>
+                    <!-- Figure 3.1 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_3/tag_vs_element-3.1.png" alt="Visual difference between an HTML tag and a complete HTML element" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 3.1: Visual difference between an HTML tag and a complete HTML element.</p>
 
@@ -391,12 +397,107 @@
                     </div>
                 </section>
 
-                <!-- Section 05 -->
+                <!-- Section 05: Types of HTML Elements & Nesting -->
                 <section class="card reveal" id="sec-05">
+                    <h2 class="section-title">
+                        <span class="sec-badge tone-purple">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span>05</span>
+                        </span>
+                        <span class="sec-title-text">Types of HTML Elements &amp; Nested Elements</span>
+                    </h2>
+                    <p>Based on their structure, nesting, and display layout, HTML elements are grouped into <strong>5 core types</strong>:</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Element Type</th>
+                                    <th>Meaning</th>
+                                    <th>Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge-blue">1. Container Elements</span></td>
+                                    <td>Have opening tag, content, and closing tag</td>
+                                    <td><code class="inline-code">&lt;p&gt;...&lt;/p&gt;</code>, <code class="inline-code">&lt;div&gt;...&lt;/div&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-orange">2. Empty / Void Elements</span></td>
+                                    <td>Self-standing elements with no closing tag</td>
+                                    <td><code class="inline-code">&lt;br&gt;</code>, <code class="inline-code">&lt;hr&gt;</code>, <code class="inline-code">&lt;img&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-purple">3. Nested Elements</span></td>
+                                    <td>One HTML element placed inside another element</td>
+                                    <td><code class="inline-code">&lt;p&gt;&lt;strong&gt;Hi&lt;/strong&gt;&lt;/p&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-green">4. Block-Level Elements</span></td>
+                                    <td>Take 100% width &amp; always start on a new line</td>
+                                    <td><code class="inline-code">&lt;div&gt;</code>, <code class="inline-code">&lt;h1&gt;</code>, <code class="inline-code">&lt;p&gt;</code>, <code class="inline-code">&lt;section&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge-blue">5. Inline Elements</span></td>
+                                    <td>Take only needed width &amp; stay on the same line</td>
+                                    <td><code class="inline-code">&lt;span&gt;</code>, <code class="inline-code">&lt;a&gt;</code>, <code class="inline-code">&lt;strong&gt;</code>, <code class="inline-code">&lt;img&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="sub-heading">Deep Dive: Nested HTML Elements</h3>
+                    <p><strong>Nesting</strong> means placing one element inside another parent element. In fact, every HTML webpage is nested inside <code class="inline-code">&lt;html&gt;</code> and <code class="inline-code">&lt;body&gt;</code>!</p>
+
+                    <div class="code-window compact">
+                        <div class="code-header">
+                            <span class="file-label">NESTED ELEMENTS SYNTAX &amp; EXAMPLE</span>
+                            <button type="button" class="copy-btn" aria-label="Copy code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre><code>&lt;!-- Syntax: &lt;parent&gt;&lt;child&gt;Content&lt;/child&gt;&lt;/parent&gt; --&gt;
+&lt;div&gt;
+  &lt;h2&gt;CodeCloner Card&lt;/h2&gt;
+  &lt;p&gt;
+    Learning &lt;strong&gt;Nested Elements&lt;/strong&gt; is easy!
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;div&gt; ... &lt;/div&gt;</code> &rarr; <strong>Outer Parent Container</strong> holding both <code class="inline-code">&lt;h2&gt;</code> and <code class="inline-code">&lt;p&gt;</code>.</li>
+                            <li><code class="inline-code">&lt;strong&gt;Nested Elements&lt;/strong&gt;</code> &rarr; <strong>Inner Child Element</strong> nested inside the <code class="inline-code">&lt;p&gt;</code> paragraph.</li>
+                            <li><strong>Golden Nesting Rule:</strong> Always close the <em>innermost</em> tag first before closing its parent tag (<code class="inline-code">&lt;p&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/p&gt;</code> &mdash; never overlap them!).</li>
+                        </ul>
+                    </div>
+
+                    <div class="browser-preview">
+                        <div class="browser-bar">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url-box">Nested Elements Output</span>
+                        </div>
+                        <div class="browser-body">
+                            <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #f8fafc;">
+                                <h2 style="font-size: 17px; color: #0f172a; margin-bottom: 4px;">CodeCloner Card</h2>
+                                <p style="margin: 0; font-size: 14.5px; color: #334155;">Learning <strong>Nested Elements</strong> is easy!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section class="card reveal" id="sec-06">
                     <h2 class="section-title">
                         <span class="sec-badge tone-orange">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                            <span>05</span>
+                            <span>06</span>
                         </span>
                         <span class="sec-title-text">Important HTML Tags (With Examples)</span>
                     </h2>
@@ -405,13 +506,9 @@
                     <h3 class="sub-heading">1. Headings (&lt;h1&gt; to &lt;h6&gt;)</h3>
                     <p><code class="inline-code">&lt;h1&gt;</code> is the most important largest heading, down to <code class="inline-code">&lt;h6&gt;</code> as the smallest. Search engines (SEO) rely heavily on headings!</p>
 
-                    <div class="image-placeholder has-figure">
-                        <img src="https://images.openai.com/static-rsc-4/D-3-5ibY0XUduTeuts9Z_-oyVSoMgikt6ewK4W173DUbjKhqbH-95Z0RIaRGy2gmG9V_r_FbOp_Ayvxu-d2zBFFDr0rog-WpMgIiD4ONQgTizn_t0ehyJ_x9yAh3C63SJqh3OojVcnY9I86nIdBS_pW_vF4i2kud5FmlHTtOpUpQN6bkP2xUVyGdxEuSaX1e?purpose=fullsize" alt="HTML Headings H1 to H6 Hierarchy" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-                        <div class="placeholder-fallback" hidden>
-                            <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                            <p class="placeholder-title">Figure 3.2: HTML HEADINGS HIERARCHY (H1 to H6)</p>
-                            <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="HTML Headings H1 to H6"&gt;</code></p>
-                        </div>
+                    <!-- Figure 3.2 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_3/headings_hierarchy-3.2.png" alt="HTML Headings H1 to H6 Hierarchy" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 3.2: Visual hierarchy of HTML headings from &lt;h1&gt; down to &lt;h6&gt;.</p>
 
@@ -455,13 +552,9 @@
                     <h3 class="sub-heading">3. Links (&lt;a&gt;) &amp; Images (&lt;img&gt;)</h3>
                     <p><code class="inline-code">&lt;a&gt;</code> (Anchor tag) creates clickable links via <code class="inline-code">href</code>. <code class="inline-code">&lt;img&gt;</code> embeds images using <code class="inline-code">src</code> (file path) and <code class="inline-code">alt</code> (description for accessibility).</p>
 
-                    <div class="image-placeholder has-figure">
-                        <img src="https://images.openai.com/static-rsc-4/KUBSllMZxlqn5KQRsHszkJ7tKtMglxG4VY-bb29Iycl8zNTIr9tHw66s__lHymDaTeeivAlR8-vvkE9J8fnS4Ky_1iO89DnsGJFyzsR0zdhX7QktQs534rrR-plJjhjxNWNPTTt5a-YJVHjcJVqjpPZ7uBlxUXt2FTOWTDNplP4saz9_B47qtlm8QiawpHIH?purpose=fullsize" alt="HTML Image Tag src and alt attributes" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-                        <div class="placeholder-fallback" hidden>
-                            <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                            <p class="placeholder-title">Figure 3.3: HTML &lt;IMG&gt; TAG &mdash; SRC &amp; ALT ATTRIBUTES</p>
-                            <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="HTML Image Tag Attributes"&gt;</code></p>
-                        </div>
+                    <!-- Figure 3.3 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_3/html_img_src_alt-3.3.png" alt="HTML Image Tag src and alt attributes" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 3.3: How &lt;img&gt; uses src for the image URL/path and alt for descriptive fallback text.</p>
 
@@ -505,13 +598,9 @@
 
                     <!-- Tables -->
                     <h3 class="sub-heading">5. Tables (&lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;)</h3>
-                    <div class="image-placeholder has-figure">
-                        <img src="https://images.openai.com/static-rsc-4/3XTmsXDltZaWLgZR0tjVyBC78Dwfu6RkSlc6clUj5DwmAih75jl8TjDjdIJKUytRLtaeqJhGECzcnsNOqVP0B7gx0Hji8sGag31FekZ07XbtIt8rMW-gDJkwKU2QAR1-GRjm8rwsDsYV7OFktnqxHQ5y94qD_sgaAIsQc1c626_VKx52-6nu9mZEn1Kb04PO?purpose=fullsize" alt="HTML Table Structure Diagram" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-                        <div class="placeholder-fallback" hidden>
-                            <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                            <p class="placeholder-title">Figure 3.4: HTML TABLE TAGS OVERVIEW</p>
-                            <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="HTML Table Tags Overview"&gt;</code></p>
-                        </div>
+                    <!-- Figure 3.4 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_3/html_table_tags_overview-3.4.png" alt="HTML Table Structure Diagram" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 3.4: Quick visual overview of &lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, and &lt;td&gt;.</p>
 
@@ -536,105 +625,200 @@
                     </div>
                 </section>
 
-                <!-- Section 06 -->
-                <section class="card reveal" id="sec-06">
+                <!-- Section 07: HTML Attributes (Complete Deep Dive) -->
+                <section class="card reveal" id="sec-07">
                     <h2 class="section-title">
                         <span class="sec-badge tone-blue">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                            <span>06</span>
+                            <span>07</span>
                         </span>
-                        <span class="sec-title-text">Attributes in HTML</span>
+                        <span class="sec-title-text">HTML Attributes (Syntax, Types &amp; Explanations)</span>
                     </h2>
-                    <p>HTML attributes provide additional information about an element. They are always written inside the <strong>opening tag</strong>.</p>
+                    <div class="story-callout">
+                        <span class="story-tag">KEY IDEA &bull; ELEMENT SETTINGS &amp; STICKERS</span>
+                        <p>If an HTML tag is a gadget, <strong>attributes</strong> are its settings knobs. An <code class="inline-code">&lt;a&gt;</code> tag knows it is a link, but the <code class="inline-code">href</code> attribute tells it <em>where</em> to go, and <code class="inline-code">target="_blank"</code> tells it <em>how</em> to open.</p>
+                    </div>
+                    <p><strong>HTML Attributes</strong> provide additional information, configuration, or styling to an HTML element. They are always written inside the <strong>opening tag</strong> in <code class="inline-code">name="value"</code> format.</p>
 
+                    <h3 class="sub-heading">General Syntax &amp; Example</h3>
                     <div class="code-window compact">
                         <div class="code-header">
-                            <span class="file-label">ATTRIBUTE SYNTAX &amp; EXAMPLE</span>
+                            <div class="code-dots"><i></i><i></i><i></i></div>
+                            <span class="file-label">ATTRIBUTE SYNTAX &amp; LINK EXAMPLE</span>
                             <button type="button" class="copy-btn" aria-label="Copy code">
                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                 <span>Copy</span>
                             </button>
                         </div>
                         <pre><code>&lt;!-- Basic Syntax --&gt;
-&lt;tag attribute="value"&gt;Content&lt;/tag&gt;
+&lt;tagname attribute="value"&gt;Content&lt;/tagname&gt;
 
 &lt;!-- Real Example --&gt;
-&lt;a href="https://example.com" target="_blank"&gt;
-  Visit
-&lt;/a&gt;</code></pre>
+&lt;a href="https://example.com"&gt;Google&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;a&gt; ... &lt;/a&gt;</code> &rarr; <strong>HTML Anchor Tag</strong> (creates a hyperlink).</li>
+                            <li><code class="inline-code">href</code> &rarr; <strong>Attribute Name</strong> (Hypertext Reference: specifies where the link goes).</li>
+                            <li><code class="inline-code">"https://example.com"</code> &rarr; <strong>Attribute Value</strong> (the destination URL wrapped in quotes).</li>
+                            <li><code class="inline-code">Google</code> &rarr; <strong>Visible Link Text</strong> clicked by the user.</li>
+                        </ul>
                     </div>
 
                     <div class="info-box">
                         <h3>
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                            IMPORTANT RULES OF ATTRIBUTES
+                            4 GOLDEN RULES OF ATTRIBUTES
                         </h3>
                         <ul class="clean-list rule-mini-list">
                             <li>Always written inside the <strong>opening tag</strong> (never in the closing tag).</li>
-                            <li>Come in <code class="inline-code">name="value"</code> pairs.</li>
-                            <li>You can add multiple attributes separated by spaces.</li>
-                            <li>Attribute values should always be wrapped in quotes (<code class="inline-code">" "</code>).</li>
+                            <li>Usually come in <code class="inline-code">attribute="value"</code> pairs.</li>
+                            <li>You can add multiple attributes on one tag separated by spaces.</li>
+                            <li>Attribute names should be lowercase and values wrapped in double quotes (<code class="inline-code">" "</code>).</li>
                         </ul>
                     </div>
 
+                    <!-- Types of Attributes -->
+                    <h3 class="sub-heading">Types of HTML Attributes</h3>
+                    <p>HTML attributes are divided into two major categories: <strong>Global Attributes</strong> (work on any tag) and <strong>Element-Specific / Tag Attributes</strong> (work only on specific tags).</p>
+
+                    <div class="elements-stack">
+                        <!-- A. Global Attributes -->
+                        <div class="element-block">
+                            <div class="element-head">
+                                <span class="element-label">A. GLOBAL ATTRIBUTES (WORK ON ANY TAG)</span>
+                                <span class="element-chip">id &bull; class &bull; style &bull; title</span>
+                            </div>
+                            <p>Global attributes can be applied to <strong>any visible HTML element</strong> (<code class="inline-code">&lt;h1&gt;</code>, <code class="inline-code">&lt;p&gt;</code>, <code class="inline-code">&lt;div&gt;</code>, <code class="inline-code">&lt;a&gt;</code>, etc.).</p>
+
+                            <div class="code-window compact">
+                                <div class="code-header">
+                                    <span class="file-label">GLOBAL ATTRIBUTES SYNTAX &amp; EXAMPLES</span>
+                                    <button type="button" class="copy-btn" aria-label="Copy code">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre><code>&lt;!-- 1. id Attribute (Unique name for ONE element) --&gt;
+&lt;h1 id="main-heading"&gt;Welcome&lt;/h1&gt;
+
+&lt;!-- 2. class Attribute (Shared group name for MANY elements) --&gt;
+&lt;p class="note-text"&gt;First note&lt;/p&gt;
+&lt;p class="note-text"&gt;Second note&lt;/p&gt;
+
+&lt;!-- 3. style Attribute (Inline CSS styling) --&gt;
+&lt;p style="color: blue; font-size: 16px;"&gt;Styled Text&lt;/p&gt;
+
+&lt;!-- 4. title Attribute (Hover tooltip text) --&gt;
+&lt;span title="HyperText Markup Language"&gt;HTML&lt;/span&gt;</code></pre>
+                            </div>
+
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; GLOBAL ATTRIBUTES EXPLAINED</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">id="main-heading"</code> &rarr; Gives a <strong>unique ID</strong> to one element (cannot repeat the same ID twice on a page; targeted with <code class="inline-code">#main-heading</code> in CSS/JS).</li>
+                                    <li><code class="inline-code">class="note-text"</code> &rarr; Assigns a <strong>reusable group name</strong> so multiple elements share the same CSS design (targeted with <code class="inline-code">.note-text</code>).</li>
+                                    <li><code class="inline-code">style="color: blue; font-size: 16px;"</code> &rarr; Applies <strong>inline CSS styles</strong> directly to that single element.</li>
+                                    <li><code class="inline-code">title="..."</code> &rarr; Displays a small <strong>tooltip popup</strong> when the user hovers the mouse over the element.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- B. Element-Specific (Tag) Attributes -->
+                        <div class="element-block">
+                            <div class="element-head">
+                                <span class="element-label">B. ELEMENT-SPECIFIC (TAG) ATTRIBUTES</span>
+                                <span class="element-chip">Tag-Only Attributes</span>
+                            </div>
+                            <p>Tag-specific attributes work only with <strong>particular HTML tags</strong> because they control that tag's special behavior.</p>
+
+                            <div class="code-window compact">
+                                <div class="code-header">
+                                    <span class="file-label">TAG-SPECIFIC ATTRIBUTES EXAMPLES</span>
+                                    <button type="button" class="copy-btn" aria-label="Copy code">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <pre><code>&lt;!-- href &amp; target work on &lt;a&gt; --&gt;
+&lt;a href="https://google.com" target="_blank"&gt;Open Google&lt;/a&gt;
+
+&lt;!-- src, alt, width work on &lt;img&gt; --&gt;
+&lt;img src="logo.png" alt="CodeCloner Logo" width="180"&gt;
+
+&lt;!-- lang works on &lt;html&gt; --&gt;
+&lt;html lang="en"&gt;</code></pre>
+                            </div>
+
+                            <div class="explain-box">
+                                <div class="explain-head">
+                                    <span class="explain-badge">HERE &bull; TAG ATTRIBUTES EXPLAINED</span>
+                                </div>
+                                <ul class="explain-list">
+                                    <li><code class="inline-code">href="https://google.com"</code> &amp; <code class="inline-code">target="_blank"</code> &rarr; Specific to <code class="inline-code">&lt;a&gt;</code>; sets URL and opens it in a new browser tab.</li>
+                                    <li><code class="inline-code">src="logo.png"</code>, <code class="inline-code">alt="CodeCloner Logo"</code>, <code class="inline-code">width="180"</code> &rarr; Specific to <code class="inline-code">&lt;img&gt;</code>; sets image path, fallback text, and width in pixels.</li>
+                                    <li><code class="inline-code">lang="en"</code> &rarr; Tells search engines &amp; screen readers the webpage language is English.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-heading">id vs class Attribute (Important Comparison)</h3>
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>Attribute</th>
-                                    <th>Used With</th>
-                                    <th>Purpose</th>
+                                    <th>Feature</th>
+                                    <th>id Attribute</th>
+                                    <th>class Attribute</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><code class="inline-code">href</code></td>
-                                    <td><code class="inline-code">&lt;a&gt;</code></td>
-                                    <td>Destination URL of the link</td>
+                                    <td><strong>Uniqueness</strong></td>
+                                    <td>Must be <strong>unique</strong> (only 1 element per page)</td>
+                                    <td><strong>Reusable</strong> across many elements</td>
                                 </tr>
                                 <tr>
-                                    <td><code class="inline-code">src</code> &amp; <code class="inline-code">alt</code></td>
-                                    <td><code class="inline-code">&lt;img&gt;</code></td>
-                                    <td>Image file path &amp; fallback description</td>
+                                    <td><strong>Syntax in HTML</strong></td>
+                                    <td><code class="inline-code">id="header-banner"</code></td>
+                                    <td><code class="inline-code">class="card highlight"</code></td>
                                 </tr>
                                 <tr>
-                                    <td><code class="inline-code">target="_blank"</code></td>
-                                    <td><code class="inline-code">&lt;a&gt;</code></td>
-                                    <td>Opens the link in a new browser tab</td>
+                                    <td><strong>CSS Selector</strong></td>
+                                    <td>Hash (<code class="inline-code">#header-banner</code>)</td>
+                                    <td>Dot (<code class="inline-code">.card</code>)</td>
                                 </tr>
                                 <tr>
-                                    <td><code class="inline-code">id</code> &amp; <code class="inline-code">class</code></td>
-                                    <td>Any element</td>
-                                    <td>Hooks for CSS styling &amp; JavaScript selection</td>
-                                </tr>
-                                <tr>
-                                    <td><code class="inline-code">title</code></td>
-                                    <td>Any element</td>
-                                    <td>Shows a hover tooltip text</td>
+                                    <td><strong>Best Use Case</strong></td>
+                                    <td>Jump links (<code class="inline-code">#sec-01</code>), unique JS targets</td>
+                                    <td>Styling multiple buttons, cards, or notes alike</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </section>
 
-                <!-- Section 07 -->
-                <section class="card reveal" id="sec-07">
+                <!-- Section 08 -->
+                <section class="card reveal" id="sec-08">
                     <h2 class="section-title">
                         <span class="sec-badge tone-purple">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/><rect x="13" y="14" width="8" height="7" rx="1"/></svg>
-                            <span>07</span>
+                            <span>08</span>
                         </span>
-                        <span class="sec-title-text">Block vs Inline Elements</span>
+                        <span class="sec-title-text">Block vs Inline Elements (Deep Dive &amp; Lab)</span>
                     </h2>
                     <p>Every HTML element renders as either a <strong>Block</strong> container (starts on a new line, full width) or an <strong>Inline</strong> piece (stays on the same line, content width only).</p>
 
-                    <div class="image-placeholder has-figure">
-                        <img src="https://images.openai.com/static-rsc-4/gP92oBfICX5TbFqKkaR5U0iX-MJJVuOg2OjRqys-WxKovKYh_JJygvnTg8ruTPIusbm5vsbSw7BQhHpkvIbFbGsbROCZTuNQVNlV9xNslMwqZpUszeEonGzw0YO_n_st8fHROvR36DcPYrf9BkZv0EBf74GttwH01pOSFXR2642J6nrl4sIKw7OnHZLJKDUx?purpose=fullsize" alt="Block vs Inline Elements Visual Comparison" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-                        <div class="placeholder-fallback" hidden>
-                            <span class="placeholder-tag">IMAGE PLACEHOLDER</span>
-                            <p class="placeholder-title">Figure 3.5: BLOCK vs. INLINE ELEMENTS VISUAL UNDERSTANDING</p>
-                            <p class="placeholder-desc">Yahan apna image link lagayein: <code>&lt;img src="YOUR_LINK_HERE" alt="Block vs Inline Elements"&gt;</code></p>
-                        </div>
+                    <!-- Figure 3.5 -->
+                    <div class="image-placeholder" style="padding: 0; border: none; background: transparent;">
+                        <img src="images/chapter_3/block_vs_inline_elements-3.5.png" alt="Block vs Inline Elements Visual Comparison" loading="lazy">
                     </div>
                     <p class="figure-caption">Figure 3.5: Visual comparison showing Block elements taking 100% width vs Inline elements fitting side-by-side.</p>
 
@@ -698,12 +882,12 @@
                     </div>
                 </section>
 
-                <!-- Section 08 -->
-                <section class="card reveal" id="sec-08">
+                <!-- Section 09 -->
+                <section class="card reveal" id="sec-09">
                     <h2 class="section-title">
                         <span class="sec-badge tone-teal">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                            <span>08</span>
+                            <span>09</span>
                         </span>
                         <span class="sec-title-text">Semantic HTML (Very Important)</span>
                     </h2>
@@ -759,12 +943,12 @@
                     </ul>
                 </section>
 
-                <!-- Section 09 -->
-                <section class="card reveal" id="sec-09">
+                <!-- Section 10 -->
+                <section class="card reveal" id="sec-10">
                     <h2 class="section-title">
                         <span class="sec-badge tone-blue">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                            <span>09</span>
+                            <span>10</span>
                         </span>
                         <span class="sec-title-text">Real-Life Example (Mini Webpage)</span>
                     </h2>
@@ -807,29 +991,40 @@
                         <div class="browser-body">
                             <h1 class="preview-h1">Welcome to My Site</h1>
                             <p class="preview-p">This is my first webpage.</p>
-                            <a href="#sec-09" class="preview-link">Click Here</a>
+                            <a href="#sec-10" class="preview-link">Click Here</a>
                             <div class="preview-img-chip">[ Sample Image: image.jpg ]</div>
                         </div>
+                    </div>
+
+                    <div class="explain-box">
+                        <div class="explain-head">
+                            <span class="explain-badge">HERE &bull; CODE EXPLANATION</span>
+                        </div>
+                        <ul class="explain-list">
+                            <li><code class="inline-code">&lt;html&gt;</code> &rarr; Outer root element nesting <code class="inline-code">&lt;head&gt;</code> and <code class="inline-code">&lt;body&gt;</code> inside it.</li>
+                            <li><code class="inline-code">href="https://google.com"</code> &rarr; Tag attribute on <code class="inline-code">&lt;a&gt;</code> pointing to the URL.</li>
+                            <li><code class="inline-code">src="image.jpg"</code> &amp; <code class="inline-code">alt="Sample Image"</code> &rarr; Tag attributes on void element <code class="inline-code">&lt;img&gt;</code>.</li>
+                        </ul>
                     </div>
 
                     <!-- Final Understanding Callout -->
                     <div class="info-box">
                         <h3>
                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                            FINAL UNDERSTANDING &mdash; THE STORY ANALOGY
+                            FINAL UNDERSTANDING &mdash; QUICK SUMMARY
                         </h3>
-                        <p class="story-p"><strong>Tags</strong> = Words &nbsp;&bull;&nbsp; <strong>Elements</strong> = Sentences &nbsp;&bull;&nbsp; <strong>Page</strong> = Full Story &nbsp;&bull;&nbsp; <strong>Browser</strong> = Reader that displays everything visually!</p>
+                        <p class="story-p"><strong>Tags</strong> = Words &nbsp;&bull;&nbsp; <strong>Elements</strong> = Sentences &nbsp;&bull;&nbsp; <strong>Attributes</strong> = Details/Adjectives &nbsp;&bull;&nbsp; <strong>Page</strong> = Full Story!</p>
                     </div>
                 </section>
 
-                <!-- Section 10 -->
-                <section class="card reveal" id="sec-10">
+                <!-- Section 11 -->
+                <section class="card reveal" id="sec-11">
                     <h2 class="section-title">
                         <span class="sec-badge tone-indigo">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-                            <span>10</span>
+                            <span>11</span>
                         </span>
-                        <span class="sec-title-text">Tags &amp; Elements Hierarchy Tree</span>
+                        <span class="sec-title-text">Tags, Elements &amp; Attributes Hierarchy Tree</span>
                     </h2>
                     <p>See how semantic containers and block/inline elements nest inside a real webpage DOM tree:</p>
                     <div class="info-box">
@@ -898,29 +1093,29 @@
                     </div>
                 </section>
 
-                <!-- Section 11 -->
-                <section class="card reveal warning-card" id="sec-11">
+                <!-- Section 12 -->
+                <section class="card reveal warning-card" id="sec-12">
                     <h2 class="section-title">
                         <span class="sec-badge tone-red">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                            <span>11</span>
+                            <span>12</span>
                         </span>
                         <span class="sec-title-text">Common Mistakes to Avoid</span>
                     </h2>
                     <ul class="clean-list mistake-list">
-                        <li>Forgetting to close paired container tags (e.g., leaving <code class="inline-code">&lt;ul&gt;</code> or <code class="inline-code">&lt;a&gt;</code> open).</li>
-                        <li>Putting block elements like <code class="inline-code">&lt;div&gt;</code> or <code class="inline-code">&lt;p&gt;</code> inside an inline element like <code class="inline-code">&lt;span&gt;</code>.</li>
-                        <li>Writing attributes inside the closing tag instead of the opening tag.</li>
-                        <li>Skipping the <code class="inline-code">alt</code> attribute on <code class="inline-code">&lt;img&gt;</code> or skipping quotes around attribute values.</li>
+                        <li>Overlapping nested tags like <code class="inline-code">&lt;p&gt;&lt;b&gt;Hi&lt;/p&gt;&lt;/b&gt;</code> instead of closing inner tag first (<code class="inline-code">&lt;p&gt;&lt;b&gt;Hi&lt;/b&gt;&lt;/p&gt;</code>).</li>
+                        <li>Reusing the same <code class="inline-code">id</code> on multiple elements (use <code class="inline-code">class</code> for groups, <code class="inline-code">id</code> for one unique element).</li>
+                        <li>Putting block elements (<code class="inline-code">&lt;div&gt;</code>, <code class="inline-code">&lt;p&gt;</code>) inside an inline element (<code class="inline-code">&lt;span&gt;</code>).</li>
+                        <li>Writing attributes inside the closing tag or omitting quotes and <code class="inline-code">alt</code> text.</li>
                     </ul>
                 </section>
 
-                <!-- Section 12 -->
-                <section class="card reveal" id="sec-12">
+                <!-- Section 13 -->
+                <section class="card reveal" id="sec-13">
                     <h2 class="section-title">
                         <span class="sec-badge tone-green">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            <span>12</span>
+                            <span>13</span>
                         </span>
                         <span class="sec-title-text">Best Practices</span>
                     </h2>
@@ -932,13 +1127,13 @@
                     </ul>
                 </section>
 
-                <!-- Section 13: Interactive Interview Q&A Accordion -->
-                <section class="card reveal" id="sec-13">
+                <!-- Section 14: Interactive Interview Q&A Accordion -->
+                <section class="card reveal" id="sec-14">
                     <div class="title-with-action">
                         <h2 class="section-title">
                             <span class="sec-badge tone-orange">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                <span>13</span>
+                                <span>14</span>
                             </span>
                             <span class="sec-title-text">Common Interview Questions</span>
                         </h2>
@@ -994,34 +1189,34 @@
                         <div class="qa-item">
                             <button type="button" class="qa-trigger" aria-expanded="false">
                                 <span class="qa-q-badge">Q5</span>
-                                <span class="qa-question">What are HTML Attributes and where are they written?</span>
+                                <span class="qa-question">Difference between Global &amp; Tag-Specific Attributes, and id vs class?</span>
                                 <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
                             <div class="qa-panel">
-                                <div class="qa-answer">Attributes provide extra information about an element (like <code class="inline-code">href</code>, <code class="inline-code">src</code>, <code class="inline-code">alt</code>) and are always written inside the <strong>opening tag</strong> in <code class="inline-code">name="value"</code> format.</div>
+                                <div class="qa-answer"><strong>Global attributes</strong> (<code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">style</code>, <code class="inline-code">title</code>) work on any tag, while <strong>tag-specific attributes</strong> (<code class="inline-code">href</code>, <code class="inline-code">src</code>, <code class="inline-code">alt</code>) work only on specific tags. <code class="inline-code">id</code> must be unique for one element, whereas <code class="inline-code">class</code> can be reused on many elements.</div>
                             </div>
                         </div>
 
                         <div class="qa-item">
                             <button type="button" class="qa-trigger" aria-expanded="false">
                                 <span class="qa-q-badge">Q6</span>
-                                <span class="qa-question">What is Semantic HTML and why use it?</span>
+                                <span class="qa-question">What are Nested Elements &amp; Semantic HTML?</span>
                                 <svg class="qa-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
                             <div class="qa-panel">
-                                <div class="qa-answer">Semantic HTML uses meaningful tags like <code class="inline-code">&lt;header&gt;</code>, <code class="inline-code">&lt;nav&gt;</code>, <code class="inline-code">&lt;section&gt;</code>, <code class="inline-code">&lt;article&gt;</code>, and <code class="inline-code">&lt;footer&gt;</code>, which improves SEO, accessibility, and code readability.</div>
+                                <div class="qa-answer"><strong>Nested elements</strong> are elements placed inside another parent element (closing the innermost tag first). <strong>Semantic HTML</strong> uses meaningful tags (<code class="inline-code">&lt;header&gt;</code>, <code class="inline-code">&lt;nav&gt;</code>, <code class="inline-code">&lt;section&gt;</code>, <code class="inline-code">&lt;footer&gt;</code>) for better SEO and accessibility.</div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Section 14: Practice Exercises (Hands-On Lab) -->
-                <section class="card reveal exercises-section" id="sec-14">
+                <!-- Section 15: Practice Exercises (Hands-On Lab) -->
+                <section class="card reveal exercises-section" id="sec-15">
                     <div class="title-with-action">
                         <h2 class="section-title">
                             <span class="sec-badge tone-purple">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                                <span>14</span>
+                                <span>15</span>
                             </span>
                             <span class="sec-title-text">Practice Exercises (Hands-On Tasks)</span>
                         </h2>
@@ -1130,13 +1325,13 @@
                     </div>
                 </section>
 
-                <!-- Section 15: Interactive Quick Revision -->
-                <section class="card reveal revision-card" id="sec-15">
+                <!-- Section 16: Interactive Quick Revision -->
+                <section class="card reveal revision-card" id="sec-16">
                     <div class="title-with-action">
                         <h2 class="section-title">
                             <span class="sec-badge tone-accent">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                                <span>15</span>
+                                <span>16</span>
                             </span>
                             <span class="sec-title-text">Quick Revision (Tap to Check Off)</span>
                         </h2>
@@ -1145,11 +1340,11 @@
                     <div class="revision-grid" id="revisionGrid">
                         <button type="button" class="rev-item" data-rev-id="r1">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
-                            <span><strong>Tag</strong> = keyword in &lt; &gt;</span>
+                            <span><strong>Tag vs Element</strong> = Label vs Complete Unit</span>
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r2">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
-                            <span><strong>Element</strong> = Opening + Content + Closing</span>
+                            <span><strong>Nested Elements</strong> = Elements inside parent tags</span>
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r3">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
@@ -1157,15 +1352,15 @@
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r4">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
-                            <span><strong>&lt;h1&gt;&ndash;&lt;h6&gt;</strong> = headings (SEO priority)</span>
+                            <span><strong>Global Attrs</strong> = id, class, style, title (any tag)</span>
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r5">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
-                            <span><strong>&lt;strong&gt; &amp; &lt;em&gt;</strong> = semantic bold &amp; italic</span>
+                            <span><strong>Tag Attrs</strong> = href, src, alt, target (specific tags)</span>
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r6">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
-                            <span><strong>Attributes</strong> = name="value" in opening tag</span>
+                            <span><strong>id vs class</strong> = Unique (#) vs Reusable Group (.)</span>
                         </button>
                         <button type="button" class="rev-item" data-rev-id="r7">
                             <span class="rev-check" aria-hidden="true">&#10003;</span>
@@ -1187,8 +1382,8 @@
 
         <!-- Footer -->
         <footer class="doc-footer">
-            <span>CodeCloner &bull; Chapter 03: HTML Tags &amp; Elements</span>
-            <span>Interactive Complete Guide &bull; 15 Sections</span>
+            <span>CodeCloner &bull; Chapter 03: HTML Tags, Elements &amp; Attributes</span>
+            <span>Interactive Complete Guide &bull; 16 Sections</span>
         </footer>
     </div>
 
